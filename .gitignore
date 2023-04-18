@@ -1,0 +1,7 @@
+*.pkg.tar
+*.pkg.tar.*
+*.zst
+*.zst.*
+pkg/
+src/
+.idea/
