@@ -7,18 +7,19 @@
             }
         ],
         "Category": "Application Launchers",
-        "Dependencies": [
-        ],
         "Description": "A configurable launcher menu 11",
+        "Description[x-test]": "xxA configurable launcher menu 11xx",
         "EnabledByDefault": true,
         "Icon": "start-here-kde",
         "Id": "com.github.adhec.Menu11",
         "License": "GPL-2.0+",
         "Name": "Menu11",
+        "Name[x-test]": "xxMenu11xx",
         "ServiceTypes": [
             "Plasma/Applet"
         ],
-        "Version": "8.0"
+        "Version": "8.0",
+        "Website": ""
     },
     "X-Plasma-API": "declarativeappletscript",
     "X-Plasma-MainScript": "ui/main.qml",
