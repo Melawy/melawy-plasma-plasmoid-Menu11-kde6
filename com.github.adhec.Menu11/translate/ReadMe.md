@@ -1,14 +1,14 @@
-> Version 7 of Zren's i18n scripts.
+> Version 7 of Zren's i18n scripts. [link](https://github.com/Zren/plasma-applet-tiledmenu)
 
 With KDE Frameworks v5.37 and above, translations are bundled with the `*.plasmoid` file downloaded from the store.
 
 ## Install Translations
 
-Go to `~/.local/share/plasma/plasmoids/menu11/translate/` and run `sh ./build --restartplasma`.
+Go to `~/.local/share/plasma/plasmoids/com.github.adhec.Menu11/translate/` and run `sh ./build --restartplasma`.
 
 ## New Translations
 
-1. Fill out [`template.pot`](template.pot) with your translations then open a [new issue](https://github.com/prateekmedia/menu11/issues/new), name the file `spanish.txt`, attach the txt file to the issue (drag and drop).
+1. Fill out [`template.pot`](template.pot) with your translations then open a [new issue](https://github.com/prateekmedia/Menu11/issues/new), name the file `spanish.txt`, attach the txt file to the issue (drag and drop).
 
 Or if you know how to make a pull request
 
@@ -35,8 +35,16 @@ Or if you know how to make a pull request
 ## Status
 |  Locale  |  Lines  | % Done|
 |----------|---------|-------|
-| Template |    51   |  100  |
-| Dutch    |    48   |  94   |
-| Hebrew   |    51   |  100  |
-| Italian  |    48   |  94   |
-| Turkish  |    51   |  100  |
+| Template |      55 |       |
+| de       |   47/55 |   85% |
+| es_ES    |   45/55 |   81% |
+| fr       |   47/55 |   85% |
+| he       |   47/55 |   85% |
+| hi_IN    |   47/55 |   85% |
+| it       |   44/55 |   80% |
+| ko       |   39/55 |   70% |
+| nl       |   44/55 |   80% |
+| pl       |   47/55 |   85% |
+| pt_BR    |   47/55 |   85% |
+| ru       |   47/55 |   85% |
+| tr       |   47/55 |   85% |
