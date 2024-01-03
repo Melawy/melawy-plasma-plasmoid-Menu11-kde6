@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 17:35+0500\n"
+"POT-Creation-Date: 2024-01-03 19:16+0500\n"
 "PO-Revision-Date: 2021-07-26 14:26+0300\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew <he@li.org>\n"
@@ -74,8 +74,8 @@ msgid "Auto"
 msgstr "אוטומטי"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "יישום מוצמד:"
+msgid "Pinned:"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -90,8 +90,8 @@ msgid "Recent documents"
 msgstr "מסמכים אחרונים"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "פריט מומלץ:"
+msgid "Recommended:"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -240,6 +240,12 @@ msgstr "מומלצים"
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
 msgstr ""
+
+#~ msgid "Pinned item:"
+#~ msgstr "יישום מוצמד:"
+
+#~ msgid "Recommended item:"
+#~ msgstr "פריט מומלץ:"
 
 #~ msgid "Menu 11"
 #~ msgstr "Menu 11"

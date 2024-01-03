@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 17:35+0500\n"
+"POT-Creation-Date: 2024-01-03 19:16+0500\n"
 "PO-Revision-Date: 2021-10-04 16:30+0530\n"
 "Last-Translator: Virendra Carpenter <virendra carpenter>\n"
 "Language-Team: \n"
@@ -72,8 +72,8 @@ msgid "Auto"
 msgstr "ऑटो"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "पिन किया गया आइटम"
+msgid "Pinned:"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -88,8 +88,8 @@ msgid "Recent documents"
 msgstr "हाल के कागजात"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "अनुशंसित वस्तु:"
+msgid "Recommended:"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -238,6 +238,12 @@ msgstr "अनुशंसित"
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
 msgstr ""
+
+#~ msgid "Pinned item:"
+#~ msgstr "पिन किया गया आइटम"
+
+#~ msgid "Recommended item:"
+#~ msgstr "अनुशंसित वस्तु:"
 
 #~ msgid "Menu 11"
 #~ msgstr "मेनू 11"

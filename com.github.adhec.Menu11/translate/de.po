@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 17:35+0500\n"
+"POT-Creation-Date: 2024-01-03 19:16+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Sunsheep afm@hotmail.de\n"
 "Language: German\n"
@@ -71,8 +71,8 @@ msgid "Auto"
 msgstr "Automatisch"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "Angeheftetes Element:"
+msgid "Pinned:"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -87,8 +87,8 @@ msgid "Recent documents"
 msgstr "Neueste Dokumente"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "Empfohlener Eintrag:"
+msgid "Recommended:"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -237,6 +237,12 @@ msgstr "Empfohlen"
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
 msgstr ""
+
+#~ msgid "Pinned item:"
+#~ msgstr "Angeheftetes Element:"
+
+#~ msgid "Recommended item:"
+#~ msgstr "Empfohlener Eintrag:"
 
 #~ msgid "Menu 11"
 #~ msgstr "Menü 11"

@@ -1,15 +1,15 @@
-# Translation of menu11 in Russian
-# Copyright (C) 2021
-# This file is distributed under the same license as the menu11 package.
-# Telegram: @CakesTwix <oleg.kiryazov@gmail.com>, 2021.
+# Translation of Menu11 in Russian
+# Copyright (C) 2024
+# This file is distributed under the same license as the Menu11 package.
+# Valeria Fadeeva <valeria@fadeeva.me>, 2024.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: menu11\n"
+"Project-Id-Version: Menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 17:35+0500\n"
-"PO-Revision-Date: 2021-08-30 19:24+0300\n"
-"Last-Translator: CakesTwix\n"
+"POT-Creation-Date: 2024-01-03 19:16+0500\n"
+"PO-Revision-Date: 2024-01-03 19:10+0500\n"
+"Last-Translator: Valeria Fadeeva <valeria@fadeeva.me>\n"
 "Language-Team: \n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -50,12 +50,12 @@ msgstr "Иконка:"
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose..."
-msgstr ""
+msgstr "Выбрать"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
-msgstr ""
+msgstr "Очистить"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Menu Position:"
@@ -74,8 +74,8 @@ msgid "Auto"
 msgstr "Автоматически"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "Закрепленный элемент:"
+msgid "Pinned:"
+msgstr "Избранное:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -90,8 +90,8 @@ msgid "Recent documents"
 msgstr "Недавние документы"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "Рекомендуемый элемент:"
+msgid "Recommended:"
+msgstr "Рекомендуемое:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -239,19 +239,4 @@ msgstr "Рекомендуемые"
 
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
-msgstr ""
-
-#~ msgid "Menu 11"
-#~ msgstr "Menu 11"
-
-#~ msgid ""
-#~ "A highly customizable launcher inspired from windows 11 menu. Fork of "
-#~ "MenuZ."
-#~ msgstr ""
-#~ "Очень кастомизируемое меню, вдохновленная меню из Windows 11. Форк MenuZ."
-
-#~ msgid "Pinned"
-#~ msgstr "Закрепленные"
-
-#~ msgid "More"
-#~ msgstr "Больше"
+msgstr "Редактировать список приложений"

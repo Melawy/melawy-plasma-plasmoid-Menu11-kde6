@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 17:35+0500\n"
+"POT-Creation-Date: 2024-01-03 19:16+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,7 +72,7 @@ msgid "Auto"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
+msgid "Pinned:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
@@ -88,7 +88,7 @@ msgid "Recent documents"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
+msgid "Recommended:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
