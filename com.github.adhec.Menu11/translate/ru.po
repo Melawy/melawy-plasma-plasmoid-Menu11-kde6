@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:16+0500\n"
+"POT-Creation-Date: 2024-01-03 19:32+0500\n"
 "PO-Revision-Date: 2024-01-03 19:10+0500\n"
 "Last-Translator: Valeria Fadeeva <valeria@fadeeva.me>\n"
 "Language-Team: \n"
@@ -21,23 +21,23 @@ msgstr ""
 
 #: ../contents/code/tools.js
 msgid "Remove from Favorites"
-msgstr ""
+msgstr "Удалить из избранного"
 
 #: ../contents/code/tools.js
 msgid "Add to Favorites"
-msgstr ""
+msgstr "Добавить в избранное"
 
 #: ../contents/code/tools.js
 msgid "On All Activities"
-msgstr ""
+msgstr "На всех активностях"
 
 #: ../contents/code/tools.js
 msgid "On the Current Activity"
-msgstr ""
+msgstr "На текущей активности"
 
 #: ../contents/code/tools.js
 msgid "Show in Favorites"
-msgstr ""
+msgstr "Показать в избранном"
 
 #: ../contents/config/config.qml
 msgid "General"
@@ -50,7 +50,7 @@ msgstr "Иконка:"
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose..."
-msgstr "Выбрать"
+msgstr "Выбрать..."
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
@@ -74,7 +74,7 @@ msgid "Auto"
 msgstr "Автоматически"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned:"
+msgid "Pinned item:"
 msgstr "Избранное:"
 
 #: ../contents/ui/ConfigGeneral.qml
@@ -90,7 +90,7 @@ msgid "Recent documents"
 msgstr "Недавние документы"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended:"
+msgid "Recommended item:"
 msgstr "Рекомендуемое:"
 
 #: ../contents/ui/ConfigGeneral.qml
@@ -230,12 +230,16 @@ msgid "All apps"
 msgstr "Все приложения"
 
 #: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Назад"
-
-#: ../contents/ui/MainColumnItem.qml
 msgid "Recommended"
 msgstr "Рекомендуемые"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Pinned"
+msgstr "Избранное"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Back"
+msgstr "Назад"
 
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."

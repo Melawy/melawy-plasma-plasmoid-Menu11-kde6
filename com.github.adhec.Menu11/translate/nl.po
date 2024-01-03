@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:16+0500\n"
+"POT-Creation-Date: 2024-01-03 19:32+0500\n"
 "PO-Revision-Date: 2021-07-24 14:40+0200\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -73,8 +73,8 @@ msgid "Auto"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned:"
-msgstr ""
+msgid "Pinned item:"
+msgstr "Vastgemaakt item:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -89,8 +89,8 @@ msgid "Recent documents"
 msgstr "Recente documenten"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended:"
-msgstr ""
+msgid "Recommended item:"
+msgstr "Aanbevolen item:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -229,22 +229,20 @@ msgid "All apps"
 msgstr "Alle programma's"
 
 #: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Terug"
-
-#: ../contents/ui/MainColumnItem.qml
 msgid "Recommended"
 msgstr "Aanbevolen"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Pinned"
+msgstr "Vastgemaakt"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Back"
+msgstr "Terug"
 
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
 msgstr ""
-
-#~ msgid "Pinned item:"
-#~ msgstr "Vastgemaakt item:"
-
-#~ msgid "Recommended item:"
-#~ msgstr "Aanbevolen item:"
 
 #~ msgid "Menu 11"
 #~ msgstr "Menu 11"
@@ -255,9 +253,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Een zeer aanpasbaar programmamenu dat veel wegheeft van het Windows 11-"
 #~ "startmenu. Afsplitsing van MenuZ."
-
-#~ msgid "Pinned"
-#~ msgstr "Vastgemaakt"
 
 #~ msgid "More"
 #~ msgstr "Meer"

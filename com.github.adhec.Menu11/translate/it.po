@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:16+0500\n"
+"POT-Creation-Date: 2024-01-03 19:32+0500\n"
 "PO-Revision-Date: 2021-07-24 13:43+LMT\n"
 "Last-Translator: Daniele Aliquo' <aliquo93@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,8 +72,8 @@ msgid "Auto"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned:"
-msgstr ""
+msgid "Pinned item:"
+msgstr "Elementi fissati:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -88,8 +88,8 @@ msgid "Recent documents"
 msgstr "Documenti recenti"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended:"
-msgstr ""
+msgid "Recommended item:"
+msgstr "Articoli consigliati:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -228,31 +228,26 @@ msgid "All apps"
 msgstr "Tutte le app"
 
 #: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Indietro"
-
-#: ../contents/ui/MainColumnItem.qml
 msgid "Recommended"
 msgstr "Articoli consigliati"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Pinned"
+msgstr "Aggiunto"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Back"
+msgstr "Indietro"
 
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
 msgstr ""
-
-#~ msgid "Pinned item:"
-#~ msgstr "Elementi fissati:"
-
-#~ msgid "Recommended item:"
-#~ msgstr "Articoli consigliati:"
 
 #~ msgid "Menu 11"
 #~ msgstr "Menu 11"
 
 #~ msgid "A highly customizable launcher inspired from windows 11 menu. Fork of MenuZ."
 #~ msgstr "Un launcher altamente personalizzabile ispirato al menu' Start di Windows 11. Fork di MenuZ"
-
-#~ msgid "Pinned"
-#~ msgstr "Aggiunto"
 
 #~ msgid "More"
 #~ msgstr "Altro"

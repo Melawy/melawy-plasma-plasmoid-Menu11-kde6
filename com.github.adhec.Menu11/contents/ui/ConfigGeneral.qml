@@ -188,7 +188,7 @@ Kirigami.FormLayout {
     ComboBox {
         id: favGridModel
 
-        Kirigami.FormData.label: i18n("Pinned:")
+        Kirigami.FormData.label: i18n("Pinned item:")
 
         model: [i18n("Favourite apps"), i18n("Recent apps"), i18n("Recent documents")]
     }
@@ -200,7 +200,7 @@ Kirigami.FormLayout {
     ComboBox {
         id: recentGridModel
 
-        Kirigami.FormData.label: i18n("Recommended:")
+        Kirigami.FormData.label: i18n("Recommended item:")
 
         model: [i18n("Recent documents"), i18n("Recent apps"), i18n("Favourite apps"), i18n("None")]
     }

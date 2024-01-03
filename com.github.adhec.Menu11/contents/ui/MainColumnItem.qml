@@ -241,7 +241,7 @@ Item {
         level: 5
         font.bold: true
         font.weight: Font.Bold
-        text: i18n(showAllApps ? "All apps" : showRecents ? "Recommended" : "Pinned")
+        text: showAllApps ? i18n("All apps") : showRecents ? i18n("Recommended") : i18n("Pinned")
         visible: !searching
     }
 

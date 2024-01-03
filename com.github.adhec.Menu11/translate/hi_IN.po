@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: menu11\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:16+0500\n"
+"POT-Creation-Date: 2024-01-03 19:32+0500\n"
 "PO-Revision-Date: 2021-10-04 16:30+0530\n"
 "Last-Translator: Virendra Carpenter <virendra carpenter>\n"
 "Language-Team: \n"
@@ -72,8 +72,8 @@ msgid "Auto"
 msgstr "ऑटो"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned:"
-msgstr ""
+msgid "Pinned item:"
+msgstr "पिन किया गया आइटम"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Favourite apps"
@@ -88,8 +88,8 @@ msgid "Recent documents"
 msgstr "हाल के कागजात"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended:"
-msgstr ""
+msgid "Recommended item:"
+msgstr "अनुशंसित वस्तु:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "None"
@@ -228,31 +228,26 @@ msgid "All apps"
 msgstr "सभी एप्लीकेशन"
 
 #: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "वापस"
-
-#: ../contents/ui/MainColumnItem.qml
 msgid "Recommended"
 msgstr "अनुशंसित"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Pinned"
+msgstr "पिन की गई"
+
+#: ../contents/ui/MainColumnItem.qml
+msgid "Back"
+msgstr "वापस"
 
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
 msgstr ""
-
-#~ msgid "Pinned item:"
-#~ msgstr "पिन किया गया आइटम"
-
-#~ msgid "Recommended item:"
-#~ msgstr "अनुशंसित वस्तु:"
 
 #~ msgid "Menu 11"
 #~ msgstr "मेनू 11"
 
 #~ msgid "A highly customizable launcher inspired from windows 11 menu. Fork of MenuZ."
 #~ msgstr "विंडोज़ 11 मेनू से प्रेरित एक उच्च अनुकूलन योग्य लांचर। मेनूजेड का फोर्क।"
-
-#~ msgid "Pinned"
-#~ msgstr "पिन की गई"
 
 #~ msgid "More"
 #~ msgstr "अधिक"
