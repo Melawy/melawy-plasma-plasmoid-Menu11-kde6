@@ -231,7 +231,7 @@ msgstr "Все приложения"
 
 #: ../contents/ui/MainColumnItem.qml
 msgid "Recommended"
-msgstr "Рекомендуемые"
+msgstr "Рекомендуемое"
 
 #: ../contents/ui/MainColumnItem.qml
 msgid "Pinned"
