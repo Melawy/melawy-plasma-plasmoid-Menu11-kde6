@@ -12,7 +12,7 @@ import org.kde.coreaddons 1.0 as KCoreAddons // kuser
 import org.kde.plasma.private.shell 2.0
 
 import org.kde.kwindowsystem 1.0
-//import QtGraphicalEffects 1.0
+import Qt5Compat.GraphicalEffects
 import org.kde.kquickcontrolsaddons 2.0
 
 import org.kde.plasma.components 3.0 as PlasmaComponents3
@@ -54,16 +54,16 @@ RowLayout{
 
         // Crop the avatar to fit in a circle, like the lock and login screens
         // but don't on software rendering where this won't render
-        layer.enabled: true // iconUser.GraphicsInfo.api !== GraphicsInfo.Software
-        //layer.effect: OpacityMask {
-        //    // this Rectangle is a circle due to radius size
-        //    maskSource: Rectangle {
-        //        width: iconUser.width
-        //        height: iconUser.height
-        //        radius: height / 2
-        //        visible: false
-        //    }
-        //}
+        layer.enabled:true // iconUser.GraphicsInfo.api !== GraphicsInfo.Software
+        layer.effect: OpacityMask {
+            // this Rectangle is a circle due to radius size
+            maskSource: Rectangle {
+                width: iconUser.width
+                height: iconUser.height
+                radius: height / 2
+                visible: false
+            }
+        }
     }
 
 
