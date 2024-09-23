@@ -137,7 +137,7 @@ msgstr "Введите текст для поиска ..."
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Pinned"
-msgstr "Закрепленные"
+msgstr "Закреплённые"
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "All apps"
