@@ -1,28 +1,24 @@
 {
+    "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Authors": [
             {
-                "Email": "pankajsunal123@gmail.com",
-                "Name": "Prateek SU"
+                 "Email": "adhemarks@gmail.com",
+                "Name": "Ademir"
             }
         ],
         "Category": "Application Launchers",
-        "Description": "A configurable launcher menu 11",
-        "Description[x-test]": "xxA configurable launcher menu 11xx",
+        "Description": "Configurable grid of application icons",
+        "Description[x-test]": "xxConfigurable grid of application iconsxx",
         "EnabledByDefault": true,
         "Icon": "start-here-kde",
         "Id": "com.github.adhec.Menu11",
         "License": "GPL-2.0+",
-        "Name": "Menu11",
-        "Name[x-test]": "xxMenu11xx",
-        "ServiceTypes": [
-            "Plasma/Applet"
-        ],
-        "Version": "8.0",
-        "Website": ""
+        "Name": "Menu 11",
+        "Name[x-test]": "xxMenu 11xx",
+        "Website": "https://kde.org/plasma-desktop"
     },
-    "X-Plasma-API": "declarativeappletscript",
-    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": [
         "org.kde.plasma.launchermenu"
     ]

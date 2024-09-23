@@ -1,14 +1,9 @@
-# Translation of menu11 in Korean
-# Copyright (C) 2021
-# This file is distributed under the same license as the menu11 package.
-# kuroehanako <EMAIL@ADDRESS>, 2021.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: menu11\n"
+"Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:32+0500\n"
-"PO-Revision-Date: 2021-08-17 22:06+0900\n"
+"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"PO-Revision-Date: 2021-09-29 09:43+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ko\n"
@@ -16,31 +11,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: .\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: ../contents/code/tools.js
-msgid "Remove from Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Add to Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On All Activities"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
 
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "일반"
+
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "모든 활동"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
@@ -48,204 +44,136 @@ msgstr "아이콘:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose..."
+msgid "Choose…"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
+msgstr "아이콘 초기화"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Apps icon size:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Menu Position:"
-msgstr "메뉴 위치:"
+msgid "Small"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Medium"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Large"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Huge"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Docs icon size:"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Menu position"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Default"
+msgstr "기본"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Center"
 msgstr "가운데"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "On Edge"
-msgstr "모서리"
+msgid "Center bottom"
+msgstr "가운데 밑"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Auto"
-msgstr "자동"
+msgid "Show labels in two lines"
+msgstr "라벨 두 줄로 표시"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "고정된 항목:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Favourite apps"
-msgstr "책갈피"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recent apps"
-msgstr "최근 프로그램"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recent documents"
-msgstr "최근 문서"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "추천 항목:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "None"
-msgstr "없음"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of columns in grid:"
+msgid "Number of columns"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Number of rows in grid:"
+msgid "Number of rows"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Panel Properties:"
-msgstr "패널 정보:"
+msgid "Unhide all hidden applications"
+msgstr "모든 숨겨진 프로그램 복구"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Show All apps by default"
-msgstr ""
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Allow label to have two lines (Pinned)"
-msgstr "이름표에 두 줄 허용 (고정됨)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show Description for all apps and search item"
-msgstr "프로그램과 검색 항목에 설명 표시"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Always Show Search Bar"
-msgstr "항상 검색 창 표시"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Prefer showing full name, instead of login name"
-msgstr ""
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icon Properties:"
-msgstr "아이콘 정보:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Replace Explorer icon in footer"
-msgstr ""
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for User Profile"
-msgstr "사용자 이미지 크기 줄이기"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Footer"
-msgstr ""
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Pinned item"
-msgstr ""
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show applications as:"
-msgstr "프로그램 표시:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name only"
-msgstr "이름만"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description only"
-msgstr "설명만"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name (Description)"
-msgstr "이름 (설명)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description (Name)"
-msgstr "설명 (이름)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icons on Bottom bar:"
-msgstr "하단 바 아이콘:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Documents"
-msgstr "문서"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Pictures"
-msgstr "사진"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Music"
-msgstr "음악"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Downloads"
-msgstr "다운로드"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Videos"
-msgstr "비디오"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "File manager"
-msgstr "파일 관리자"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "System settings"
-msgstr "시스템 설정"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Lock screen"
-msgstr "잠금"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Power options"
-msgstr "전원 옵션"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Search:"
-msgstr "검색:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Expand search to bookmarks, files and emails"
-msgstr ""
+msgid "Unhidden!"
+msgstr "복구됨!"
 
 #: ../contents/ui/Footer.qml
-msgid "Go to user settings"
-msgstr "사용자 설정으로"
+msgid "User Home"
+msgstr "사용자 홈"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Type here to search"
-msgstr "검색하려면 여기에 입력하십시오."
+#: ../contents/ui/Footer.qml
+msgid "System Preferences"
+msgstr "시스템 설정"
 
-#: ../contents/ui/MainColumnItem.qml
+#: ../contents/ui/Footer.qml
+msgid "Shutdown"
+msgstr ""
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Type here to search ..."
+msgstr "검색..."
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Pinned"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
 msgid "All apps"
 msgstr "모든 프로그램"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Recommended"
-msgstr "추천"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Pinned"
-msgstr "고정됨"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "뒤로"
-
-#: ../contents/ui/main.qml
-msgid "Edit Applications..."
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Recent documents"
 msgstr ""
 
-#~ msgid "Menu 11"
-#~ msgstr "Menu 11"
+#~ msgid "Ditto Menu"
+#~ msgstr "Ditto 메뉴"
 
-#~ msgid "More"
-#~ msgstr "더 보기"
+#~ msgid "A configurable launcher menu"
+#~ msgstr "프로그램 실행기"
+
+#~ msgid "On The Current Activity"
+#~ msgstr "현재 활동만"
+
+#~ msgid "Show In Favorites"
+#~ msgstr "즐겨찾기에 표시"
+
+#~ msgctxt "@item:inmenu Open icon chooser dialog"
+#~ msgid "Choose..."
+#~ msgstr "선택..."
+
+#~ msgid "Show favorites first"
+#~ msgstr "즐겨찾기 먼저 표시"
+
+#~ msgid "Edit Applications..."
+#~ msgstr "프로그램 편집..."
+
+#~ msgid "Lock Screen"
+#~ msgstr "잠금"
+
+#~ msgid "Leave ..."
+#~ msgstr "떠나기..."
+
+#~ msgid "Hi, "
+#~ msgstr "안녕하세요, "
+
+#~ msgid "Favorites"
+#~ msgstr "즐겨찾기"

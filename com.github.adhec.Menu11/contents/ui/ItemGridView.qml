@@ -1,30 +1,16 @@
-/***************************************************************************
- *   Copyright (C) 2015 by Eike Hein <hein@kde.org>                        *
- *   Copyright (C) 2021 by Prateek SU <pankajsunal123@gmail.com>           *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU General Public License as published by  *
- *   the Free Software Foundation; either version 2 of the License, or     *
- *   (at your option) any later version.                                   *
- *                                                                         *
- *   This program is distributed in the hope that it will be useful,       *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU General Public License for more details.                          *
- *                                                                         *
- *   You should have received a copy of the GNU General Public License     *
- *   along with this program; if not, write to the                         *
- *   Free Software Foundation, Inc.,                                       *
- *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
- ***************************************************************************/
+/*
+    SPDX-FileCopyrightText: 2015 Eike Hein <hein@kde.org>
 
-import QtQuick 2.12
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
-import org.kde.plasma.extras 2.0 as PlasmaExtras
+import QtQuick 2.15
+
 import org.kde.kquickcontrolsaddons 2.0
-import org.kde.draganddrop 2.0
+import org.kde.ksvg 1.0 as KSvg
+import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.extras 2.0 as PlasmaExtras
+import org.kde.kirigami 2.20 as Kirigami
 
 FocusScope {
     id: itemGrid
@@ -39,23 +25,20 @@ FocusScope {
     property bool dragEnabled: true
     property bool dropEnabled: false
     property bool showLabels: true
-    property bool increaseLeftSpacings: false
-    property alias usesPlasmaTheme: gridView.usesPlasmaTheme
+    property int itemColumns
 
     property alias currentIndex: gridView.currentIndex
     property alias currentItem: gridView.currentItem
     property alias contentItem: gridView.contentItem
     property alias count: gridView.count
     property alias model: gridView.model
-    property alias square: gridView.square
-    property alias showDescriptions: gridView.showDescriptions
 
     property alias cellWidth: gridView.cellWidth
     property alias cellHeight: gridView.cellHeight
-    property alias iconSize: gridView.iconSize
+    property int iconSize
 
-    property alias horizontalScrollBarPolicy: scrollArea.horizontalScrollBarPolicy
-    property alias verticalScrollBarPolicy: scrollArea.verticalScrollBarPolicy
+    property var horizontalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
+    property var verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOn
 
     onDropEnabledChanged: {
         if (!dropEnabled && "dropPlaceHolderIndex" in model) {
@@ -64,41 +47,42 @@ FocusScope {
     }
 
     onFocusChanged: {
+        //if (!focus && !root.keyEventProxy.activeFocus) {
         if (!focus) {
             currentIndex = -1;
         }
     }
 
     function currentRow() {
-        if (currentIndex == -1) {
+        if (currentIndex === -1) {
             return -1;
         }
 
-        return Math.floor(currentIndex / Math.floor(width / cellWidth));
+        return Math.floor(currentIndex / Math.floor(width / itemGrid.cellWidth));
     }
 
     function currentCol() {
-        if (currentIndex == -1) {
+        if (currentIndex === -1) {
             return -1;
         }
 
-        return currentIndex - (currentRow() * Math.floor(width / cellWidth));
+        return currentIndex - (currentRow() * Math.floor(width / itemGrid.cellWidth));
     }
 
     function lastRow() {
-        var columns = Math.floor(width / cellWidth);
+        var columns = Math.floor(width / itemGrid.cellWidth);
         return Math.ceil(count / columns) - 1;
     }
 
     function tryActivate(row, col) {
         if (count) {
-            var columns = Math.floor(width / cellWidth);
+            var columns = Math.floor(width / itemGrid.cellWidth);
             var rows = Math.ceil(count / columns);
             row = Math.min(row, rows - 1);
             col = Math.min(col, columns - 1);
             currentIndex = Math.min(row ? ((Math.max(1, row) * columns) + col)
-                : col,
-                count - 1);
+                                        : col,
+                                    count - 1);
 
             focus = true;
         }
@@ -119,58 +103,60 @@ FocusScope {
     DropArea {
         id: dropArea
 
-        anchors.fill: parent
+        width: itemGrid.width
+        height: itemGrid.height
+        //anchors.fill: parent
 
-        onDragMove: {
-            if (!dropEnabled || gridView.animating || !kicker.dragSource) {
-                return;
-            }
+        onPositionChanged: event => {
+                               if (!itemGrid.dropEnabled || gridView.animating || !kicker.dragSource) {
+                                   return;
+                               }
 
-            var x = Math.max(0, event.x - (width % cellWidth));
-            var cPos = mapToItem(gridView.contentItem, x, event.y);
-            var item = gridView.itemAt(cPos.x, cPos.y);
+                               var x = Math.max(0, event.x - (width % itemGrid.cellWidth));
+                               var cPos = mapToItem(gridView.contentItem, x, event.y);
+                               var item = gridView.itemAt(cPos.x, cPos.y);
 
-            if (item) {
-                if (kicker.dragSource.parent === gridView.contentItem) {
-                    if (item !== kicker.dragSource) {
-                        item.GridView.view.model.moveRow(dragSource.itemIndex, item.itemIndex);
-                    }
-                } else if (kicker.dragSource.GridView.view.model.favoritesModel === model
-                    && !model.isFavorite(kicker.dragSource.favoriteId)) {
-                    var hasPlaceholder = (model.dropPlaceholderIndex !== -1);
+                               if (item) {
+                                   if (kicker.dragSource.parent === gridView.contentItem) {
+                                       if (item !== kicker.dragSource) {
+                                           item.GridView.view.model.moveRow(dragSource.itemIndex, item.itemIndex);
+                                       }
+                                   } else if (kicker.dragSource.GridView.view.model.favoritesModel === itemGrid.model
+                                              && !itemGrid.model.isFavorite(kicker.dragSource.favoriteId)) {
+                                       var hasPlaceholder = (itemGrid.model.dropPlaceholderIndex !== -1);
 
-                    model.dropPlaceholderIndex = item.itemIndex;
+                                       itemGrid.model.dropPlaceholderIndex = item.itemIndex;
 
-                    if (!hasPlaceholder) {
-                        gridView.currentIndex = (item.itemIndex - 1);
-                    }
-                }
-            } else if (kicker.dragSource.parent !== gridView.contentItem
-                && kicker.dragSource.GridView.view.model.favoritesModel === model
-                && !model.isFavorite(kicker.dragSource.favoriteId)) {
-                var hasPlaceholder = (model.dropPlaceholderIndex !== -1);
+                                       if (!hasPlaceholder) {
+                                           gridView.currentIndex = (item.itemIndex - 1);
+                                       }
+                                   }
+                               } else if (kicker.dragSource.parent !== gridView.contentItem
+                                          && kicker.dragSource.GridView.view.model.favoritesModel === itemGrid.model
+                                          && !itemGrid.model.isFavorite(kicker.dragSource.favoriteId)) {
+                                   var hasPlaceholder = (itemGrid.model.dropPlaceholderIndex !== -1);
 
-                model.dropPlaceholderIndex = hasPlaceholder ? model.count - 1 : model.count;
+                                   itemGrid.model.dropPlaceholderIndex = hasPlaceholder ? itemGrid.model.count - 1 : itemGrid.model.count;
 
-                if (!hasPlaceholder) {
-                    gridView.currentIndex = (model.count - 1);
-                }
-            } else {
-                model.dropPlaceholderIndex = -1;
+                                   if (!hasPlaceholder) {
+                                       gridView.currentIndex = (itemGrid.model.count - 1);
+                                   }
+                               } else {
+                                   itemGrid.model.dropPlaceholderIndex = -1;
+                                   gridView.currentIndex = -1;
+                               }
+                           }
+
+        onExited: {
+            if ("dropPlaceholderIndex" in itemGrid.model) {
+                itemGrid.model.dropPlaceholderIndex = -1;
                 gridView.currentIndex = -1;
             }
         }
 
-        onDragLeave: {
-            if ("dropPlaceholderIndex" in model) {
-                model.dropPlaceholderIndex = -1;
-                gridView.currentIndex = -1;
-            }
-        }
-
-        onDrop: {
-            if (kicker.dragSource && kicker.dragSource.parent !== gridView.contentItem && kicker.dragSource.GridView.view.model.favoritesModel === model) {
-                model.addFavorite(kicker.dragSource.favoriteId, model.dropPlaceholderIndex);
+        onDropped: {
+            if (kicker.dragSource && kicker.dragSource.parent !== gridView.contentItem && kicker.dragSource.GridView.view.model.favoritesModel === itemGrid.model) {
+                itemGrid.model.addFavorite(kicker.dragSource.favoriteId, itemGrid.model.dropPlaceholderIndex);
                 gridView.currentIndex = -1;
             }
         }
@@ -188,43 +174,49 @@ FocusScope {
 
         Component{
             id: aItemGridDelegate2
-            ItemGridDelegate2 {
+            ItemGridDelegateColumns {
                 showLabel: showLabels
+                itemColumns: itemGrid.itemColumns
+                iconSize: itemGrid.iconSize
             }
         }
         Component{
             id: aItemGridDelegate
             ItemGridDelegate {
-                showLabel: showLabels
-                showDescription: showDescriptions
-                increaseLeftSpacing: increaseLeftSpacings
+                showLabel: itemGrid.showLabels
+                itemColumns: itemGrid.itemColumns
+                iconSize: itemGrid.iconSize
             }
         }
 
-        PlasmaExtras.ScrollArea {
+        PlasmaComponents.ScrollView {
             id: scrollArea
 
-            anchors.fill: parent
+            //anchors.fill: parent
+            width: itemGrid.width
+            height: itemGrid.height
+
 
             focus: true
 
-            horizontalScrollBarPolicy: Qt.ScrollBarAlwaysOff
-            verticalScrollBarPolicy: Qt.ScrollBarAsNeeded
+            PlasmaComponents.ScrollBar.horizontal.policy: itemGrid.horizontalScrollBarPolicy
+            PlasmaComponents.ScrollBar.vertical.policy: itemGrid.verticalScrollBarPolicy
 
             GridView {
                 id: gridView
 
+                width:  itemGrid.width                
+                height: itemGrid.height
+
                 signal itemContainsMouseChanged(bool containsMouse)
 
-                property bool usesPlasmaTheme: false
+                property int iconSize: Kirigami.Units.iconSizes.huge
 
-                property int iconSize: units.iconSizes.huge
                 property bool animating: false
-                property int animationDuration: dropEnabled ? resetAnimationDurationTimer.interval : 0
-                property bool square: false
-                property bool showDescriptions: false
+                property int animationDuration: itemGrid.dropEnabled ? resetAnimationDurationTimer.interval : 0
 
                 focus: true
+
                 currentIndex: -1
 
                 move: Transition {
@@ -262,44 +254,14 @@ FocusScope {
                 keyNavigationWraps: false
                 boundsBehavior: Flickable.StopAtBounds
 
-                delegate: square ? aItemGridDelegate2 : aItemGridDelegate
-
-                highlight: Item {
-                    property bool isDropPlaceHolder: "dropPlaceholderIndex" in model && currentIndex === model.dropPlaceholderIndex
-
-                    PlasmaComponents.Highlight {
-                        visible: gridView.currentItem && !isDropPlaceHolder
-                        anchors.fill: parent
-                    }
-
-                    PlasmaCore.FrameSvgItem {
-                        visible: gridView.currentItem && isDropPlaceHolder
-                        anchors.fill: parent
-                        imagePath: "widgets/viewitem"
-                        prefix: "selected"
-                        opacity: 0.5
-
-                        PlasmaCore.IconItem {
-                            anchors {
-                                right: parent.right
-                                rightMargin: parent.margins.right
-                                bottom: parent.bottom
-                                bottomMargin: parent.margins.bottom
-                            }
-
-                            width: units.iconSizes.smallMedium
-                            height: width
-                            source: "list-add"
-                            active: false
-                        }
-                    }
-                }
+                delegate: itemColumns == 1 ? aItemGridDelegate :  aItemGridDelegate2
+                highlight:  Rectangle { color: colorWithAlpha(Kirigami.Theme.highlightColor,0.5); radius: 6 }
 
                 highlightFollowsCurrentItem: true
                 highlightMoveDuration: 0
 
                 onCurrentIndexChanged: {
-                    if (currentIndex != -1) {
+                    if (currentIndex !== -1) {
                         hoverArea.hoverEnabled = false
                         focus = true;
                     }
@@ -314,71 +276,73 @@ FocusScope {
                     currentIndex = -1;
                 }
 
-                Keys.onLeftPressed: {
-                    if (currentCol() !== 0) {
-                        event.accepted = true;
-                        moveCurrentIndexLeft();
-                    } else {
-                        itemGrid.keyNavLeft();
-                    }
-                }
+                Keys.onLeftPressed: event => {
+                                        if (itemGrid.currentCol() !== 0) {
+                                            event.accepted = true;
+                                            moveCurrentIndexLeft();
+                                        } else {
+                                            itemGrid.keyNavLeft();
+                                        }
+                                    }
 
-                Keys.onRightPressed: {
-                    var columns = Math.floor(width / cellWidth);
+                Keys.onRightPressed: event => {
+                                         var columns = Math.floor(width / cellWidth);
 
-                    if (currentCol() !== columns - 1 && currentIndex != count - 1) {
-                        event.accepted = true;
-                        moveCurrentIndexRight();
-                    } else {
-                        itemGrid.keyNavRight();
-                    }
-                }
+                                         if (itemGrid.currentCol() !== columns - 1 && currentIndex !== count -1) {
+                                             event.accepted = true;
+                                             moveCurrentIndexRight();
+                                         } else {
+                                             itemGrid.keyNavRight();
+                                         }
+                                     }
 
-                Keys.onUpPressed: {
-                    if (currentRow() !== 0) {
-                        event.accepted = true;
-                        moveCurrentIndexUp();
-                        positionViewAtIndex(currentIndex, GridView.Contain);
-                    } else {
-                        itemGrid.keyNavUp();
-                    }
-                }
+                Keys.onUpPressed: event => {
+                                      if (itemGrid.currentRow() !== 0) {
+                                          event.accepted = true;
+                                          moveCurrentIndexUp();
+                                          positionViewAtIndex(currentIndex, GridView.Contain);
+                                      } else {
+                                          itemGrid.keyNavUp();
+                                      }
+                                  }
 
-                Keys.onDownPressed: {
-                    if (currentRow() < itemGrid.lastRow()) {
-                        // Fix moveCurrentIndexDown()'s lack of proper spatial nav down
-                        // into partial columns.
-                        event.accepted = true;
-                        var columns = Math.floor(width / cellWidth);
-                        var newIndex = currentIndex + columns;
-                        currentIndex = Math.min(newIndex, count - 1);
-                        positionViewAtIndex(currentIndex, GridView.Contain);
-                    } else {
-                        itemGrid.keyNavDown();
-                    }
-                }
+                Keys.onDownPressed: event => {
+                                        if (itemGrid.currentRow() < itemGrid.lastRow()) {
+                                            // Fix moveCurrentIndexDown()'s lack of proper spatial nav down
+                                            // into partial columns.
+                                            event.accepted = true;
+                                            var columns = Math.floor(width / cellWidth);
+                                            var newIndex = currentIndex + columns;
+                                            currentIndex = Math.min(newIndex, count - 1);
+                                            positionViewAtIndex(currentIndex, GridView.Contain);
+                                        } else {
+                                            itemGrid.keyNavDown();
+                                        }
+                                    }
 
-                onItemContainsMouseChanged: {
-                    if (!containsMouse) {
-                        if (!actionMenu.opened) {
-                            gridView.currentIndex = -1;
-                        }
+                onItemContainsMouseChanged: containsMouse => {
+                                                if (!containsMouse) {
+                                                    if (!actionMenu.opened) {
+                                                        gridView.currentIndex = -1;
+                                                    }
 
-                        hoverArea.pressX = -1;
-                        hoverArea.pressY = -1;
-                        hoverArea.lastX = -1;
-                        hoverArea.lastY = -1;
-                        hoverArea.pressedItem = null;
-                        hoverArea.hoverEnabled = true;
-                    }
-                }
+                                                    hoverArea.pressX = -1;
+                                                    hoverArea.pressY = -1;
+                                                    hoverArea.lastX = -1;
+                                                    hoverArea.lastY = -1;
+                                                    hoverArea.pressedItem = null;
+                                                    hoverArea.hoverEnabled = true;
+                                                }
+                                            }
             }
         }
 
         MouseArea {
             id: hoverArea
 
-            anchors.fill: parent
+            //anchors.fill: parent
+            width:  itemGrid.width - Kirigami.Units.gridUnit
+            height: itemGrid.height
 
             property int pressX: -1
             property int pressY: -1
@@ -409,72 +373,77 @@ FocusScope {
                     gridView.currentIndex = -1;
                     pressedItem = null;
                 } else {
+                    itemGrid.focus = (item.itemIndex !== -1)
+                    itemGrid.forceActiveFocus() //<>
                     gridView.currentIndex = item.itemIndex;
-                    itemGrid.focus = (currentIndex != -1)
                 }
 
                 return item;
             }
 
-            onPressed: {
-                mouse.accepted = true;
+            onPressed: mouse => {
+                           mouse.accepted = true;
 
-                updatePositionProperties(mouse.x, mouse.y);
+                           updatePositionProperties(mouse.x, mouse.y);
 
-                pressX = mouse.x;
-                pressY = mouse.y;
+                           pressX = mouse.x;
+                           pressY = mouse.y;
 
-                if (mouse.button == Qt.RightButton) {
-                    if (gridView.currentItem) {
-                        if (gridView.currentItem.hasActionList) {
-                            var mapped = mapToItem(gridView.currentItem, mouse.x, mouse.y);
-                            gridView.currentItem.openActionMenu(mapped.x, mapped.y);
-                        }
-                    }
-                } else {
-                    pressedItem = gridView.currentItem;
-                }
-            }
+                           if (mouse.button === Qt.RightButton) {
+                               if (gridView.currentItem) {
+                                   if (gridView.currentItem.hasActionList) {
+                                       var mapped = mapToItem(gridView.currentItem, mouse.x, mouse.y);
+                                       gridView.currentItem.openActionMenu(mapped.x, mapped.y);
+                                   }
+                               } else {
+                                   var mapped = mapToItem(rootItem, mouse.x, mouse.y);
+                                   contextMenu.open(mapped.x, mapped.y);
+                               }
+                           } else {
+                               pressedItem = gridView.currentItem;
+                           }
+                       }
 
-            onReleased: {
-                mouse.accepted = true;
-                updatePositionProperties(mouse.x, mouse.y);
+            onReleased: mouse => {
+                            mouse.accepted = true;
+                            updatePositionProperties(mouse.x, mouse.y);
 
-                if (gridView.currentItem && gridView.currentItem == pressedItem) {
-                    if ("trigger" in gridView.model) {
-                        gridView.model.trigger(pressedItem.itemIndex, "", null);
-                        root.toggle();
-                    }
+                            if (!dragHelper.dragging) {
+                                if (pressedItem) {
+                                    if ("trigger" in gridView.model) {
+                                        gridView.model.trigger(pressedItem.itemIndex, "", null);
+                                        root.toggle();
+                                    }
 
-                    itemGrid.itemActivated(pressedItem.itemIndex, "", null);
-                } else if (!dragHelper.dragging && !pressedItem && mouse.button == Qt.LeftButton) {
-                    root.toggle();
-                }
+                                    itemGrid.itemActivated(pressedItem.itemIndex, "", null);
+                                } else if (mouse.button === Qt.LeftButton) {
+                                    root.toggle();
+                                }
+                            }
 
-                pressX = -1;
-                pressY = -1;
-                pressedItem = null;
-            }
-
-            onPositionChanged: {
-                var item = pressedItem ? pressedItem : updatePositionProperties(mouse.x, mouse.y);
-
-                if (gridView.currentIndex != -1) {
-                    if (dragEnabled && pressX != -1 && dragHelper.isDrag(pressX, pressY, mouse.x, mouse.y)) {
-                        if ("pluginName" in item.m) {
-                            dragHelper.startDrag(kicker, item.url, item.icon,
-                                "text/x-plasmoidservicename", item.m.pluginName);
-                        } else {
-                            dragHelper.startDrag(kicker, item.url, item.icon);
+                            pressX = pressY = -1;
+                            pressedItem = null;
                         }
 
-                        kicker.dragSource = item;
+            onPositionChanged: mouse => {
+                                   var item = pressedItem? pressedItem : updatePositionProperties(mouse.x, mouse.y);
 
-                        pressX = -1;
-                        pressY = -1;
-                    }
-                }
-            }
+                                   if (gridView.currentIndex !== -1) {
+                                       if (itemGrid.dragEnabled && pressX !== -1 && dragHelper.isDrag(pressX, pressY, mouse.x, mouse.y)) {
+                                           if ("pluginName" in item.m) {
+                                               dragHelper.startDrag(kicker, item.url, item.icon,
+                                                                    "text/x-plasmoidservicename", item.m.pluginName);
+                                           } else {
+                                               // console.log(kicker, item.url, item.icon);
+                                               // dragHelper.startDrag(kicker, item.url, item.icon);
+                                               dragHelper.startDrag(kicker,item.url);
+                                           }
+                                           kicker.dragSource = item;
+                                           pressX = -1;
+                                           pressY = -1;
+                                       }
+                                   }
+                               }
         }
     }
 }

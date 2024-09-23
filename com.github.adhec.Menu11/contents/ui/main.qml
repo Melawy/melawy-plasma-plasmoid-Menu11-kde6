@@ -1,6 +1,5 @@
 /***************************************************************************
  *   Copyright (C) 2014-2015 by Eike Hein <hein@kde.org>                   *
- *   Copyright (C) 2021 by Prateek SU <pankajsunal123@gmail.com>           *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -18,33 +17,32 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.12
-import QtQuick.Layouts 1.12
-import org.kde.plasma.plasmoid 2.0
+import QtQuick 2.0
+import QtQuick.Layouts 1.1
+
+import org.kde.plasma.plasmoid
 
 import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 3.0 as PlasmaComponents
+import org.kde.plasma.components 3.0 as PC3
 
 import org.kde.plasma.private.kicker 0.1 as Kicker
+import org.kde.plasma.plasma5support 2.0 as P5Support
+import org.kde.kirigami as Kirigami
+import org.kde.ksvg 1.0 as KSvg
 
-Item {
+PlasmoidItem {
+
     id: kicker
 
     anchors.fill: parent
 
     signal reset
 
-    property bool isDash: false
-
-    Plasmoid.preferredRepresentation: Plasmoid.fullRepresentation
-
-    Plasmoid.compactRepresentation: null
-    Plasmoid.fullRepresentation: compactRepresentation
+    preferredRepresentation: compactRepresentation
+    compactRepresentation: compactRepresentation
+    fullRepresentation: compactRepresentation
 
     property Item dragSource: null
-
-    property QtObject globalFavorites: rootModel.favoritesModel
-    property QtObject systemFavorites: rootModel.systemFavoritesModel
 
     function action_menuedit() {
         processRunner.runMenuEditor();
@@ -52,12 +50,16 @@ Item {
 
     Component {
         id: compactRepresentation
-        CompactRepresentation { }
+        CompactRepresentation {}
     }
 
-    Component {
-        id: menuRepresentation
-        MenuRepresentation { }
+    property QtObject globalFavorites: rootModel.favoritesModel
+    property QtObject systemFavorites: rootModel.systemFavoritesModel
+
+    Plasmoid.icon: Plasmoid.configuration.useCustomButtonImage ? Plasmoid.configuration.customButtonImage : Plasmoid.configuration.icon
+
+    onSystemFavoritesChanged: {
+        systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
     }
 
     Kicker.RootModel {
@@ -65,111 +67,97 @@ Item {
 
         autoPopulate: false
 
-        appNameFormat: plasmoid.configuration.appNameFormat
+        appNameFormat: 0
         flat: true
         sorted: true
+        showAllAppsCategorized: false // true
         showSeparators: false
-        appletInterface: plasmoid
-
+        appletInterface: kicker
         showAllApps: true
-        showAllAppsCategorized: true
-        showTopLevelItems: !isDash
-        showRecentApps: plasmoid.configuration.showRecentApps
-        showRecentDocs: plasmoid.configuration.showRecentDocs
-        showRecentContacts: plasmoid.configuration.showRecentContacts
-        recentOrdering: plasmoid.configuration.recentOrdering
+        showRecentApps: true
+        showRecentDocs: true
+        showPowerSession: false
 
         onShowRecentAppsChanged: {
-            plasmoid.configuration.showRecentApps = showRecentApps;
+            Plasmoid.configuration.showRecentApps = showRecentApps;
         }
 
         onShowRecentDocsChanged: {
-            plasmoid.configuration.showRecentDocs = showRecentDocs;
-        }
-
-        onShowRecentContactsChanged: {
-            plasmoid.configuration.showRecentContacts = showRecentContacts;
+            Plasmoid.configuration.showRecentDocs = showRecentDocs;
         }
 
         onRecentOrderingChanged: {
-            plasmoid.configuration.recentOrdering = recentOrdering;
-        }
-
-        onFavoritesModelChanged: {
-            if ("initForClient" in favoritesModel) {
-                favoritesModel.initForClient("org.kde.plasma.kicker.favorites.instance-" + plasmoid.id)
-
-                if (!plasmoid.configuration.favoritesPortedToKAstats) {
-                    favoritesModel.portOldFavorites(plasmoid.configuration.favoriteApps);
-                    plasmoid.configuration.favoritesPortedToKAstats = true;
-                }
-            } else {
-                favoritesModel.favorites = plasmoid.configuration.favoriteApps;
-            }
-
-            favoritesModel.maxFavorites = pageSize;
-        }
-
-        onSystemFavoritesModelChanged: {
-            systemFavoritesModel.enabled = false;
-            systemFavoritesModel.favorites = plasmoid.configuration.favoriteSystemActions;
-            systemFavoritesModel.maxFavorites = 6;
+            Plasmoid.configuration.recentOrdering = recentOrdering;
         }
 
         Component.onCompleted: {
-            if ("initForClient" in favoritesModel) {
-                favoritesModel.initForClient("org.kde.plasma.kicker.favorites.instance-" + plasmoid.id)
+            favoritesModel.initForClient("org.kde.plasma.kicker.favorites.instance-" + Plasmoid.id)
 
-                if (!plasmoid.configuration.favoritesPortedToKAstats) {
-                    favoritesModel.portOldFavorites(plasmoid.configuration.favoriteApps);
-                    plasmoid.configuration.favoritesPortedToKAstats = true;
+            if (!Plasmoid.configuration.favoritesPortedToKAstats) {
+                if (favoritesModel.count < 1) {
+                    favoritesModel.portOldFavorites(Plasmoid.configuration.favoriteApps);
                 }
-            } else {
-                favoritesModel.favorites = plasmoid.configuration.favoriteApps;
+                Plasmoid.configuration.favoritesPortedToKAstats = true;
             }
-
-            favoritesModel.maxFavorites = pageSize;
-            rootModel.refresh();
         }
     }
+
 
     Connections {
         target: globalFavorites
 
-        onFavoritesChanged: {
-            plasmoid.configuration.favoriteApps = target.favorites;
+        function onFavoritesChanged() {
+            Plasmoid.configuration.favoriteApps = target.favorites;
         }
     }
 
     Connections {
         target: systemFavorites
 
-        onFavoritesChanged: {
-            plasmoid.configuration.favoriteSystemActions = target.favorites;
+        function onFavoritesChanged() {
+            Plasmoid.configuration.favoriteSystemActions = target.favorites;
         }
     }
 
     Connections {
-        target: plasmoid.configuration
+        target: Plasmoid.configuration
 
-        onFavoriteAppsChanged: {
-            globalFavorites.favorites = plasmoid.configuration.favoriteApps;
+        function onFavoriteAppsChanged () {
+            globalFavorites.favorites = Plasmoid.configuration.favoriteApps;
         }
 
-        onFavoriteSystemActionsChanged: {
-            systemFavorites.favorites = plasmoid.configuration.favoriteSystemActions;
+        function onFavoriteSystemActionsChanged () {
+            systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
+        }
+
+        function onHiddenApplicationsChanged(){
+            rootModel.refresh(); // Force refresh on hidden
         }
     }
 
     Kicker.RunnerModel {
-        id: runnerModel
+         id: runnerModel
 
-        favoritesModel: globalFavorites
-        runners: plasmoid.configuration.useExtraRunners ? new Array("services").concat(plasmoid.configuration.extraRunners) : "services"
-        appletInterface: plasmoid
+         appletInterface: kicker
 
-        deleteWhenEmpty: false
-    }
+         favoritesModel: globalFavorites
+
+         runners: {
+             const results = ["krunner_services",
+                              "krunner_systemsettings",
+                              "krunner_sessions",
+                              "krunner_powerdevil",
+                              "calculator",
+                              "unitconverter"];
+
+             if (Plasmoid.configuration.useExtraRunners) {
+                 results.push(...Plasmoid.configuration.extraRunners);
+             }
+
+             return results;
+         }
+     }
+
 
     Kicker.DragHelper {
         id: dragHelper
@@ -179,8 +167,12 @@ Item {
         id: processRunner;
     }
 
-    PlasmaCore.FrameSvgItem {
-        id: highlightItemSvg
+    Kicker.WindowSystem {
+        id: windowSystem
+    }
+
+    KSvg.FrameSvgItem {
+        id : highlightItemSvg
 
         visible: false
 
@@ -188,34 +180,76 @@ Item {
         prefix: "hover"
     }
 
-    PlasmaCore.FrameSvgItem {
-        id: panelSvg
+    KSvg.FrameSvgItem {
+        id : panelSvg
 
         visible: false
 
         imagePath: "widgets/panel-background"
     }
 
-    PlasmaComponents.Label {
+    KSvg.FrameSvgItem {
+        id : scrollbarSvg
+
+        visible: false
+
+        imagePath: "widgets/scrollbar"
+    }
+
+    KSvg.FrameSvgItem {
+        id : backgroundSvg
+
+        visible: false
+
+        imagePath: "dialogs/background"
+    }
+
+
+    PC3.Label {
         id: toolTipDelegate
 
         width: contentWidth
-        height: contentHeight
+        height: undefined
 
         property Item toolTip
 
-        text: (toolTip != null) ? toolTip.text : ""
+        text: toolTip ? toolTip.text : ""
+        textFormat: Text.PlainText
     }
 
     function resetDragSource() {
         dragSource = null;
     }
 
+    function enableHideOnWindowDeactivate() {
+        kicker.hideOnWindowDeactivate = true;
+    }
+
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Edit Applications…")
+            icon.name: "kmenuedit"
+            visible: Plasmoid.immutability !== PlasmaCore.Types.SystemImmutable
+            onTriggered: processRunner.runMenuEditor()
+        }
+    ]
+
     Component.onCompleted: {
-        plasmoid.setAction("menuedit", i18n("Edit Applications..."));
+        // plasmoid.setAction("menuedit", i18n("Edit Applications..."));
+        // //rootModel.refreshed.connect(reset);
+        // //dragHelper.dropped.connect(resetDragSource);
 
-        rootModel.refreshed.connect(reset);
+        if (Plasmoid.hasOwnProperty("activationTogglesExpanded")) {
+            Plasmoid.activationTogglesExpanded = !kicker.isDash
+        }
 
+        windowSystem.focusIn.connect(enableHideOnWindowDeactivate);
+        kicker.hideOnWindowDeactivate = true;
+
+        //updateSvgMetrics();
+        //PlasmaCore.Theme.themeChanged.connect(updateSvgMetrics);
+        //rootModel.refreshed.connect(reset);
         dragHelper.dropped.connect(resetDragSource);
+
     }
 }

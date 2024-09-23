@@ -1,6 +1,5 @@
 /***************************************************************************
  *   Copyright (C) 2014 by Eike Hein <hein@kde.org>                        *
- *   Copyright (C) 2021 by Prateek SU <pankajsunal123@gmail.com>           *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -18,341 +17,216 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.12
-import QtQuick.Controls 2.5
+//import QtQuick 2.15
+//import QtQuick.Controls 2.15
+//import QtQuick.Dialogs 1.2
+//import QtQuick.Layouts 1.0
+//import org.kde.plasma.core 2.0 as PlasmaCore
+//import org.kde.plasma.components 2.0 as PlasmaComponents
+//import org.kde.kquickcontrolsaddons 2.0 as KQuickAddons
+//import org.kde.draganddrop 2.0 as DragDrop
+//import org.kde.kirigami 2.4 as Kirigami
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.kquickcontrolsaddons 2.0 as KQuickAddons
+import QtQuick 2.15
+import QtQuick.Layouts 1.0
+import QtQuick.Controls 2.15
 import org.kde.draganddrop 2.0 as DragDrop
-import org.kde.kirigami 2.3 as Kirigami
+import org.kde.kirigami 2.5 as Kirigami
+import org.kde.iconthemes as KIconThemes
+import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami 2.20 as Kirigami
+import org.kde.ksvg 1.0 as KSvg
+import org.kde.plasma.plasmoid 2.0
+import org.kde.kcmutils as KCM
 
-import org.kde.plasma.private.kicker 0.1 as Kicker
 
-Kirigami.FormLayout {
+
+KCM.SimpleKCM {
     id: configGeneral
 
-    anchors.left: parent.left
-    anchors.right: parent.right
-
-    property bool isDash: (plasmoid.pluginName === "org.kde.plasma.kickerdash")
 
     property string cfg_icon: plasmoid.configuration.icon
     property bool cfg_useCustomButtonImage: plasmoid.configuration.useCustomButtonImage
     property string cfg_customButtonImage: plasmoid.configuration.customButtonImage
-
-    property alias cfg_appNameFormat: appNameFormat.currentIndex
-
-    property alias cfg_menuPosition: menuPosition.currentIndex
-    property alias cfg_favGridModel: favGridModel.currentIndex
-    property alias cfg_recentGridModel: recentGridModel.currentIndex
-
-    property alias cfg_useExtraRunners: useExtraRunners.checked
-    property alias cfg_reduceIconSizeFooter: reduceIconSizeFooter.checked
-    property alias cfg_reduceIconSizeUserProfile: reduceIconSizeUserProfile.checked
-    property alias cfg_reducePinnedSize: reducePinnedSize.checked
-    property alias cfg_gridAllowTwoLines: gridAllowTwoLines.checked
-    property alias cfg_defaultAllApps: defaultAllApps.checked
-    property alias cfg_showDescription: showDescription.checked
-    property alias cfg_alwaysShowSearchBar: alwaysShowSearchBar.checked
-    property alias cfg_preferFullName: preferFullName.checked
-    property alias cfg_replaceExplorerIcon: replaceExplorerIcon.checked
-
     property alias cfg_numberColumns: numberColumns.value
     property alias cfg_numberRows: numberRows.value
 
-    property alias cfg_downIconsDocuments: downIconsDocuments.checked
-    property alias cfg_downIconsDownloads: downIconsDownloads.checked
-    property alias cfg_downIconsPictures: downIconsPictures.checked
-    property alias cfg_downIconsMusic: downIconsMusic.checked
-    property alias cfg_downIconsVideos: downIconsVideos.checked
-    property alias cfg_downIconsFileManager: downIconsFileManager.checked
-    property alias cfg_downIconsSystemSettings: downIconsSystemSettings.checked
-    property alias cfg_downIconsLock: downIconsLock.checked
-    property alias cfg_downIconsPowerOptions: downIconsPowerOptions.checked
+    property alias cfg_labels2lines: labels2lines.checked
 
-    Button {
-        id: iconButton
+    property alias cfg_appsIconSize: appsIconSize.currentIndex
+    property alias cfg_docsIconSize: docsIconSize.currentIndex
+    property alias cfg_displayPosition: displayPosition.currentIndex
 
-        Kirigami.FormData.label: i18n("Icon:")
+    Kirigami.FormLayout {
+        anchors.left: parent.left
+        anchors.right: parent.right
 
-        implicitWidth: previewFrame.width + units.smallSpacing * 2
-        implicitHeight: previewFrame.height + units.smallSpacing * 2
+        Button {
+            id: iconButton
 
-        // Just to provide some visual feedback when dragging;
-        // cannot have checked without checkable enabled
-        checkable: true
-        checked: dropArea.containsAcceptableDrag
+            Kirigami.FormData.label: i18n("Icon:")
 
-        onPressed: iconMenu.opened ? iconMenu.close() : iconMenu.open()
+            implicitWidth: previewFrame.width + Kirigami.Units.smallSpacing * 2
+            implicitHeight: previewFrame.height + Kirigami.Units.smallSpacing * 2
 
-        DragDrop.DropArea {
-            id: dropArea
+            // Just to provide some visual feedback when dragging;
+            // cannot have checked without checkable enabled
+            checkable: true
+            checked: dropArea.containsAcceptableDrag
 
-            property bool containsAcceptableDrag: false
+            onPressed: iconMenu.opened ? iconMenu.close() : iconMenu.open()
 
-            anchors.fill: parent
+            DragDrop.DropArea {
+                id: dropArea
 
-            onDragEnter: {
-                // Cannot use string operations (e.g. indexOf()) on "url" basic type.
-                var urlString = event.mimeData.url.toString();
+                property bool containsAcceptableDrag: false
 
-                // This list is also hardcoded in KIconDialog.
-                var extensions = [".png", ".xpm", ".svg", ".svgz"];
-                containsAcceptableDrag = urlString.indexOf("file:///") === 0 && extensions.some(function (extension) {
-                    return urlString.indexOf(extension) === urlString.length - extension.length; // "endsWith"
-                });
+                anchors.fill: parent
 
-                if (!containsAcceptableDrag) {
-                    event.ignore();
+                onDragEnter: {
+                    // Cannot use string operations (e.g. indexOf()) on "url" basic type.
+                    var urlString = event.mimeData.url.toString();
+
+                    // This list is also hardcoded in KIconDialog.
+                    var extensions = [".png", ".xpm", ".svg", ".svgz"];
+                    containsAcceptableDrag = urlString.indexOf("file:///") === 0 && extensions.some(function (extension) {
+                        return urlString.indexOf(extension) === urlString.length - extension.length; // "endsWith"
+                    });
+
+                    if (!containsAcceptableDrag) {
+                        event.ignore();
+                    }
+                }
+                onDragLeave: containsAcceptableDrag = false
+
+                onDrop: {
+                    if (containsAcceptableDrag) {
+                        // Strip file:// prefix, we already verified in onDragEnter that we have only local URLs.
+                        iconDialog.setCustomButtonImage(event.mimeData.url.toString().substr("file://".length));
+                    }
+                    containsAcceptableDrag = false;
                 }
             }
-            onDragLeave: containsAcceptableDrag = false
 
-            onDrop: {
-                if (containsAcceptableDrag) {
-                    // Strip file:// prefix, we already verified in onDragEnter that we have only local URLs.
-                    iconDialog.setCustomButtonImage(event.mimeData.url.toString().substr("file://".length));
+            KIconThemes.IconDialog {
+                id: iconDialog
+
+                function setCustomButtonImage(image) {
+                    configGeneral.cfg_customButtonImage = image || configGeneral.cfg_icon || "start-here-kde-symbolic"
+                    configGeneral.cfg_useCustomButtonImage = true;
                 }
-                containsAcceptableDrag = false;
-            }
-        }
 
-        KQuickAddons.IconDialog {
-            id: iconDialog
-
-            function setCustomButtonImage(image) {
-                cfg_customButtonImage = image || cfg_icon || "start-here-kde"
-                cfg_useCustomButtonImage = true;
+                onIconNameChanged: setCustomButtonImage(iconName);
             }
 
-            onIconNameChanged: setCustomButtonImage(iconName);
-        }
-
-        PlasmaCore.FrameSvgItem {
-            id: previewFrame
-            anchors.centerIn: parent
-            imagePath: plasmoid.location === PlasmaCore.Types.Vertical || plasmoid.location === PlasmaCore.Types.Horizontal
-                ? "widgets/panel-background" : "widgets/background"
-            width: units.iconSizes.large + fixedMargins.left + fixedMargins.right
-            height: units.iconSizes.large + fixedMargins.top + fixedMargins.bottom
-
-            PlasmaCore.IconItem {
+            KSvg.FrameSvgItem {
+                id: previewFrame
                 anchors.centerIn: parent
-                width: units.iconSizes.large
-                height: width
-                source: cfg_useCustomButtonImage ? cfg_customButtonImage : cfg_icon
+                imagePath: Plasmoid.location === PlasmaCore.Types.Vertical || Plasmoid.location === PlasmaCore.Types.Horizontal
+                           ? "widgets/panel-background" : "widgets/background"
+                width: Kirigami.Units.iconSizes.large + fixedMargins.left + fixedMargins.right
+                height: Kirigami.Units.iconSizes.large + fixedMargins.top + fixedMargins.bottom
+
+                Kirigami.Icon {
+                    anchors.centerIn: parent
+                    width: Kirigami.Units.iconSizes.large
+                    height: width
+                    source: configGeneral.cfg_useCustomButtonImage ? configGeneral.cfg_customButtonImage : configGeneral.cfg_icon
+                }
             }
-        }
 
-        Menu {
-            id: iconMenu
+            Menu {
+                id: iconMenu
 
-            // Appear below the button
-            y: +parent.height
+                // Appear below the button
+                y: +parent.height
 
-            onClosed: iconButton.checked = false;
+                onClosed: iconButton.checked = false;
 
-            MenuItem {
-                text: i18nc("@item:inmenu Open icon chooser dialog", "Choose...")
-                icon.name: "document-open-folder"
-                onClicked: iconDialog.open()
-            }
-            MenuItem {
-                text: i18nc("@item:inmenu Reset icon to default", "Clear Icon")
-                icon.name: "edit-clear"
-                onClicked: {
-                    cfg_icon = "start-here-kde"
-                    cfg_useCustomButtonImage = false
+                MenuItem {
+                    text: i18nc("@item:inmenu Open icon chooser dialog", "Choose…")
+                    icon.name: "document-open-folder"
+                    onClicked: iconDialog.open()
+                }
+                MenuItem {
+                    text: i18nc("@item:inmenu Reset icon to default", "Clear Icon")
+                    icon.name: "edit-clear"
+                    onClicked: {
+                        configGeneral.cfg_icon = "start-here-kde-symbolic"
+                        configGeneral.cfg_useCustomButtonImage = false
+                    }
                 }
             }
         }
-    }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        ComboBox {
+            id: appsIconSize
+            Kirigami.FormData.label: i18n("Apps icon size:")
+            Layout.fillWidth: true
+            model: [i18n("Small"),i18n("Medium"),i18n("Large"), i18n("Huge")]
+        }
+
+        ComboBox {
+            id: docsIconSize
+            Kirigami.FormData.label: i18n("Docs icon size:")
+            Layout.fillWidth: true
+            model: [i18n("Small"),i18n("Medium"),i18n("Large"), i18n("Huge")]
+        }
 
 
-    Item {
-        Kirigami.FormData.isSection: true
-    }
+        ComboBox {
 
-    ComboBox {
-        id: menuPosition
+            Kirigami.FormData.label: i18n("Menu position")
+            id: displayPosition
+            model: [
+                i18n("Default"),
+                i18n("Center"),
+                i18n("Center bottom"),
+            ]
+            //onActivated: cfg_displayPosition = currentIndex
+        }
 
-        Kirigami.FormData.label: i18n("Menu Position:")
 
-        model: [i18n("Center"), i18n("On Edge"), i18n("Auto")]
-    }
+        CheckBox {
+            id: labels2lines
+            text: i18n("Show labels in two lines")
+            visible: false // TODO
+        }
 
-    Item {
-        Kirigami.FormData.isSection: true
-    }
+        SpinBox{
+            id: numberColumns
 
-    ComboBox {
-        id: favGridModel
+            from: 3
+            to: 15
+            Kirigami.FormData.label: i18n("Number of columns")
 
-        Kirigami.FormData.label: i18n("Pinned item:")
+        }
 
-        model: [i18n("Favourite apps"), i18n("Recent apps"), i18n("Recent documents")]
-    }
+        SpinBox{
+            id: numberRows
+            from: 1
+            to: 15
+            Kirigami.FormData.label: i18n("Number of rows")
+        }
 
-    Item {
-        Kirigami.FormData.isSection: true
-    }
+        RowLayout{
 
-    ComboBox {
-        id: recentGridModel
+            visible: false
+            Button {
+                text: i18n("Unhide all hidden applications")
+                onClicked: {
+                    plasmoid.configuration.hiddenApplications = [""];
+                    unhideAllAppsPopup.text = i18n("Unhidden!");
+                }
+            }
+            Label {
+                id: unhideAllAppsPopup
+            }
+        }
 
-        Kirigami.FormData.label: i18n("Recommended item:")
-
-        model: [i18n("Recent documents"), i18n("Recent apps"), i18n("Favourite apps"), i18n("None")]
-    }
-
-    Item {
-        Kirigami.FormData.isSection: true
-    }
-
-    SpinBox{
-        id: numberColumns
-
-        Kirigami.FormData.label: i18n("Number of columns in grid:")
-
-        from: 4
-        to: 10
-    }
-
-    SpinBox{
-        id: numberRows
-
-        Kirigami.FormData.label: i18n("Number of rows in grid:")
-
-        from: 1
-        to: 10
-    }
-
-    Item {
-        Kirigami.FormData.isSection: true
-    }
-
-    CheckBox {
-        id: defaultAllApps
-        Kirigami.FormData.label: i18n("Panel Properties:")
-        text: i18n("Show All apps by default")
-    }
-
-    CheckBox {
-        id: gridAllowTwoLines
-        text: i18n("Allow label to have two lines (Pinned)")
-    }
-
-    CheckBox {
-        id: showDescription
-        text: i18n("Show Description for all apps and search item")
-    }
-
-    CheckBox {
-        id: alwaysShowSearchBar
-        text: i18n("Always Show Search Bar")
-    }
-
-    CheckBox {
-        id: preferFullName
-        text: i18n("Prefer showing full name, instead of login name")
-    }
-
-    Item {
-        Kirigami.FormData.isSection: true
-    }
-
-    CheckBox {
-        id: replaceExplorerIcon
-        Kirigami.FormData.label: i18n("Icon Properties:")
-        text: i18n("Replace Explorer icon in footer")
-    }
-
-    CheckBox {
-        id: reduceIconSizeUserProfile
-        text: i18n("Reduce Icon Size for User Profile")
-    }
-
-    CheckBox {
-        id: reduceIconSizeFooter
-        text: i18n("Reduce Icon Size for Footer")
-    }
-
-    CheckBox {
-        id: reducePinnedSize
-        text: i18n("Reduce Icon Size for Pinned item")
-    }
-
-    Item {
-        Kirigami.FormData.isSection: true
-    }
-
-    ComboBox {
-        id: appNameFormat
-
-        Kirigami.FormData.label: i18n("Show applications as:")
-
-        model: [i18n("Name only"), i18n("Description only"), i18n("Name (Description)"), i18n("Description (Name)")]
-    }
-
-    Item {
-        Kirigami.FormData.isSection: true
-    }
-
-    CheckBox {
-        id: downIconsDocuments
-        Kirigami.FormData.label: i18n("Icons on Bottom bar:")
-        text: i18n("Documents")
-    }
-
-    CheckBox {
-        id: downIconsPictures
-        text: i18n("Pictures")
-    }
-
-    CheckBox {
-        id: downIconsMusic
-        text: i18n("Music")
-    }
-
-    CheckBox {
-        id: downIconsDownloads
-        text: i18n("Downloads")
-    }
-
-    CheckBox {
-        id: downIconsVideos
-        text: i18n("Videos")
-    }
-
-    CheckBox {
-        id: downIconsFileManager
-        text: i18n("File manager")
-    }
-
-    CheckBox {
-        id: downIconsSystemSettings
-        text: i18n("System settings")
-    }
-
-    CheckBox {
-        id: downIconsLock
-        text: i18n("Lock screen")
-    }
-
-    CheckBox {
-        id: downIconsPowerOptions
-        text: i18n("Power options")
-    }
-
-    Item {
-        Kirigami.FormData.isSection: true
-    }
-
-    CheckBox {
-        id: useExtraRunners
-
-        Kirigami.FormData.label: i18n("Search:")
-
-        text: i18n("Expand search to bookmarks, files and emails")
     }
 }

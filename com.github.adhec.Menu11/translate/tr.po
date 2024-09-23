@@ -1,253 +1,219 @@
-# Translation of menu11 in Turkish
-# Copyright (C) 2021
-# This file is distributed under the same license as the menu11 package.
-# Alper Tiryakioğlu <EMAIL@ADDRESS>, YEAR.
+# Translation of dittomenu in tr
+# Copyright (C) 2022
+# This file is distributed under the same license as the dittomenu package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: menu11\n"
+"Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:32+0500\n"
-"PO-Revision-Date: 2021-07-25 20:45+0300\n"
-"Last-Translator: Alper Tiryakioğlu\n"
-"Language-Team:\n"
-"Language: Turkish\n"
+"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../contents/code/tools.js
-msgid "Remove from Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Add to Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On All Activities"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Language: tr_TR\n"
+"X-Source-Language: C\n"
 
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "Genel"
 
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Favorilerden Çıkar"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Favorilerden Ekle"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "Tüm Etkinliklerde"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
+
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
-msgstr "Simge:"
+msgstr "Sİmge:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose..."
+msgid "Choose…"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
+msgstr "Simgeyi Temizle"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Apps icon size:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Menu Position:"
-msgstr "Menü Konumu:"
+msgid "Small"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Medium"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Large"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Huge"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Docs icon size:"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Menu position"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Default"
+msgstr "Varsayılan"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Center"
-msgstr "Ortada"
+msgstr "Orta"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "On Edge"
-msgstr "Köşede"
+msgid "Center bottom"
+msgstr "Orta alt"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Auto"
-msgstr "Otomatik"
+msgid "Show labels in two lines"
+msgstr "Etiketleri iki satırda göster"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "Sabitlenen öğeler:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Favourite apps"
-msgstr "Sık kullanılan uygulamalar"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recent apps"
-msgstr "Son kullanılan uygulamalar"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recent documents"
-msgstr "En son belgeler"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "Önerilen öğeler:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "None"
-msgstr "Hiçbiri"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of columns in grid:"
-msgstr "Sütun sayısı:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of rows in grid:"
-msgstr "Satır sayısı:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Panel Properties:"
-msgstr "Panel Özellikleri:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show All apps by default"
-msgstr "Varsayılan olarak Tüm uygulamaları göster"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Allow label to have two lines (Pinned)"
-msgstr "Etiketlerin iki satırı kaplamasına izin ver (Sabitlenmiş öğeler'de)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show Description for all apps and search item"
-msgstr "Tüm uygulamalar ve arama sonuçları için açıklama göster"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Always Show Search Bar"
-msgstr "Her zaman Arama Çubuğu'nu göster"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Prefer showing full name, instead of login name"
-msgstr "Kullanıcı adı yerine tam ismi göstermeyi tercih et."
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icon Properties:"
-msgstr "Simge Özellikleri:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Replace Explorer icon in footer"
-msgstr "Alt Bilgideki dosya gezgini simgesini değiştirin"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for User Profile"
-msgstr "Profil resminin simge boyutunu küçült"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Footer"
-msgstr "Alt çubuk öğeleri için simge boyutunu küçült"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Pinned item"
-msgstr "Sabitlenmiş öğelerin simge boyutunu küçült"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show applications as:"
-msgstr "Uygulamaları gösterme şekli:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name only"
-msgstr "Sadece Ad"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description only"
-msgstr "Sadece Açıklama"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name (Description)"
-msgstr "Ad (Açıklama)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description (Name)"
-msgstr "Açıklama (Ad)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icons on Bottom bar:"
-msgstr "Alt çubuktaki simgeler:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Documents"
-msgstr "Belgeler"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Pictures"
-msgstr "Resimler"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Music"
-msgstr "Müzik"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Downloads"
-msgstr "İndirilenler"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Videos"
-msgstr "Videolar"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "File manager"
-msgstr "Dosya yöneticisi"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "System settings"
-msgstr "Sistem ayarları"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Lock screen"
-msgstr "Ekranı kilitle"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Power options"
-msgstr "Güç seçenekleri"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Search:"
-msgstr "Arama:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Expand search to bookmarks, files and emails"
-msgstr "Aramaları yer imlerine, dosyalara ve e-maillere genişlet"
-
-#: ../contents/ui/Footer.qml
-msgid "Go to user settings"
-msgstr "Kullanıcı ayarları'na gidin"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Type here to search"
-msgstr "Aramak için buraya yazın"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "All apps"
-msgstr "Tüm uygulamalar"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Recommended"
-msgstr "Önerilenler"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Pinned"
-msgstr "Sabitlenmiş"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Geri"
-
-#: ../contents/ui/main.qml
-msgid "Edit Applications..."
+msgid "Number of columns"
 msgstr ""
 
-#~ msgid "Menu 11"
-#~ msgstr "Menu 11"
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Number of rows"
+msgstr ""
 
-#~ msgid "A highly customizable launcher inspired from windows 11 menu. Fork of MenuZ."
-#~ msgstr "Windows 11 menüsünden ilham almış, yüksek derecede kişiselleştirilebilir çalıştırıcı. MenuZ çatallaması."
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Unhide all hidden applications"
+msgstr "Tüm gizli uygulamaları göster"
 
-#~ msgid "More"
-#~ msgstr "Daha fazla"
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Unhidden!"
+msgstr "Gizli!"
+
+#: ../contents/ui/Footer.qml
+msgid "User Home"
+msgstr "Kullanıcı Ana Sayfası"
+
+#: ../contents/ui/Footer.qml
+msgid "System Preferences"
+msgstr "Sistem Tercihleri"
+
+#: ../contents/ui/Footer.qml
+msgid "Shutdown"
+msgstr ""
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Type here to search ..."
+msgstr "Aramak için buraya yazınız ..."
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Pinned"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "All apps"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Recent documents"
+msgstr ""
+
+#~ msgid "Ditto Menu"
+#~ msgstr "Ditto Menu"
+
+#~ msgid "A configurable launcher menu"
+#~ msgstr "Yapılandırılabilir bir başlatıcı menüsü"
+
+#~ msgid "On The Current Activity"
+#~ msgstr "Mevcut Etkinlik Üzerine"
+
+#~ msgid "Show In Favorites"
+#~ msgstr "Favorilerde Göster"
+
+#~ msgctxt "@item:inmenu Open icon chooser dialog"
+#~ msgid "Choose..."
+#~ msgstr "Seçmek..."
+
+#~ msgid "Show favorites first"
+#~ msgstr "Önce favorileri göster"
+
+#~ msgid "Edit Applications..."
+#~ msgstr "Uygulamaları Düzenle..."
+
+#~ msgid "Hi, "
+#~ msgstr "Merhaba, "
+
+#~ msgctxt "@action"
+#~ msgid "Lock Screen"
+#~ msgstr "Kilit Ekranı"
+
+#~ msgid "Behavior"
+#~ msgstr "Davranış"
+
+#~ msgid "Show applications as:"
+#~ msgstr "Uygulamaları şu şekilde göster:"
+
+#~ msgid "Name only"
+#~ msgstr "Sadece isim"
+
+#~ msgid "Description only"
+#~ msgstr "Yalnızca açıklama"
+
+#~ msgid "Name (Description)"
+#~ msgstr "İsim (Açıklama)"
+
+#~ msgid "Description (Name)"
+#~ msgstr "Açıklama (İsim)"
+
+#~ msgid "Menu position:"
+#~ msgstr "Menü konumu:"
+
+#~ msgid "Search"
+#~ msgstr "Ara"
+
+#~ msgid "Expand search to bookmarks, files and emails"
+#~ msgstr "Aramayı yer imlerine, dosyalara ve e-postalara genişletin"
+
+#~ msgid "Show user icon"
+#~ msgstr "Kullanıcı simgesini göster"
+
+#~ msgid "Grid"
+#~ msgstr "Izgara"
+
+#~ msgid "Number of columns in grid"
+#~ msgstr "Izgaradaki sütun sayısı"
+
+#~ msgid "Number of rows in grid"
+#~ msgstr "Izgaradaki satır sayısı"

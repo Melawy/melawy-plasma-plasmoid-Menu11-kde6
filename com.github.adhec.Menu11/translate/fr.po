@@ -1,253 +1,179 @@
-# Translation of menu11 in French
-# Copyright (C) 2021
-# This file is distributed under the same license as the menu11 package.
-# GolDNenex <goldnenex@gmail.com>, 2021.
-# Alan Paris <Alan90000@yahoo.com>, 2021.
+# Translation of dittomenu in fr
+# Copyright (C) 2023
+# This file is distributed under the same license as the dittomenu package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: menu11\n"
+"Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:32+0500\n"
-"PO-Revision-Date: 2021-10-27 HO:MI+ZONE\n"
-"Last-Translator: Alan Paris <Alan90000@yahoo.com>\n"
-"Language-Team: \n"
-"Language: French\n"
+"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: omano\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../contents/code/tools.js
-msgid "Remove from Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Add to Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On All Activities"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
 
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "Général"
 
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Enlever des Favoris"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Ajouter aux Favoris"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "Sur toutes les Activités"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
+
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
-msgstr "Icône :"
+msgstr "Icône:"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose..."
+msgid "Choose…"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
+msgstr "Supprimer l'icône"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Apps icon size:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Menu Position:"
-msgstr "Position du menu :"
+msgid "Small"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Medium"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Large"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Huge"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Docs icon size:"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Menu position"
+msgstr "Position du menu"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Default"
+msgstr "Défaut"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Center"
-msgstr "Centrer"
+msgstr "Centre"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "On Edge"
-msgstr "Au bord"
+msgid "Center bottom"
+msgstr "Milieu en bas"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Auto"
-msgstr "Automatique"
+msgid "Show labels in two lines"
+msgstr "Voir les étiquettes sur deux lignes"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "Élément épinglé :"
+msgid "Number of columns"
+msgstr "Nombre de colonnes"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Favourite apps"
-msgstr "Applications préférées"
+msgid "Number of rows"
+msgstr "Nombre de lignes"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recent apps"
-msgstr "Applications récentes"
+msgid "Unhide all hidden applications"
+msgstr "Ne plus cacher les applications"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recent documents"
-msgstr "Documents récents"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "Élément recommandé :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "None"
-msgstr "Aucun"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of columns in grid:"
-msgstr "Nombre de colonnes dans la grille :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of rows in grid:"
-msgstr "Nombre de lignes dans la grille :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Panel Properties:"
-msgstr "Propriétés du panneau :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show All apps by default"
-msgstr "Afficher toutes les applications par défaut"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Allow label to have two lines (Pinned)"
-msgstr "Autoriser l'étiquette d'avoir deux lignes (épinglées)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show Description for all apps and search item"
-msgstr "Afficher la description pour toutes les applications et l'élément de recherche"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Always Show Search Bar"
-msgstr "Toujours afficher la barre de recherche"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Prefer showing full name, instead of login name"
-msgstr "Afficher le nom complet en lieu et place du nom d'utilisateur"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icon Properties:"
-msgstr "Propriétés de l'icône :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Replace Explorer icon in footer"
-msgstr "Remplacer l'icône de l'explorateur en bas de page"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for User Profile"
-msgstr "Réduire la taille des icônes pour le profil utilisateur"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Footer"
-msgstr "Réduire la taille des icônes en bas de page"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Pinned item"
-msgstr "Réduire la taille de l'icône pour l'élément épinglé"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show applications as:"
-msgstr "Afficher les applications comme :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name only"
-msgstr "Nom uniquement"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description only"
-msgstr "Description uniquement"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name (Description)"
-msgstr "Nom (Description)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description (Name)"
-msgstr "Description (Nom)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icons on Bottom bar:"
-msgstr "Icônes sur la barre du bas :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Documents"
-msgstr "Documents"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Pictures"
-msgstr "Images"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Music"
-msgstr "Musique"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Downloads"
-msgstr "Téléchargements"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Videos"
-msgstr "Vidéos"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "File manager"
-msgstr "Gestionnaire de fichiers"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "System settings"
-msgstr "Paramètres système"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Lock screen"
-msgstr "Verrouiller l'écran"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Power options"
-msgstr "Options d'alimentation"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Search:"
-msgstr "Recherche :"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Expand search to bookmarks, files and emails"
-msgstr "Étendre la recherche dans les signets, les fichiers et les courriels"
+msgid "Unhidden!"
+msgstr "Plus cachées!"
 
 #: ../contents/ui/Footer.qml
-msgid "Go to user settings"
-msgstr "Aller aux paramètres de l'utilisateur"
+msgid "User Home"
+msgstr "Dossier Personnel"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Type here to search"
-msgstr "Tapez ici pour effectuer une recherche"
+#: ../contents/ui/Footer.qml
+msgid "System Preferences"
+msgstr "Préférences Système"
 
-#: ../contents/ui/MainColumnItem.qml
+#: ../contents/ui/Footer.qml
+msgid "Shutdown"
+msgstr ""
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Type here to search ..."
+msgstr "Rechercher ..."
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Pinned"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
 msgid "All apps"
 msgstr "Toutes les applications"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Recommended"
-msgstr "Nos recommandations"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Pinned"
-msgstr "Épinglé"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Retour"
-
-#: ../contents/ui/main.qml
-msgid "Edit Applications..."
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Recent documents"
 msgstr ""
 
-#~ msgid "Menu 11"
-#~ msgstr "Menu 11"
+#~ msgid "Ditto Menu"
+#~ msgstr "Ditto Menu"
 
-#~ msgid "A highly customizable launcher inspired from windows 11 menu. Fork of MenuZ."
-#~ msgstr "Un lanceur hautement personnalisable inspiré du menu Windows 11. Fork de MenuZ."
+#~ msgid "A configurable launcher menu"
+#~ msgstr "Un menu de lancement configurable"
 
-#~ msgid "More"
-#~ msgstr "Plus"
+#~ msgid "On The Current Activity"
+#~ msgstr "Sur l'Activité actuelle"
+
+#~ msgid "Show In Favorites"
+#~ msgstr "Voir dans les Favoris"
+
+#~ msgctxt "@item:inmenu Open icon chooser dialog"
+#~ msgid "Choose..."
+#~ msgstr "Choisir..."
+
+#~ msgid "Show favorites first"
+#~ msgstr "Voir les Favoris en premier"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Verrouiller l'écran"
+
+#~ msgid "Leave ..."
+#~ msgstr "Quitter ..."
+
+#~ msgid "Hi, "
+#~ msgstr "Salut, "
+
+#~ msgid "Favorites"
+#~ msgstr "Favoris"

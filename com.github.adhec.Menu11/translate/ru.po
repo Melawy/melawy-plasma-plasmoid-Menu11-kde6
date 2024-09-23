@@ -1,246 +1,225 @@
-# Translation of Menu11 in Russian
-# Copyright (C) 2024
-# This file is distributed under the same license as the Menu11 package.
-# Valeria Fadeeva <valeria@fadeeva.me>, 2024.
+# Translation of dittomenu in pl
+# Copyright (C) 2022
+# This file is distributed under the same license as the dittomenu package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR..
 #
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Menu11\n"
+"Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:32+0500\n"
-"PO-Revision-Date: 2024-01-03 19:10+0500\n"
-"Last-Translator: Valeria Fadeeva <valeria@fadeeva.me>\n"
-"Language-Team: \n"
+"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Edward Karate <edward.karate@ya.ru>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.0\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-
-#: ../contents/code/tools.js
-msgid "Remove from Favorites"
-msgstr "Удалить из избранного"
-
-#: ../contents/code/tools.js
-msgid "Add to Favorites"
-msgstr "Добавить в избранное"
-
-#: ../contents/code/tools.js
-msgid "On All Activities"
-msgstr "На всех активностях"
-
-#: ../contents/code/tools.js
-msgid "On the Current Activity"
-msgstr "На текущей активности"
-
-#: ../contents/code/tools.js
-msgid "Show in Favorites"
-msgstr "Показать в избранном"
 
 #: ../contents/config/config.qml
 msgid "General"
-msgstr "Общее"
+msgstr "Общие"
+
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Убрать из избранного"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Добавить в избранное"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "По всем видам деятельности"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr "В текущей активности"
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr "Показать в Избранном"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
-msgstr "Иконка:"
+msgstr "Значок"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose..."
-msgstr "Выбрать..."
+msgid "Choose…"
+msgstr "Выбор…"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
-msgstr "Очистить"
+msgstr "Очистить значок"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Menu Position:"
-msgstr "Позиция меню:"
+msgid "Apps icon size:"
+msgstr "Размер значков приложений"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Small"
+msgstr "Маленький"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Medium"
+msgstr "Средний"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Large"
+msgstr "Большой"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Huge"
+msgstr "Огромный"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Docs icon size:"
+msgstr "Размер знаков документов"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Menu position"
+msgstr "Положение меню"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Default"
+msgstr "По умолчанию"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Center"
 msgstr "Центр"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "On Edge"
-msgstr "На краю"
+msgid "Center bottom"
+msgstr "Снизу по центру"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Auto"
-msgstr "Автоматически"
+msgid "Show labels in two lines"
+msgstr "Отображать метки в две строки"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "Избранное:"
+msgid "Number of columns"
+msgstr "Количество колонок"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Favourite apps"
-msgstr "Избранные приложения"
+msgid "Number of rows"
+msgstr "Количество строк"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recent apps"
-msgstr "Последние приложения"
+msgid "Unhide all hidden applications"
+msgstr "Показать все скрытые приложения"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recent documents"
-msgstr "Недавние документы"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "Рекомендуемое:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "None"
-msgstr "Ничего"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of columns in grid:"
-msgstr "Количество столбцов в сетке:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of rows in grid:"
-msgstr "Количество строк в сетке:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Panel Properties:"
-msgstr "Свойства панели:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show All apps by default"
-msgstr "Показывать все приложения по умолчанию"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Allow label to have two lines (Pinned)"
-msgstr "Разрешить значку иметь две строки (Закреплен)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show Description for all apps and search item"
-msgstr "Показать описание для всех приложений и элементов поиска"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Always Show Search Bar"
-msgstr "Всегда показывать панель поиска"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Prefer showing full name, instead of login name"
-msgstr "Предпочтение показывать полное имя вместо логина для входа в систему"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icon Properties:"
-msgstr "Свойства иконок:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Replace Explorer icon in footer"
-msgstr "Замените значок проводника в нижнем колонтитуле"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for User Profile"
-msgstr "Уменьшение размера значка для профиля пользователя"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Footer"
-msgstr "Уменьшение размера значка для нижнего колонтитула"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Pinned item"
-msgstr "Уменьшение размера значка для закрепленного элемента"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show applications as:"
-msgstr "Показывать приложения как:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name only"
-msgstr "Только название"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description only"
-msgstr "Только описание"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name (Description)"
-msgstr "Название (Описание)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description (Name)"
-msgstr "Описание (Название)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icons on Bottom bar:"
-msgstr "Значки на нижней панели:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Documents"
-msgstr "Документы"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Pictures"
-msgstr "Изображения"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Music"
-msgstr "Музыка"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Downloads"
-msgstr "Загрузки"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Videos"
-msgstr "Видео"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "File manager"
-msgstr "Файловый менеджер"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "System settings"
-msgstr "Настройки системы"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Lock screen"
-msgstr "Экран блокировки"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Power options"
-msgstr "Параметры питания"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Search:"
-msgstr "Поиск:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Expand search to bookmarks, files and emails"
-msgstr "Расширить поиск на закладки, файлы и электронную почту"
+msgid "Unhidden!"
+msgstr "Показаны!"
 
 #: ../contents/ui/Footer.qml
-msgid "Go to user settings"
-msgstr "Переход к настройкам пользователя"
+msgid "User Home"
+msgstr "Домашняя папка"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Type here to search"
-msgstr "Нажмите здесь для поиска"
+#: ../contents/ui/Footer.qml
+msgid "System Preferences"
+msgstr "Параметры системы"
 
-#: ../contents/ui/MainColumnItem.qml
+#: ../contents/ui/Footer.qml
+msgid "Shutdown"
+msgstr "Выключение"
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
+msgstr "Редактировать приложения"
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Type here to search ..."
+msgstr "Введите текст для поиска ..."
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Pinned"
+msgstr "Закрепленные"
+
+#: ../contents/ui/MenuRepresentation.qml
 msgid "All apps"
 msgstr "Все приложения"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Recommended"
-msgstr "Рекомендуемое"
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Recent documents"
+msgstr "Последние документы"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Pinned"
-msgstr "Избранное"
+#~ msgid "Ditto Menu"
+#~ msgstr "Ditto Menu"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Назад"
+#~ msgid "A configurable launcher menu"
+#~ msgstr "Настраиваемое меню приложений"
 
-#: ../contents/ui/main.qml
-msgid "Edit Applications..."
-msgstr "Редактировать список приложений"
+#~ msgid "On The Current Activity"
+#~ msgstr "О текущей деятельности"
+
+#~ msgid "Show In Favorites"
+#~ msgstr "Показать в Избранном"
+
+#~ msgctxt "@item:inmenu Open icon chooser dialog"
+#~ msgid "Choose..."
+#~ msgstr "Выбрать..."
+
+#~ msgid "Show favorites first"
+#~ msgstr "Сначала показать избранное"
+
+#~ msgid "Edit Applications..."
+#~ msgstr "Редактировать меню..."
+
+#~ msgid "Lock Screen"
+#~ msgstr "Заблокировать"
+
+#~ msgid "Leave ..."
+#~ msgstr "Выход ..."
+
+#~ msgid "Hi, "
+#~ msgstr "Привет, "
+
+#~ msgid "Favorites"
+#~ msgstr "Избранное"
+
+#~ msgctxt "@action"
+#~ msgid "Lock Screen"
+#~ msgstr "Заблокировать"
+
+#~ msgid "Behavior"
+#~ msgstr "Поведение"
+
+#~ msgid "Show applications as:"
+#~ msgstr "Показывать приложения в виде:"
+
+#~ msgid "Name only"
+#~ msgstr "Только имя"
+
+#~ msgid "Description only"
+#~ msgstr "Только описание"
+
+#~ msgid "Name (Description)"
+#~ msgstr "Имя (Описание)"
+
+#~ msgid "Description (Name)"
+#~ msgstr "Описание (Имя)"
+
+#~ msgid "Menu position:"
+#~ msgstr "Позиция меню"
+
+#~ msgid "Search"
+#~ msgstr "Поиск"
+
+#~ msgid "Expand search to bookmarks, files and emails"
+#~ msgstr "Расширить поиск по закладкам, файлам и почте"
+
+#~ msgid "Show user icon"
+#~ msgstr "Показать иконку пользователя"
+
+#~ msgid "Grid"
+#~ msgstr "Сетка"
+
+#~ msgid "Number of columns in grid"
+#~ msgstr "Количество колонок в сетке"
+
+#~ msgid "Number of rows in grid"
+#~ msgstr "Количество строк в сетке"

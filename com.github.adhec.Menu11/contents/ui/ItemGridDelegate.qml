@@ -1,48 +1,40 @@
-/***************************************************************************
- *   Copyright (C) 2015 by Eike Hein <hein@kde.org>                        *
- *   Copyright (C) 2021 by Prateek SU <pankajsunal123@gmail.com>           *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU General Public License as published by  *
- *   the Free Software Foundation; either version 2 of the License, or     *
- *   (at your option) any later version.                                   *
- *                                                                         *
- *   This program is distributed in the hope that it will be useful,       *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU General Public License for more details.                          *
- *                                                                         *
- *   You should have received a copy of the GNU General Public License     *
- *   along with this program; if not, write to the                         *
- *   Free Software Foundation, Inc.,                                       *
- *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
- ***************************************************************************/
+/*
+    SPDX-FileCopyrightText: 2015 Eike Hein <hein@kde.org>
 
-import QtQuick 2.12
-import QtQuick.Layouts 1.12
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 3.0 as PlasmaComponents
+import QtQuick
 
-import "../code/tools.js" as Tools
+import org.kde.plasma.components 3.0 as PlasmaComponents3
+import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami 2.20 as Kirigami
+import QtQuick.Layouts 1.1
+import "code/tools.js" as Tools
 
 Item {
     id: item
+
     width: GridView.view.cellWidth
     height: GridView.view.cellHeight
+
+    enabled: !model.disabled
+
+    property int iconSize
     property bool showLabel: true
-    property bool showDescription: false
-    property bool increaseLeftSpacing: false
+
     property int itemIndex: model.index
     property string favoriteId: model.favoriteId !== undefined ? model.favoriteId : ""
     property url url: model.url !== undefined ? model.url : ""
     property variant icon: model.decoration !== undefined ? model.decoration : ""
     property var m: model
     property bool hasActionList: ((model.favoriteId !== null)
-        || (("hasActionList" in model) && (model.hasActionList === true)))
+                                  || (("hasActionList" in model) && (model.hasActionList === true)))
 
+    property int itemColumns
     Accessible.role: Accessible.MenuItem
     Accessible.name: model.display
+
     function openActionMenu(x, y) {
         var actionList = hasActionList ? model.actionList : [];
         Tools.fillActionMenu(i18n, actionMenu, actionList, GridView.view.model.favoritesModel, model.favoriteId);
@@ -57,76 +49,75 @@ Item {
             root.toggle();
         }
     }
-    PlasmaCore.IconItem {
+
+
+    Kirigami.Icon {
         id: icon
-        x: increaseLeftSpacing ? units.smallSpacing : 0
-        anchors.verticalCenter: parent.verticalCenter
+        y: item.showLabel ? (2 * highlightItemSvg.margins.top) : undefined
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: item.showLabel ? undefined : parent.verticalCenter
+
         width: iconSize
         height: width
-        colorGroup: PlasmaCore.Theme.ComplementaryColorGroup
+
         animated: false
-        usesPlasmaTheme: item.GridView.view.usesPlasmaTheme
+
         source: model.decoration
     }
 
+    PlasmaComponents3.Label {
+        id: label
 
-    ColumnLayout {
-        width: parent.width * 0.75
-        visible: showLabel
+        visible: item.showLabel
+
         anchors {
-            left: icon.right
-            leftMargin: PlasmaCore.Units.smallSpacing * 4
-            rightMargin: anchors.leftMargin / 2
-            verticalCenter: parent.verticalCenter
+            top: icon.bottom
+            topMargin: Kirigami.Units.smallSpacing
+            left: parent.left
+            leftMargin: highlightItemSvg.margins.left
+            right: parent.right
+            rightMargin: highlightItemSvg.margins.right
         }
-        spacing: 0
 
-        PlasmaComponents.Label {
-            id: label
-            Layout.maximumWidth: parent.width
-            maximumLineCount: 1
-            elide: Text.ElideRight
-            wrapMode: Text.Wrap
-            font.pointSize: 9
-            color: theme.textColor
-            text: ("name" in model ? model.name : model.display)
-        }
-        PlasmaComponents.Label {
-            Layout.maximumWidth: parent.width
-            maximumLineCount: 1
-            elide: Text.ElideRight
-            wrapMode: Text.Wrap
-            color: theme.textColor
-            text: model.description
-            font.pointSize: 8
-            visible: showDescription
-            opacity: 0.7
-        }
+        horizontalAlignment: Text.AlignHCenter
+
+        maximumLineCount: 1
+        elide: Text.ElideMiddle
+        wrapMode: Text.Wrap
+
+        color: Kirigami.Theme.textColor
+
+        font.pointSize: Kirigami.Theme.defaultFont.pointSize //+ 0.5
+        text: ("name" in model ? model.name : model.display)
+        textFormat: Text.PlainText
     }
+
 
     PlasmaCore.ToolTipArea {
         id: toolTip
+
         property string text: model.display
+
         anchors.fill: parent
-        active: label.truncated
+        active: root.visible && label.truncated
         mainItem: toolTipDelegate
 
         onContainsMouseChanged: item.GridView.view.itemContainsMouseChanged(containsMouse)
     }
 
-    Keys.onPressed: {
-        if (event.key === Qt.Key_Menu && hasActionList) {
-            event.accepted = true;
-            openActionMenu(item);
-        } else if ((event.key === Qt.Key_Enter || event.key === Qt.Key_Return)) {
-            event.accepted = true;
+    Keys.onPressed: event => {
+                        if (event.key === Qt.Key_Menu && hasActionList) {
+                            event.accepted = true;
+                            openActionMenu(item);
+                        } else if ((event.key === Qt.Key_Enter || event.key === Qt.Key_Return)) {
+                            event.accepted = true;
 
-            if ("trigger" in GridView.view.model) {
-                GridView.view.model.trigger(index, "", null);
-                root.toggle();
-            }
+                            if ("trigger" in GridView.view.model) {
+                                GridView.view.model.trigger(index, "", null);
+                                root.toggle();
+                            }
 
-            itemGrid.itemActivated(index, "", null);
-        }
-    }
+                            itemGrid.itemActivated(index, "", null);
+                        }
+                    }
 }

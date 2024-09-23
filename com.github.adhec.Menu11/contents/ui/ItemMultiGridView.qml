@@ -1,39 +1,28 @@
-/***************************************************************************
- *   Copyright (C) 2015 by Eike Hein <hein@kde.org>                        *
- *    Copyright (C) 2021 by Prateek SU <pankajsunal123@gmail.com>          *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU General Public License as published by  *
- *   the Free Software Foundation; either version 2 of the License, or     *
- *   (at your option) any later version.                                   *
- *                                                                         *
- *   This program is distributed in the hope that it will be useful,       *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU General Public License for more details.                          *
- *                                                                         *
- *   You should have received a copy of the GNU General Public License     *
- *   along with this program; if not, write to the                         *
- *   Free Software Foundation, Inc.,                                       *
- *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
- ***************************************************************************/
+/*
+    SPDX-FileCopyrightText: 2015 Eike Hein <hein@kde.org>
 
-import QtQuick 2.12
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
 
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick
+
+import org.kde.ksvg 1.0 as KSvg
+import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras 2.0 as PlasmaExtras
-
+import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.private.kicker 0.1 as Kicker
-import QtQuick.Controls 2.1
-PlasmaExtras.ScrollArea {
-    //
+import org.kde.plasma.plasmoid
+
+PlasmaComponents.ScrollView {
     id: itemMultiGrid
 
-    anchors {
-        top: parent.top
-    }
+    //anchors {
+    //    top: parent.top
+    //}
+
     width: parent.width
-    implicitHeight: itemColumn.implicitHeight + units.largeSpacing
+
+    implicitHeight: itemColumn.implicitHeight
 
     signal keyNavLeft(int subGridIndex)
     signal keyNavRight(int subGridIndex)
@@ -41,31 +30,21 @@ PlasmaExtras.ScrollArea {
     signal keyNavDown()
 
     property bool grabFocus: false
-    property bool showDescriptions: false
-    property int iconSize: units.iconSizes.medium
 
     property alias model: repeater.model
     property alias count: repeater.count
+    property alias flickableItem: flickable
 
-    //clip: true
-    verticalScrollBarPolicy: Qt.ScrollBarAsNeeded
-
-    flickableItem.flickableDirection: Flickable.VerticalFlick
-
-    onFocusChanged: {
-        if (!focus) {
-            for (var i = 0; i < repeater.count; i++) {
-                subGridAt(i).focus = false;
-            }
-        }
-    }
+    property int itemColumns
+    property int cellWidth
+    property int cellHeight
 
     function subGridAt(index) {
         return repeater.itemAt(index).itemGrid;
     }
 
     function tryActivate(row, col) { // FIXME TODO: Cleanup messy algo.
-        if (flickableItem.contentY > 0) {
+        if (flickable.contentY > 0) {
             row = 0;
         }
 
@@ -74,12 +53,13 @@ PlasmaExtras.ScrollArea {
 
         for (var i = 0; i < repeater.count; i++) {
             var grid = subGridAt(i);
-
-            if (rows <= row) {
-                target = grid;
-                rows += grid.lastRow() + 2; // Header counts as one.
-            } else {
-                break;
+            if(grid.count > 0 ){
+                if (rows <= row) {
+                    target = grid;
+                    rows += grid.lastRow() + 2; // Header counts as one.
+                } else {
+                    break;
+                }
             }
         }
 
@@ -89,138 +69,185 @@ PlasmaExtras.ScrollArea {
         }
     }
 
-    Column {
-        id: itemColumn
+    onFocusChanged: {
+        if (!focus) {
+            for (var i = 0; i < repeater.count; i++) {
+                subGridAt(i).focus = false;
+            }
+        }
+    }
 
-        width: itemMultiGrid.width - units.gridUnit
+    Flickable {
+        id: flickable
 
-        Repeater {
-            id: repeater
+        flickableDirection: Flickable.VerticalFlick
+        contentHeight: itemColumn.implicitHeight
+        //focusPolicy: Qt.NoFocus
 
-            delegate: Item {
-                width: itemColumn.width
-                height: headerHeight + gridView.height + (index == repeater.count - 1 ? 0 : footerHeight)
+        Column {
+            id: itemColumn
 
-                property int headerHeight: gridViewLabel.height
-                property int footerHeight: units.smallSpacing * 3
-                visible: gridView.count > 0
-                property Item itemGrid: gridView
+            width: itemMultiGrid.width - Kirigami.Units.gridUnit
 
-                PlasmaExtras.Heading {
-                    id: gridViewLabel
-                    anchors.top: parent.top
-                    //anchors.topMargin: 8
-                    x: units.smallSpacing
-                    width: parent.width - x
-                    height: dummyHeading.height
-                    elide: Text.ElideRight
-                    wrapMode: Text.NoWrap
-                    opacity: 1.0
-                    color: theme.textColor
-                    level: 5
-                    font.weight: Font.Bold
-                    text: repeater.model.modelForRow(index).description
-                }
+            Repeater {
+                id: repeater
 
-                MouseArea {
-                    width: parent.width
-                    height: parent.height
-                    onClicked: root.toggle()
-                }
+                delegate: Item {
+                    id: itemTest
+                    width: itemColumn.width
+                    height: gridView.height + gridViewLabel.height +  Kirigami.Units.largeSpacing * 2
+                    visible:  gridView.count > 0
 
-                ItemGridView {
-                    id: gridView
+                    property Item itemGrid: gridView
 
-                    anchors {
-                        top: gridViewLabel.bottom
-                        topMargin: units.smallSpacing
+                    Kirigami.Heading {
+                        id: gridViewLabel
+
+                        anchors.top: parent.top
+                        anchors.left: parent.left
+                        anchors.leftMargin: Kirigami.Units.smallSpacing
+                        //height: dummyHeading.height
+                        elide: Text.ElideRight
+                        wrapMode: Text.NoWrap
+                        opacity: 0.8
+                        color: Kirigami.Theme.textColor
+                        level: 3
+                        font.bold: true
+                        font.weight: Font.DemiBold
+                        text: repeater.model.modelForRow(index).description
+                        textFormat: Text.PlainText
                     }
 
-                    //TODO >
-                    dragEnabled: false
-                    dropEnabled: false
-                    showDescriptions: itemMultiGrid.showDescriptions
-                    // <
-
-                    width: parent.width
-                    height: Math.ceil(count * cellHeight)
-                    cellWidth: parent.width
-                    cellHeight: root.iconSize + (2 * highlightItemSvg.margins.top)//<>cellSize
-                    iconSize: root.iconSize
-                    model: repeater.model.modelForRow(index)
-
-                    onFocusChanged: {
-                        if (focus) {
-                            itemMultiGrid.focus = true;
-                        }
+                    Rectangle{
+                        anchors.right: parent.right
+                        anchors.left: gridViewLabel.right
+                        anchors.leftMargin: Kirigami.Units.largeSpacing
+                        anchors.rightMargin: Kirigami.Units.largeSpacing
+                        anchors.verticalCenter: gridViewLabel.verticalCenter
+                        height: 1
+                        color: Kirigami.Theme.textColor
+                        opacity: 0.15
                     }
 
-                    onCountChanged: {
-                        if (itemMultiGrid.grabFocus && index == 0 && count > 0) {
-                            currentIndex = 0;
-                            focus = true;
-                        }
+                    MouseArea {
+                        width: parent.width
+                        height: parent.height
+                        onClicked: root.toggle()
                     }
 
-                    onCurrentItemChanged: {
-                        if (!currentItem) {
-                            return;
+                    ItemGridView {
+                        id: gridView
+
+                        anchors {
+                            top: gridViewLabel.bottom
+                            topMargin: Kirigami.Units.largeSpacing
                         }
 
-                        if (index == 0 && currentRow() === 0) {
-                            itemMultiGrid.flickableItem.contentY = 0;
-                            return;
+                        width: parent.width
+                        height: count * itemMultiGrid.cellHeight
+                        itemColumns: 3//itemMultiGrid.itemColumns
+                        cellWidth: itemMultiGrid.cellWidth
+                        cellHeight: itemMultiGrid.cellHeight
+                        iconSize: root.iconSize
+
+                        verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
+
+                        model: repeater.model.modelForRow(index)
+
+                        onFocusChanged: {
+                            if (focus) {
+                                itemMultiGrid.focus = true;
+                            }
                         }
 
-                        var y = currentItem.y;
-                        y = contentItem.mapToItem(itemMultiGrid.flickableItem.contentItem, 0, y).y;
+                        onCountChanged: {
+                            if (itemMultiGrid.grabFocus && index == 0 && count > 0) {
+                                currentIndex = 0;
+                                focus = true;
+                            }
+                        }
 
-                        if (y < itemMultiGrid.flickableItem.contentY) {
-                            itemMultiGrid.flickableItem.contentY = y;
-                        } else {
-                            y += cellSize;
-                            y -= itemMultiGrid.flickableItem.contentY;
-                            y -= itemMultiGrid.viewport.height;
+                        onCurrentItemChanged: {
+                            if (!currentItem) {
+                                return;
+                            }
 
-                            if (y > 0) {
-                                itemMultiGrid.flickableItem.contentY += y;
+                            if (index == 0 && currentRow() === 0) {
+                                flickable.contentY = 0;
+                                return;
+                            }
+
+                            var y = currentItem.y;
+                            y = contentItem.mapToItem(flickable.contentItem, 0, y).y;
+
+                            if (y < flickable.contentY) {
+                                flickable.contentY = y;
+                            } else {
+                                y += itemMultiGrid.cellHeight;
+                                y -= flickable.contentY;
+                                y -= itemMultiGrid.height;
+
+                                if (y > 0) {
+                                    flickable.contentY += y;
+                                }
+                            }
+                        }
+
+                        onKeyNavLeft: {
+                            itemMultiGrid.keyNavLeft(index);
+                        }
+
+                        onKeyNavRight: {
+                            itemMultiGrid.keyNavRight(index);
+                        }
+
+                        onKeyNavUp: {
+                            if (index > 0) {
+                                var i;
+                                for (i = index; i > 0 ; i--) {
+                                    var prevGrid = subGridAt(i-1);
+                                    if(prevGrid.count > 0 ){
+                                        prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
+                                        break;
+                                    }
+                                }
+                                if(i === 0){
+                                    itemMultiGrid.keyNavUp();
+                                }
+                                // var prevGrid = subGridAt(index - 1);
+                                // prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
+                            } else {
+                                itemMultiGrid.keyNavUp();
+                            }
+                        }
+
+                        onKeyNavDown: {
+                            if (index < repeater.count - 1) {
+                                var i;
+                                for (i = index; i < repeater.count - 1 ; i++) {
+                                    var grid = subGridAt(i+1);
+                                    if(grid.count > 0 ){
+                                        grid.tryActivate(0, currentCol());
+                                        break;
+                                    }
+                                }
+                                if(i === repeater.count){
+                                    itemMultiGrid.keyNavDown();
+                                }
+                                // subGridAt(index + 1).tryActivate(0, currentCol());
+                            } else {
+                                itemMultiGrid.keyNavDown();
                             }
                         }
                     }
 
-                    onKeyNavLeft: {
-                        itemMultiGrid.keyNavLeft(index);
+                    // HACK: Steal wheel events from the nested grid view and forward them to
+                    // the ScrollView's internal WheelArea.
+                    Kicker.WheelInterceptor {
+                        anchors.fill: gridView
+                        z: 1
+                        destination: findWheelArea(itemMultiGrid)
                     }
-
-                    onKeyNavRight: {
-                        itemMultiGrid.keyNavRight(index);
-                    }
-
-                    onKeyNavUp: {
-                        if (index > 0) {
-                            var prevGrid = subGridAt(index - 1);
-                            prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
-                        } else {
-                            itemMultiGrid.keyNavUp();
-                        }
-                    }
-
-                    onKeyNavDown: {
-                        if (index < repeater.count - 1) {
-                            subGridAt(index + 1).tryActivate(0, currentCol());
-                        } else {
-                            itemMultiGrid.keyNavDown();
-                        }
-                    }
-                }
-
-                // HACK: Steal wheel events from the nested grid view and forward them to
-                // the ScrollView's internal WheelArea.
-                Kicker.WheelInterceptor {
-                    anchors.fill: gridView
-                    z: 1
-
-                    destination: findWheelArea(itemMultiGrid.flickableItem)
                 }
             }
         }

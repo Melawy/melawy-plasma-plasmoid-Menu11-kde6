@@ -1,45 +1,45 @@
-# Translation of menu11 in PORTUGUESE_BRAZILLIAN
-# Copyright (C) 2021
-# This file is distributed under the same license as the menu11 package.
-# Thiago Corbari Feldhaus' <thiago.feldhaus@mrhat.com.br>, 2021.
+# Translation of dittomenu in pt_BR
+# Copyright (C) 2022
+# This file is distributed under the same license as the dittomenu package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: menu11\n"
+"Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-01-03 19:32+0500\n"
-"PO-Revision-Date: 2021-07-29 11:00+LMT\n"
-"Last-Translator: Thiago Corbari Feldhaus' <thiago.feldhaus@mrhat.com.br>\n"
+"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../contents/code/tools.js
-msgid "Remove from Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Add to Favorites"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On All Activities"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
-
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "Geral"
+
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Remover dos favoritos"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Adicionar aos Favoritos"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "Em todas as atividades"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
@@ -47,207 +47,136 @@ msgstr "Ícone"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose..."
+msgid "Choose…"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
+msgstr "Resetar Ícone"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Apps icon size:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Menu Position:"
-msgstr "Posição do Menu'"
+msgid "Small"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Medium"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Large"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Huge"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Docs icon size:"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Menu position"
+msgstr "Posição do menu"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Default"
+msgstr "Padrão"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Center"
-msgstr "Centralizar"
+msgstr "Centro"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "On Edge"
-msgstr "Na lateral"
+msgid "Center bottom"
+msgstr "Centro inferior"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Auto"
-msgstr "Automático"
+msgid "Show labels in two lines"
+msgstr "Exibir os nomes em duas linhas"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Pinned item:"
-msgstr "Ítem fixo:"
+msgid "Number of columns"
+msgstr "Numero de colunas"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Favourite apps"
-msgstr "Aplicações Favoritas"
+msgid "Number of rows"
+msgstr "Numero de filas"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recent apps"
-msgstr "Aplicações recentes"
+msgid "Unhide all hidden applications"
+msgstr "Mostrar aplicativos ocultos"
 
 #: ../contents/ui/ConfigGeneral.qml
-msgid "Recent documents"
-msgstr "Documentos recentes"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Recommended item:"
-msgstr "Ítem recomendado:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "None"
-msgstr "Nenhum"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of columns in grid:"
-msgstr "Número de colunas no grid"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Number of rows in grid:"
-msgstr "Número de linhas no grid"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Panel Properties:"
-msgstr "Painel de Propriedades"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show All apps by default"
-msgstr "Mostrar Todas as aplicações por padrão"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Allow label to have two lines (Pinned)"
-msgstr "Permitir label em duas linhas (Fixos)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show Description for all apps and search item"
-msgstr "Mostrar Descrição para todas as aplicações e ítem de busca"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Always Show Search Bar"
-msgstr "Sempre Mostrar a Barra de Busca"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Prefer showing full name, instead of login name"
-msgstr "Mostrar preferencialmente o nome completo, com base no nome de login"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icon Properties:"
-msgstr "Ícone de Propriedades"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Replace Explorer icon in footer"
-msgstr "Substituir o ícone do Explorer no rodapé"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for User Profile"
-msgstr "Reduzir Tamanho do Ícove do Perfil do Usuário"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Footer"
-msgstr "Reduzir Tamanho do Ícone do Rodapé"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Reduce Icon Size for Pinned item"
-msgstr "Reduzir Tamanho do Ícone dos Ítens Fixos"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Show applications as:"
-msgstr "Mostrar aplicações como:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name only"
-msgstr "Nome somente"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description only"
-msgstr "Descrição somente"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Name (Description)"
-msgstr "Nome (Descrição)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Description (Name)"
-msgstr "Descrição (Nome)"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Icons on Bottom bar:"
-msgstr "Ícones na Barra Inferior"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Documents"
-msgstr "Documentos"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Pictures"
-msgstr "Imagens"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Music"
-msgstr "Música"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Downloads"
-msgstr "Downloads"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Videos"
-msgstr "Vídeos"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "File manager"
-msgstr "Gerenciador de arquivo"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "System settings"
-msgstr "Configurações do sistema"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Lock screen"
-msgstr "Bloquear tela"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Power options"
-msgstr "Opções de energia"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Search:"
-msgstr "Buscar:"
-
-#: ../contents/ui/ConfigGeneral.qml
-msgid "Expand search to bookmarks, files and emails"
-msgstr "Expandir a busca por favoritos, arquivos e emails"
+msgid "Unhidden!"
+msgstr "Reexibido"
 
 #: ../contents/ui/Footer.qml
-msgid "Go to user settings"
-msgstr "Ir para configurações do usuário"
+msgid "User Home"
+msgstr "Diretório do Usuário"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "Type here to search"
-msgstr "Digite a busca aqui"
+#: ../contents/ui/Footer.qml
+msgid "System Preferences"
+msgstr "Configurações do Sistema"
 
-#: ../contents/ui/MainColumnItem.qml
-msgid "All apps"
-msgstr "Todos os aplicativos"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Recommended"
-msgstr "Recomendado"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Pinned"
-msgstr "Fixos"
-
-#: ../contents/ui/MainColumnItem.qml
-msgid "Back"
-msgstr "Voltar"
-
-#: ../contents/ui/main.qml
-msgid "Edit Applications..."
+#: ../contents/ui/Footer.qml
+msgid "Shutdown"
 msgstr ""
 
-#~ msgid "Menu 11"
-#~ msgstr "Menu 11"
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
+msgstr ""
 
-#~ msgid "A highly customizable launcher inspired from windows 11 menu. Fork of MenuZ."
-#~ msgstr "Um lançador customizado inspirado do menu do windows 11. Fork do MenuZ"
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Type here to search ..."
+msgstr "Digite aqui para pesquisar"
 
-#~ msgid "More"
-#~ msgstr "Mais"
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Pinned"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "All apps"
+msgstr "Todos os programas"
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Recent documents"
+msgstr ""
+
+#~ msgid "Ditto Menu"
+#~ msgstr "Ditto Menu"
+
+#~ msgid "A configurable launcher menu"
+#~ msgstr "Configuração do Menu Iniciar"
+
+#~ msgid "On The Current Activity"
+#~ msgstr "Na atividade atual"
+
+#~ msgid "Show In Favorites"
+#~ msgstr "Exibir nos favoritos"
+
+#~ msgctxt "@item:inmenu Open icon chooser dialog"
+#~ msgid "Choose..."
+#~ msgstr "Procurar"
+
+#~ msgid "Show favorites first"
+#~ msgstr "Exbir os Favoritros primeiro"
+
+#~ msgid "Edit Applications..."
+#~ msgstr "Editar Programa"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Tela de bloqueio"
+
+#~ msgid "Leave ..."
+#~ msgstr "Sair ..."
+
+#~ msgid "Hi, "
+#~ msgstr "Olá, "
+
+#~ msgid "Favorites"
+#~ msgstr "Favoritos"
