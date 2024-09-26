@@ -23,6 +23,11 @@ import org.kde.plasma.plasma5support 2.0 as P5Support
 
 import org.kde.plasma.private.sessions as Sessions
 
+import org.kde.ksvg 1.0 as KSvg
+import org.kde.kcmutils as KCM
+import org.kde.plasma.plasmoid 2.0
+
+
 RowLayout{
 
     spacing: Kirigami.Units.largeSpacing
@@ -40,7 +45,6 @@ RowLayout{
             service.startOperationCall(operation)
         }
     }
-
 
     Image {
         id: iconUser
@@ -63,6 +67,27 @@ RowLayout{
                 radius: height / 2
                 visible: false
             }
+        }
+        state: "hide"
+        states: [
+            State {
+                name: "show"
+                when: parent.visible
+                PropertyChanges { target: iconUser; opacity: 1; }
+            },
+            State {
+                name: "hide"
+                when: !parent.visible
+                PropertyChanges { target: iconUser; opacity: 0; }
+            }
+        ]
+        transitions: Transition {
+            PropertyAnimation { properties: "opacity"; easing.type: Easing.InOutQuad; }
+        }
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.LeftButton
+            onClicked: KCM.KCMLauncher.openSystemSettings("kcm_users")
         }
     }
 
@@ -104,6 +129,26 @@ RowLayout{
         ToolTip.timeout: 1000
         ToolTip.visible: hovered
         ToolTip.text: i18n("System Preferences")
+    }
+
+    PlasmaComponents3.ToolButton {
+        icon.name:  "system-lock-screen"
+        //onClicked: pmEngine.performOperation("lockScreen")
+        //enabled: pmEngine.data["Sleep States"]["LockScreen"]
+        onClicked: sm.lock()
+        ToolTip.delay: 200
+        ToolTip.timeout: 1000
+        ToolTip.visible: hovered
+        ToolTip.text: i18n("Lock Screen")
+    }
+
+    PlasmaComponents3.ToolButton {
+        icon.name:  "system-switch-user"
+        onClicked: sm.switchUser()
+        ToolTip.delay: 200
+        ToolTip.timeout: 1000
+        ToolTip.visible: hovered
+        ToolTip.text: i18n("Switch User")
     }
 
     PlasmaComponents3.ToolButton {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"POT-Creation-Date: 2024-09-24 13:00+0500\n"
 "PO-Revision-Date: 2022-01-01 20:09+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -123,6 +123,14 @@ msgstr ""
 #: ../contents/ui/Footer.qml
 msgid "System Preferences"
 msgstr "Systeeminstellingen"
+
+#: ../contents/ui/Footer.qml
+msgid "Lock Screen"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
+msgid "Switch User"
+msgstr ""
 
 #: ../contents/ui/Footer.qml
 msgid "Shutdown"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"POT-Creation-Date: 2024-09-24 13:00+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Edward Karate <edward.karate@ya.ru>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,7 +85,7 @@ msgstr "Положение меню"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Default"
-msgstr "По умолчанию"
+msgstr "По-умолчанию"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Center"
@@ -122,6 +122,14 @@ msgstr "Домашняя папка"
 #: ../contents/ui/Footer.qml
 msgid "System Preferences"
 msgstr "Параметры системы"
+
+#: ../contents/ui/Footer.qml
+msgid "Lock Screen"
+msgstr "Заблокировать"
+
+#: ../contents/ui/Footer.qml
+msgid "Switch User"
+msgstr "Сменить пользователя"
 
 #: ../contents/ui/Footer.qml
 msgid "Shutdown"
@@ -168,9 +176,6 @@ msgstr "Последние документы"
 
 #~ msgid "Edit Applications..."
 #~ msgstr "Редактировать меню..."
-
-#~ msgid "Lock Screen"
-#~ msgstr "Заблокировать"
 
 #~ msgid "Leave ..."
 #~ msgstr "Выход ..."

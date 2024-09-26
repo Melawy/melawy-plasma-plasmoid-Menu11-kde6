@@ -91,5 +91,6 @@
     <entry name="viewUser" type="Bool">
     <default>true</default>
     </entry>
+
   </group>
 </kcfg>

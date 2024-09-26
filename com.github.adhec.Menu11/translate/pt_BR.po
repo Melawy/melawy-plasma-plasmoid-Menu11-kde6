@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-09-23 12:45+0500\n"
+"POT-Creation-Date: 2024-09-24 13:00+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -124,6 +124,14 @@ msgid "System Preferences"
 msgstr "Configurações do Sistema"
 
 #: ../contents/ui/Footer.qml
+msgid "Lock Screen"
+msgstr "Tela de bloqueio"
+
+#: ../contents/ui/Footer.qml
+msgid "Switch User"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
 msgid "Shutdown"
 msgstr ""
 
@@ -168,9 +176,6 @@ msgstr ""
 
 #~ msgid "Edit Applications..."
 #~ msgstr "Editar Programa"
-
-#~ msgid "Lock Screen"
-#~ msgstr "Tela de bloqueio"
 
 #~ msgid "Leave ..."
 #~ msgstr "Sair ..."
