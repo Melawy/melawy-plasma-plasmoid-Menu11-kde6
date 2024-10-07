@@ -21,7 +21,7 @@
     </entry>
 
     <entry name="icon" type="String">
-      <default>start-here</default>
+      <default>start-here-kde-symbolic</default>
     </entry>
     <entry name="useCustomButtonImage" type="Bool">
       <default>false</default>
