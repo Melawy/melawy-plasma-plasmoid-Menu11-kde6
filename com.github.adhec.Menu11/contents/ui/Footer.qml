@@ -87,6 +87,8 @@ RowLayout{
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.LeftButton
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
             onClicked: KCM.KCMLauncher.openSystemSettings("kcm_users")
         }
     }
