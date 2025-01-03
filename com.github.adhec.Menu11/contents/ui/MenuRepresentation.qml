@@ -496,12 +496,12 @@ PlasmaCore.Dialog {
                         allAppsGrid.focus = false
                     }
                     Keys.onPressed:(event)=> {
-                                       if (event.key === Qt.Key_Tab) {
-                                           event.accepted = true;
-                                           searchField.focus = true
-                                           allAppsGrid.focus = false
-                                       }
-                                   }
+                        if (event.key === Qt.Key_Tab) {
+                            event.accepted = true;
+                            searchField.focus = true
+                            allAppsGrid.focus = false
+                        }
+                    }
                 }
 
             }
