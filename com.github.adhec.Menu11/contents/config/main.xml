@@ -46,7 +46,7 @@
     </entry>
 
     <entry name="numberRows" type="Int">
-    <default>4</default>
+    <default>5</default>
     </entry>
 
     <entry name="favoriteApps" type="StringList">
