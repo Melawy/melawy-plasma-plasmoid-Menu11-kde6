@@ -1,16 +1,16 @@
 /*
-    SPDX-FileCopyrightText: 2015 Eike Hein <hein@kde.org>
+SPDX-FileCopyrightText: 2015 Eike Hein <hein@kde.org>
 
-    SPDX-License-Identifier: GPL-2.0-or-later
+SPDX-License-Identifier: GPL-2.0-or-later
 */
 
 import QtQuick
 
-import org.kde.ksvg 1.0 as KSvg
+import org.kde.ksvg as KSvg
 import org.kde.plasma.components as PlasmaComponents
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-import org.kde.kirigami 2.20 as Kirigami
-import org.kde.plasma.private.kicker 0.1 as Kicker
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.plasmoid
 
 PlasmaComponents.ScrollView {
@@ -24,10 +24,10 @@ PlasmaComponents.ScrollView {
 
     implicitHeight: itemColumn.implicitHeight
 
-    signal keyNavLeft(int subGridIndex)
-    signal keyNavRight(int subGridIndex)
-    signal keyNavUp()
-    signal keyNavDown()
+    //signal keyNavLeft(int subGridIndex)
+    //signal keyNavRight(int subGridIndex)
+    signal keyNavUp
+    signal keyNavDown
 
     property bool grabFocus: false
 
@@ -53,7 +53,7 @@ PlasmaComponents.ScrollView {
 
         for (var i = 0; i < repeater.count; i++) {
             var grid = subGridAt(i);
-            if(grid.count > 0 ){
+            if (grid.count > 0) {
                 if (rows <= row) {
                     target = grid;
                     rows += grid.lastRow() + 2; // Header counts as one.
@@ -95,8 +95,8 @@ PlasmaComponents.ScrollView {
                 delegate: Item {
                     id: itemTest
                     width: itemColumn.width
-                    height: gridView.height + gridViewLabel.height +  Kirigami.Units.largeSpacing * 2
-                    visible:  gridView.count > 0
+                    height: gridView.height + gridViewLabel.height + Kirigami.Units.largeSpacing * 2
+                    visible: gridView.count > 0
 
                     property Item itemGrid: gridView
 
@@ -118,7 +118,7 @@ PlasmaComponents.ScrollView {
                         textFormat: Text.PlainText
                     }
 
-                    Rectangle{
+                    Rectangle {
                         anchors.right: parent.right
                         anchors.left: gridViewLabel.right
                         anchors.leftMargin: Kirigami.Units.largeSpacing
@@ -138,6 +138,56 @@ PlasmaComponents.ScrollView {
                     ItemGridView {
                         id: gridView
 
+                    Connections {
+                        target: gridView
+
+                        onKeyNavDown: {
+                            console.log("ItemMultiGridView.qml: ↓")
+
+                            if (gridView.currentIndex < gridView.count - 1) {
+                                gridView.currentIndex += 1
+                                return
+                            }
+
+                            // At end of grid → jump to next grid
+                            var i = index
+                            for (var j = i + 1; j < repeater.count; j++) {
+                                var next = subGridAt(j)
+                                if (next.count > 0) {
+                                    next.currentIndex = 0
+                                    next.focus = true
+                                    return
+                                }
+                            }
+                        }
+
+                        onKeyNavUp: {
+                            console.log("ItemMultiGridView.qml: ↑")
+
+                            if (gridView.currentIndex > 0) {
+                                gridView.currentIndex -= 1
+                                return
+                            }
+                            
+                            // At start of grid → jump to previous grid
+                            var i = index
+                            for (var j = i - 1; j >= 0; j--) {
+                                var prev = subGridAt(j)
+                                if (prev.count > 0) {
+                                    prev.currentIndex = prev.count - 1
+                                    prev.focus = true
+                                    return
+                                }
+                            }
+
+                            // If first grid and first item → focus search bar
+                            if (i === 0 && gridView.currentIndex === 0) {
+                                searchField.forceActiveFocus()
+                            }
+                            
+                        }
+                    }
+
                         anchors {
                             top: gridViewLabel.bottom
                             topMargin: Kirigami.Units.largeSpacing
@@ -145,13 +195,14 @@ PlasmaComponents.ScrollView {
 
                         width: parent.width
                         height: count * itemMultiGrid.cellHeight
-                        itemColumns: 3//itemMultiGrid.itemColumns
+                        itemColumns: 3 //itemMultiGrid.itemColumns
+
                         cellWidth: itemMultiGrid.cellWidth
                         cellHeight: itemMultiGrid.cellHeight
                         iconSize: root.iconSize
 
                         verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
-
+                        bypassArrowNav: true
                         model: repeater.model.modelForRow(index)
 
                         onFocusChanged: {
@@ -192,63 +243,16 @@ PlasmaComponents.ScrollView {
                                 }
                             }
                         }
-
-                        onKeyNavLeft: {
-                            itemMultiGrid.keyNavLeft(index);
-                        }
-
-                        onKeyNavRight: {
-                            itemMultiGrid.keyNavRight(index);
-                        }
-
-                        onKeyNavUp: {
-                            if (index > 0) {
-                                var i;
-                                for (i = index; i > 0 ; i--) {
-                                    var prevGrid = subGridAt(i-1);
-                                    if(prevGrid.count > 0 ){
-                                        prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
-                                        break;
-                                    }
-                                }
-                                if(i === 0){
-                                    itemMultiGrid.keyNavUp();
-                                }
-                                // var prevGrid = subGridAt(index - 1);
-                                // prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
-                            } else {
-                                itemMultiGrid.keyNavUp();
-                            }
-                        }
-
-                        onKeyNavDown: {
-                            if (index < repeater.count - 1) {
-                                var i;
-                                for (i = index; i < repeater.count - 1 ; i++) {
-                                    var grid = subGridAt(i+1);
-                                    if(grid.count > 0 ){
-                                        grid.tryActivate(0, currentCol());
-                                        break;
-                                    }
-                                }
-                                if(i === repeater.count){
-                                    itemMultiGrid.keyNavDown();
-                                }
-                                // subGridAt(index + 1).tryActivate(0, currentCol());
-                            } else {
-                                itemMultiGrid.keyNavDown();
-                            }
-                        }
-                    }
-
-                    // HACK: Steal wheel events from the nested grid view and forward them to
-                    // the ScrollView's internal WheelArea.
-                    Kicker.WheelInterceptor {
-                        anchors.fill: gridView
-                        z: 1
-                        destination: findWheelArea(itemMultiGrid)
                     }
                 }
+            }
+
+            // HACK: Steal wheel events from the nested grid view and forward them to
+            // the ScrollView's internal WheelArea.
+            Kicker.WheelInterceptor {
+                anchors.fill: gridView
+                z: 1
+                destination: findWheelArea(itemMultiGrid)
             }
         }
     }

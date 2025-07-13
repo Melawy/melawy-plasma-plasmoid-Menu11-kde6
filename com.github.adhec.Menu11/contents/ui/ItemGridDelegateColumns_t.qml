@@ -6,10 +6,10 @@
 
 import QtQuick
 
-import org.kde.plasma.components 3.0 as PlasmaComponents3
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
-import org.kde.kirigami 2.20 as Kirigami
-import QtQuick.Layouts 1.1
+import org.kde.kirigami as Kirigami
+import QtQuick.Layouts
 import "code/tools.js" as Tools
 
 Item {

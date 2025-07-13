@@ -4,13 +4,13 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-import QtQuick 2.15
+import QtQuick
 
-import org.kde.kquickcontrolsaddons 2.0
-import org.kde.ksvg 1.0 as KSvg
+import org.kde.kquickcontrolsaddons
+import org.kde.ksvg as KSvg
 import org.kde.plasma.components as PlasmaComponents
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-import org.kde.kirigami 2.20 as Kirigami
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.kirigami as Kirigami
 
 FocusScope {
     id: itemGrid
@@ -38,8 +38,8 @@ FocusScope {
     property int iconSize
 
     property var horizontalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
-    property var verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOn
-
+    property var verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
+    property bool bypassArrowNav: false
     onDropEnabledChanged: {
         if (!dropEnabled && "dropPlaceHolderIndex" in model) {
             model.dropPlaceHolderIndex = -1;
@@ -255,7 +255,7 @@ FocusScope {
                 boundsBehavior: Flickable.StopAtBounds
 
                 delegate: itemColumns == 1 ? aItemGridDelegate :  aItemGridDelegate2
-                highlight:  Rectangle { color: colorWithAlpha(Kirigami.Theme.highlightColor,0.5); radius: 6 }
+                highlight:  Rectangle { color: Qt.rgba(0.9, 0.9, 0.9, 0.1); radius: 6 }
 
                 highlightFollowsCurrentItem: true
                 highlightMoveDuration: 0
@@ -277,6 +277,7 @@ FocusScope {
                 }
 
                 Keys.onLeftPressed: event => {
+                                        console.log("ItemGridView navLeft")   
                                         if (itemGrid.currentCol() !== 0) {
                                             event.accepted = true;
                                             moveCurrentIndexLeft();
@@ -286,39 +287,49 @@ FocusScope {
                                     }
 
                 Keys.onRightPressed: event => {
-                                         var columns = Math.floor(width / cellWidth);
-
-                                         if (itemGrid.currentCol() !== columns - 1 && currentIndex !== count -1) {
-                                             event.accepted = true;
-                                             moveCurrentIndexRight();
-                                         } else {
-                                             itemGrid.keyNavRight();
-                                         }
-                                     }
-
-                Keys.onUpPressed: event => {
-                                      if (itemGrid.currentRow() !== 0) {
-                                          event.accepted = true;
-                                          moveCurrentIndexUp();
-                                          positionViewAtIndex(currentIndex, GridView.Contain);
-                                      } else {
-                                          itemGrid.keyNavUp();
-                                      }
-                                  }
-
-                Keys.onDownPressed: event => {
-                                        if (itemGrid.currentRow() < itemGrid.lastRow()) {
-                                            // Fix moveCurrentIndexDown()'s lack of proper spatial nav down
-                                            // into partial columns.
+                                        var columns = Math.floor(width / cellWidth);
+                                        console.log("ItemGridView navRight")   
+                                        if (itemGrid.currentCol() !== columns - 1 && currentIndex !== count -1) {
                                             event.accepted = true;
-                                            var columns = Math.floor(width / cellWidth);
-                                            var newIndex = currentIndex + columns;
-                                            currentIndex = Math.min(newIndex, count - 1);
-                                            positionViewAtIndex(currentIndex, GridView.Contain);
+                                            moveCurrentIndexRight();
                                         } else {
-                                            itemGrid.keyNavDown();
+                                            itemGrid.keyNavRight();
                                         }
                                     }
+
+                Keys.onUpPressed: event => {
+                    
+                    if (bypassArrowNav) {
+                        console.log("Bypass navup")
+                        keyNavUp()
+                        event.accepted = true
+                    } else if (currentRow() !== 0) {
+                        console.log("navup")
+                        moveCurrentIndexUp()    
+                        event.accepted = true
+                    } else {
+                        keyNavUp()
+                    }
+                }
+
+
+                Keys.onDownPressed: event => {
+
+                    if (bypassArrowNav) {
+                        console.log("Bypass navdown")
+                        keyNavDown()
+                        event.accepted = true
+                    } else if (currentRow() < lastRow()) {
+                        console.log("navdown")
+                        var columns = Math.floor(width / cellWidth)
+                        var newIndex = currentIndex + columns
+                        currentIndex = Math.min(newIndex, count - 1)
+                        positionViewAtIndex(currentIndex, GridView.Contain)
+                        event.accepted = true
+                    } else {
+                        keyNavDown()
+                    }
+                }
 
                 onItemContainsMouseChanged: containsMouse => {
                                                 if (!containsMouse) {
@@ -339,6 +350,7 @@ FocusScope {
 
         MouseArea {
             id: hoverArea
+            cursorShape: gridView.currentIndex !== -1 ? Qt.PointingHandCursor : Qt.ArrowCursor
 
             //anchors.fill: parent
             width:  itemGrid.width - Kirigami.Units.gridUnit

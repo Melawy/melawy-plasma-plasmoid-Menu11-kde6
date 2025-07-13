@@ -1,32 +1,31 @@
-import QtQuick 2.4
-import QtQuick.Layouts 1.1
-import QtQuick.Controls 2.12
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
 
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 
-import org.kde.plasma.extras 2.0 as PlasmaExtras
+import org.kde.plasma.extras as PlasmaExtras
 
 import org.kde.plasma.private.kicker 0.1 as Kicker
 import org.kde.coreaddons 1.0 as KCoreAddons // kuser
 import org.kde.plasma.private.shell 2.0
 
-import org.kde.kwindowsystem 1.0
+import org.kde.kwindowsystem
 import Qt5Compat.GraphicalEffects
-import org.kde.kquickcontrolsaddons 2.0
+import org.kde.kquickcontrolsaddons
 
-import org.kde.plasma.components 3.0 as PlasmaComponents3
-import org.kde.plasma.private.quicklaunch 1.0
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.private.quicklaunch
 
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.plasma5support 2.0 as P5Support
+import org.kde.plasma.plasma5support as P5Support
 
 import org.kde.plasma.private.sessions as Sessions
 
-import org.kde.ksvg 1.0 as KSvg
+import org.kde.ksvg as KSvg
 import org.kde.kcmutils as KCM
-import org.kde.plasma.plasmoid 2.0
-
+import org.kde.plasma.plasmoid
 
 RowLayout{
 
@@ -34,6 +33,14 @@ RowLayout{
 
     KCoreAddons.KUser {   id: kuser  }
     Logic {   id: logic }
+
+    Sessions.SessionManagement {
+        id: sessionManager
+    }
+
+    Sessions.SessionsModel {
+        id: sessionsModel
+    }
 
     P5Support.DataSource {
         id: pmEngine
@@ -103,63 +110,91 @@ RowLayout{
         text: qsTr(kuser.fullName)
     }
 
+    PlasmaComponents3.ToolButton {
+        MouseArea {
+                cursorShape: Qt.PointingHandCursor
+                anchors.fill: parent
+                onClicked: logic.openUrl("file:///usr/share/applications/org.kde.dolphin.desktop")
+        }
+        icon.width: 24
+        icon.height: 24
+        icon.name:  "user-home"
+        
+        Layout.leftMargin: 10
+        PlasmaComponents3.ToolTip.delay: 1000
+        PlasmaComponents3.ToolTip.timeout: 1000
+        PlasmaComponents3.ToolTip.visible: hovered
+        PlasmaComponents3.ToolTip.text: i18n("User Home")
+    }
+
+    PlasmaComponents3.ToolButton {
+        MouseArea {
+                cursorShape: Qt.PointingHandCursor
+                anchors.fill: parent 
+                onClicked: logic.openUrl("file:///usr/share/applications/systemsettings.desktop")
+                }
+        icon.width: 24
+        icon.height: 24
+        icon.name:  "configure"
+        Layout.leftMargin: 10
+        PlasmaComponents3.ToolTip.delay: 1000
+        PlasmaComponents3.ToolTip.timeout: 1000
+        PlasmaComponents3.ToolTip.visible: hovered
+        PlasmaComponents3.ToolTip.text: i18n("System Preferences")
+    }
+
     Item{
         Layout.fillWidth: true
     }
 
-    Sessions.SessionManagement {
-        id: sm
-    }
-
-    Sessions.SessionsModel {
-        id: sessionsModel
-    }
-
     PlasmaComponents3.ToolButton {
-        icon.name:  "user-home"
-        onClicked: logic.openUrl("file:///usr/share/applications/org.kde.dolphin.desktop")
-        ToolTip.delay: 200
-        ToolTip.timeout: 1000
-        ToolTip.visible: hovered
-        ToolTip.text: i18n("User Home")
-    }
-
-    PlasmaComponents3.ToolButton {
-        icon.name:  "configure"
-        onClicked: logic.openUrl("file:///usr/share/applications/systemsettings.desktop")
-        ToolTip.delay: 1000
-        ToolTip.timeout: 1000
-        ToolTip.visible: hovered
-        ToolTip.text: i18n("System Preferences")
-    }
-
-    PlasmaComponents3.ToolButton {
+        MouseArea {
+            cursorShape: Qt.PointingHandCursor
+            anchors.fill: parent
+            //onClicked: pmEngine.performOperation("lockScreen")
+            //enabled: pmEngine.data["Sleep States"]["LockScreen"]
+            onClicked: sessionManager.lock()
+        }
+        icon.width: 24
+        icon.height: 24
         icon.name:  "system-lock-screen"
-        //onClicked: pmEngine.performOperation("lockScreen")
-        //enabled: pmEngine.data["Sleep States"]["LockScreen"]
-        onClicked: sm.lock()
-        ToolTip.delay: 200
-        ToolTip.timeout: 1000
-        ToolTip.visible: hovered
-        ToolTip.text: i18n("Lock Screen")
+        Layout.rightMargin: 10
+        PlasmaComponents3.ToolTip.delay: 1000
+        PlasmaComponents3.ToolTip.timeout: 1000
+        PlasmaComponents3.ToolTip.visible: hovered
+        PlasmaComponents3.ToolTip.text: i18n("Lock Screen")
     }
 
     PlasmaComponents3.ToolButton {
+        MouseArea {
+            cursorShape: Qt.PointingHandCursor
+            anchors.fill: parent
+            onClicked: sessionManager.switchUser()
+        }
+        icon.width: 24
+        icon.height: 24
         icon.name:  "system-switch-user"
-        onClicked: sm.switchUser()
-        ToolTip.delay: 200
-        ToolTip.timeout: 1000
-        ToolTip.visible: hovered
-        ToolTip.text: i18n("Switch User")
+        Layout.rightMargin: 10
+        PlasmaComponents3.ToolTip.delay: 1000
+        PlasmaComponents3.ToolTip.timeout: 1000
+        PlasmaComponents3.ToolTip.visible: hovered
+        PlasmaComponents3.ToolTip.text: i18n("Switch User")
     }
 
     PlasmaComponents3.ToolButton {
-        icon.name:   "system-shutdown"
-        // onClicked: sm.requestShutdown()
-        onClicked: sm.requestLogoutPrompt()
-        ToolTip.delay: 200
-        ToolTip.timeout: 1000
-        ToolTip.visible: hovered
-        ToolTip.text: i18n("Shutdown")
+        MouseArea {
+            cursorShape: Qt.PointingHandCursor
+            anchors.fill: parent
+            // onClicked: sessionManager.requestShutdown()
+            onClicked: sessionManager.requestLogoutPrompt()
+        }
+        icon.width: 24
+        icon.height: 24
+        icon.name:  "system-shutdown"
+        Layout.rightMargin: 10
+        PlasmaComponents3.ToolTip.delay: 1000
+        PlasmaComponents3.ToolTip.timeout: 1000
+        PlasmaComponents3.ToolTip.visible: hovered
+        PlasmaComponents3.ToolTip.text: i18n("Shutdown")
     }
 }

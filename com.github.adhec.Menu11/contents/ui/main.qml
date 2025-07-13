@@ -17,18 +17,17 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.0
-import QtQuick.Layouts 1.1
+import QtQuick
+import QtQuick.Layouts
 
 import org.kde.plasma.plasmoid
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 3.0 as PC3
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PC3
 
-import org.kde.plasma.private.kicker 0.1 as Kicker
-import org.kde.plasma.plasma5support 2.0 as P5Support
+import org.kde.plasma.private.kicker as Kicker
 import org.kde.kirigami as Kirigami
-import org.kde.ksvg 1.0 as KSvg
+import org.kde.ksvg as KSvg
 
 PlasmoidItem {
 
@@ -59,7 +58,9 @@ PlasmoidItem {
     Plasmoid.icon: Plasmoid.configuration.useCustomButtonImage ? Plasmoid.configuration.customButtonImage : Plasmoid.configuration.icon
 
     onSystemFavoritesChanged: {
-        systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
+        if (systemFavorites) {
+            systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
+        }
     }
 
     Kicker.RootModel {
@@ -102,7 +103,6 @@ PlasmoidItem {
         }
     }
 
-
     Connections {
         target: globalFavorites
 
@@ -115,7 +115,8 @@ PlasmoidItem {
         target: systemFavorites
 
         function onFavoritesChanged() {
-            Plasmoid.configuration.favoriteSystemActions = target.favorites;
+            if (Plasmoid.configuration && target)
+                Plasmoid.configuration.favoriteSystemActions = target.favorites;
         }
     }
 
@@ -157,7 +158,6 @@ PlasmoidItem {
              return results;
          }
      }
-
 
     Kicker.DragHelper {
         id: dragHelper
@@ -204,7 +204,6 @@ PlasmoidItem {
         imagePath: "dialogs/background"
     }
 
-
     PC3.Label {
         id: toolTipDelegate
 
@@ -235,10 +234,6 @@ PlasmoidItem {
     ]
 
     Component.onCompleted: {
-        // plasmoid.setAction("menuedit", i18n("Edit Applications..."));
-        // //rootModel.refreshed.connect(reset);
-        // //dragHelper.dropped.connect(resetDragSource);
-
         if (Plasmoid.hasOwnProperty("activationTogglesExpanded")) {
             Plasmoid.activationTogglesExpanded = !kicker.isDash
         }
@@ -246,10 +241,6 @@ PlasmoidItem {
         windowSystem.focusIn.connect(enableHideOnWindowDeactivate);
         kicker.hideOnWindowDeactivate = true;
 
-        //updateSvgMetrics();
-        //PlasmaCore.Theme.themeChanged.connect(updateSvgMetrics);
-        //rootModel.refreshed.connect(reset);
         dragHelper.dropped.connect(resetDragSource);
-
     }
 }

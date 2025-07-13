@@ -18,51 +18,67 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.4
-import QtQuick.Layouts 1.1
-import QtQuick.Controls 2.12
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 3.0 as PC3
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-import org.kde.plasma.private.kicker 0.1 as Kicker
-import org.kde.kquickcontrolsaddons 2.0
-import org.kde.plasma.private.quicklaunch 1.0
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PC3
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.private.kicker as Kicker
+import org.kde.kquickcontrolsaddons
+import org.kde.plasma.private.quicklaunch
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasma5support as Plasma5Support
 
 PlasmaCore.Dialog {
     id: root
 
     objectName: "popupWindow"
-    //flags: Qt.Dialog | Qt.FramelessWindowHint
     flags: Qt.WindowStaysOnTopHint
 
-    location:{
+    location: {
         if (Plasmoid.configuration.displayPosition === 1)
-            return PlasmaCore.Types.Floating
+            return PlasmaCore.Types.Floating;
         else if (Plasmoid.configuration.displayPosition === 2)
-            return PlasmaCore.Types.BottomEdge
+            return PlasmaCore.Types.BottomEdge;
         else
-            return Plasmoid.location
+            return Plasmoid.location;
     }
 
     hideOnWindowDeactivate: true
 
-    property int iconSize:{ switch(Plasmoid.configuration.appsIconSize){
-        case 0: return Kirigami.Units.iconSizes.smallMedium;
-        case 1: return Kirigami.Units.iconSizes.medium;
-        case 2: return Kirigami.Units.iconSizes.large;
-        case 3: return Kirigami.Units.iconSizes.huge;
-        default: return 64
+    // Ensure minimum dimensions to prevent empty dialog error
+    width: Math.max(rootItem.width, 300)
+    height: Math.max(rootItem.height, 200)
+
+    property int iconSize: {
+        switch (Plasmoid.configuration.appsIconSize) {
+        case 0:
+            return Kirigami.Units.iconSizes.smallMedium;
+        case 1:
+            return Kirigami.Units.iconSizes.medium;
+        case 2:
+            return Kirigami.Units.iconSizes.large;
+        case 3:
+            return Kirigami.Units.iconSizes.huge;
+        default:
+            return 64;
         }
     }
 
-    property int docsIconSize:{ switch(Plasmoid.configuration.docsIconSize){
-        case 0: return Kirigami.Units.iconSizes.smallMedium;
-        case 1: return Kirigami.Units.iconSizes.medium;
-        case 2: return Kirigami.Units.iconSizes.large;
-        case 3: return Kirigami.Units.iconSizes.huge;
-        default: return Kirigami.Units.iconSizes.medium;
+    property int docsIconSize: {
+        switch (Plasmoid.configuration.docsIconSize) {
+        case 0:
+            return Kirigami.Units.iconSizes.smallMedium;
+        case 1:
+            return Kirigami.Units.iconSizes.medium;
+        case 2:
+            return Kirigami.Units.iconSizes.large;
+        case 3:
+            return Kirigami.Units.iconSizes.huge;
+        default:
+            return Kirigami.Units.iconSizes.medium;
         }
     }
 
@@ -75,10 +91,11 @@ PlasmaCore.Dialog {
     property bool searching: (searchField.text != "")
 
     onSearchingChanged: {
-        if(searching)
-            view.currentIndex = 2
-        else
-            view.currentIndex = 0
+        if (searching) {
+            view.currentIndex = 2;
+        } else {
+            view.currentIndex = 0;
+        }
     }
 
     onVisibleChanged: {
@@ -87,34 +104,38 @@ PlasmaCore.Dialog {
             x = pos.x;
             y = pos.y;
             reset();
-        }else{
-            view.currentIndex = 0
+        } else {
+            view.currentIndex = 0;
         }
     }
 
     onHeightChanged: {
-        var pos = popupPosition(width, height);
-        x = pos.x;
-        y = pos.y;
+        if (visible) {
+            var pos = popupPosition(width, height);
+            x = pos.x;
+            y = pos.y;
+        }
     }
 
     onWidthChanged: {
-        var pos = popupPosition(width, height);
-        x = pos.x;
-        y = pos.y;
+        if (visible) {
+            var pos = popupPosition(width, height);
+            x = pos.x;
+            y = pos.y;
+        }
     }
 
-    function toggle(){
-        root.visible =  !root.visible
+    function toggle() {
+        root.visible = !root.visible;
     }
 
     function reset() {
         searchField.text = "";
-        searchField.focus = true
-        view.currentIndex = 0
-        globalFavoritesGrid.currentIndex = -1
-        documentsGrid.currentIndex = -1
-        allAppsGrid.currentIndex = -1
+        searchField.focus = true;
+        view.currentIndex = 0;
+        globalFavoritesGrid.currentIndex = -1;
+        documentsGrid.currentIndex = -1;
+        allAppsGrid.currentIndex = -1;
     }
 
     function popupPosition(width, height) {
@@ -175,23 +196,47 @@ PlasmaCore.Dialog {
     }
 
     function colorWithAlpha(color: color, alpha: real): color {
-        return Qt.rgba(color.r, color.g, color.b, alpha)
+        return Qt.rgba(color.r, color.g, color.b, alpha);
     }
 
-
-    mainItem:  FocusScope {
+    mainItem: FocusScope {
         id: rootItem
 
-        property int widthComputed: root.cellSizeWidth *  Plasmoid.configuration.numberColumns + Kirigami.Units.gridUnit*2
+        property int widthComputed: root.cellSizeWidth * Plasmoid.configuration.numberColumns + Kirigami.Units.gridUnit * 2
 
-        width: rootItem.widthComputed+ Kirigami.Units.gridUnit*2
-        Layout.minimumWidth:  width
-        Layout.maximumWidth:  width
-        Layout.minimumHeight: view.height + searchField.height + footer.height + Kirigami.Units.gridUnit * 3
-        Layout.maximumHeight: view.height + searchField.height + footer.height + Kirigami.Units.gridUnit * 3
+        width: Math.max(widthComputed + Kirigami.Units.gridUnit * 2, 300)
+        height: view.height + searchField.height + footer.height + Kirigami.Units.gridUnit * 3
+
+        Layout.minimumWidth: width
+        Layout.maximumWidth: width
+        Layout.minimumHeight: height
+        Layout.maximumHeight: height
 
         focus: true
         onFocusChanged: searchField.focus = true
+
+        Plasma5Support.DataSource {
+            id: executable
+            engine: "executable"
+            connectedSources: []
+
+            property bool dolphinRunning: false
+
+            onNewData: function (source, data) {
+                if (source.includes("pgrep")) {
+                    dolphinRunning = data["exit code"] === 0;
+                }
+                disconnectSource(source);
+            }
+
+            function exec(cmd) {
+                connectSource(cmd);
+            }
+
+            function checkDolphin() {
+                connectSource("pgrep dolphin");
+            }
+        }
 
         Kirigami.Heading {
             id: dummyHeading
@@ -207,7 +252,7 @@ PlasmaCore.Dialog {
 
         PC3.TextField {
             id: searchField
-            anchors{
+            anchors {
                 top: parent.top
                 topMargin: Kirigami.Units.gridUnit
                 left: parent.left
@@ -225,29 +270,107 @@ PlasmaCore.Dialog {
 
             background: Rectangle {
                 color: Kirigami.Theme.backgroundColor
-                radius: 3
+                radius: 20
                 border.width: 1
-                border.color: colorWithAlpha(Kirigami.Theme.textColor,0.05)
+                border.color: colorWithAlpha(Kirigami.Theme.textColor, 0.05)
             }
 
             onTextChanged: runnerModel.query = text;
-            Keys.onPressed: (event)=> {
-                                if (event.key === Qt.Key_Escape) {
-                                    event.accepted = true;
-                                    if(root.searching){
-                                        searchField.clear()
-                                    } else {
-                                        root.toggle()
-                                    }
-                                }
+            Keys.onPressed: (event) => {
+                if (event.key === Qt.Key_Escape) {
+                    event.accepted = true;
+                    if (root.searching) {
+                        searchField.clear();
+                    } else {
+                        root.toggle();
+                    }
+                }
 
-                                if (event.key === Qt.Key_Down || event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
-                                    event.accepted = true;
-                                    view.currentItem.forceActiveFocus()
-                                    view.currentItem.tryActivate(0,0)
-                                }
+                // Forward Up/Down keys directly to runnerGrid when on search page
+                if (view.currentIndex === 2 && (event.key === Qt.Key_Up || event.key === Qt.Key_Down)) {
+                    event.accepted = true;
+
+                    // Make sure runnerGrid can receive the key event
+                    runnerGrid.focus = true;
+
+                    // Forward the key event to runnerGrid
+                    if (event.key === Qt.Key_Down) {
+                        console.log("Down key pressed");
+                        // Simulate a down key press on the first item if nothing is selected
+                        if (!runnerGrid.focus || runnerGrid.currentIndex === -1) {
+                            runnerGrid.tryActivate(0, 0);
+                        } else {
+                            // Forward the down key to the currently focused grid
+                            var currentGrid = runnerGrid.subGridAt(0); // or find the currently active grid
+                            if (currentGrid) {
+                                currentGrid.forceActiveFocus();
+                                // Trigger the key navigation
+                                currentGrid.keyNavDown();
                             }
+                        }
+                    } else if (event.key === Qt.Key_Up) {
+                        // For up key, go to the last item or handle appropriately
+                        console.log("Up key pressed");
+                        var lastGridIndex = runnerGrid.count - 1;
+                        if (lastGridIndex >= 0) {
+                            var lastGrid = runnerGrid.subGridAt(lastGridIndex);
+                            if (lastGrid && lastGrid.count > 0) {
+                                lastGrid.tryActivate(lastGrid.lastRow(), 0);
+                                lastGrid.focus = true;
+                            }
+                        }
+                    }
+                    return;
+                }
 
+                if (event.key === Qt.Key_Down || event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+                    event.accepted = true;
+                    if (view.currentIndex === 2) {
+                        // For search results page
+                        runnerGrid.focus = true;
+                        runnerGrid.tryActivate(0, 0);
+                    } else {
+                        // For other pages
+                        view.currentItem.forceActiveFocus();
+                        view.currentItem.tryActivate(0, 0);
+                    }
+                }
+            }
+
+            Keys.onReturnPressed: {
+                if (view.currentIndex === 2) {
+                    // On search results page, activate the first available item
+                    runnerGrid.focus = true;
+
+                    // Find the first grid with items and activate its first item
+                    for (var i = 0; i < runnerGrid.count; i++) {
+                        var grid = runnerGrid.subGridAt(i);
+                        if (grid && grid.count > 0) {
+                            grid.currentIndex = 0;
+                            grid.focus = true;
+                            grid.itemActivated(0, "", null);
+                       
+                            if ("trigger" in grid.model) {
+                                //console.log("Calling grid.model.trigger(0)");
+                                grid.model.trigger(0, "", null);
+                                root.toggle();
+                            }
+                            return;
+                        }
+                    }
+                } else {
+                    // Original logic for other pages
+                    for (var i = 0; i < runnerGrid.count; i++) {
+                        var grid = runnerGrid.subGridAt(i)
+                        if (grid && grid.count > 0) {
+                            grid.currentIndex = 0
+                            grid.focus = true
+                            grid.itemActivated(0, "", null)
+                            return
+                        }
+                    }
+                }
+            }
             function backspace() {
                 if (!root.visible) {
                     return;
@@ -270,28 +393,11 @@ PlasmaCore.Dialog {
                     left: searchField.left
                     verticalCenter: searchField.verticalCenter
                     leftMargin: Kirigami.Units.smallSpacing * 2
-
                 }
                 height: Kirigami.Units.iconSizes.small
                 width: height
             }
-
         }
-
-        Rectangle{
-            height: 2
-            width: searchField.width - 2
-            anchors.bottom: searchField.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            color: Kirigami.Theme.highlightColor
-        }
-
-
-        //
-        //
-        //
-        //
-        //
 
         SwipeView {
             id: view
@@ -299,39 +405,43 @@ PlasmaCore.Dialog {
             interactive: false
             currentIndex: 0
             clip: true
-            anchors.top: searchField.bottom
-            anchors.topMargin: Kirigami.Units.gridUnit
-            anchors.left: parent.left
-            anchors.leftMargin: Kirigami.Units.gridUnit
 
-            onCurrentIndexChanged: {
-                globalFavoritesGrid.currentIndex = -1
-                documentsGrid.currentIndex = -1
+            anchors {
+                top: searchField.bottom
+                topMargin: Kirigami.Units.gridUnit
+                left: parent.left
+                leftMargin: Kirigami.Units.gridUnit
+                right: parent.right
+                rightMargin: Kirigami.Units.gridUnit
             }
 
-            width: rootItem.widthComputed
-            height: (root.cellSizeHeight * Plasmoid.configuration.numberRows) + (topRow.height*2)  + ((docsIconSize + Kirigami.Units.largeSpacing)*3) + (3*Kirigami.Units.largeSpacing)
+            onCurrentIndexChanged: {
+                globalFavoritesGrid.currentIndex = -1;
+                documentsGrid.currentIndex = -1;
+            }
+
+            width: rootItem.widthComputed / 0.1
+            height: (root.cellSizeHeight * Plasmoid.configuration.numberRows) + (topRow.height * 2) + ((docsIconSize + Kirigami.Units.largeSpacing) * 5) + (3 * Kirigami.Units.largeSpacing)
 
             //
             // PAGE 1
             //
-
-            Column{
+            Column {
                 width: rootItem.widthComputed
                 height: view.height
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.largeSpacing * 2
 
                 function tryActivate(row, col) {
                     globalFavoritesGrid.tryActivate(row, col);
                 }
 
-                RowLayout{
+                RowLayout {
                     id: topRow
-                    width: rootItem.widthComputed
+                    width: parent.width
                     height: butttonActionAllApps.implicitHeight
 
                     Kirigami.Icon {
-                        source:  'favorite'
+                        source: 'favorite'
                         implicitHeight: Kirigami.Units.iconSizes.smallMedium
                         implicitWidth: Kirigami.Units.iconSizes.smallMedium
                     }
@@ -344,52 +454,55 @@ PlasmaCore.Dialog {
                         font.weight: Font.Bold
                     }
 
-                    Item{ Layout.fillWidth: true }
+                    Item {
+                        Layout.fillWidth: true
+                    }
 
                     AToolButton {
                         id: butttonActionAllApps
                         flat: false
-                        iconName:  "go-next"
+                        iconName: "go-next"
                         text: i18n("All apps")
-                        onClicked:  {
-                            view.currentIndex = 1
+                        buttonHeight: 25
+                        onClicked: {
+                            view.currentIndex = 1;
                         }
                     }
                 }
 
                 ItemGridView {
                     id: globalFavoritesGrid
-                    width: rootItem.widthComputed
+                    width: parent.width
                     height: root.cellSizeHeight * Plasmoid.configuration.numberRows
                     itemColumns: 1
                     dragEnabled: true
                     dropEnabled: true
-                    cellWidth:   root.cellSizeWidth
-                    cellHeight:  root.cellSizeHeight
-                    iconSize:    root.iconSize
+                    cellWidth: parent.width / Plasmoid.configuration.numberColumns
+                    cellHeight: root.cellSizeHeight
+                    iconSize: root.iconSize
                     onKeyNavUp: {
-                        globalFavoritesGrid.focus = false
+                        globalFavoritesGrid.focus = false;
                         searchField.focus = true;
                     }
                     onKeyNavDown: {
-                        globalFavoritesGrid.focus = false
-                        documentsGrid.tryActivate(0,0)
+                        globalFavoritesGrid.focus = false;
+                        documentsGrid.tryActivate(0, 0);
                     }
-                    Keys.onPressed:(event)=> {
-                                       if (event.key === Qt.Key_Tab) {
-                                           event.accepted = true;
-                                           searchField.focus = true
-                                           globalFavoritesGrid.focus = false
-                                       }
-                                   }
+                    Keys.onPressed: event => {
+                        if (event.key === Qt.Key_Tab) {
+                            event.accepted = true;
+                            searchField.focus = true;
+                            globalFavoritesGrid.focus = false;
+                        }
+                    }
                 }
 
-                RowLayout{
-                    width: rootItem.widthComputed
+                RowLayout {
+                    width: parent.width
                     height: butttonActionAllApps.implicitHeight
 
                     Kirigami.Icon {
-                        source:  'tag-recents'
+                        source: 'tag-recents'
                         implicitHeight: Kirigami.Units.iconSizes.smallMedium
                         implicitWidth: Kirigami.Units.iconSizes.smallMedium
                     }
@@ -402,17 +515,28 @@ PlasmaCore.Dialog {
                         font.weight: Font.Bold
                     }
 
-                    Item{  Layout.fillWidth: true }
+                    Item {
+                        Layout.fillWidth: true
+                    }
 
-                    //AToolButton {
-                    //    flat: false
-                    //    iconName:  "list-add"
-                    //    text: i18n("More")
-                    //    onClicked:  {
-                    //        //view.currentIndex = 1
-                    //
-                    //    }
-                    //}
+                    AToolButton {
+                        id: butttonActionRecentMore
+                        flat: false
+                        iconName: "go-next"
+                        text: i18n("Show more")
+                        buttonHeight: 25
+                        onClicked: {
+                            executable.checkDolphin();
+                            if (executable.dolphinRunning) {
+                                console.log("dolphin is running");
+                                executable.exec("dolphin 'recentlyused:/files/'");
+                            } else {
+                                console.log("dolphin is not running");
+                                executable.exec("dolphin --new-window 'recentlyused:/files/'");
+                            }
+                            root.toggle();
+                        }
+                    }
                 }
 
                 ItemGridView {
@@ -422,37 +546,37 @@ PlasmaCore.Dialog {
                     itemColumns: 2
                     dragEnabled: true
                     dropEnabled: true
-                    cellWidth:   rootItem.widthComputed * 0.48
-                    cellHeight:  docsIconSize + Kirigami.Units.largeSpacing
-                    iconSize:    docsIconSize
+                    cellWidth: rootItem.widthComputed * 0.48
+                    cellHeight: docsIconSize + Kirigami.Units.largeSpacing * 2
+                    iconSize: docsIconSize
                     clip: true
-                    onKeyNavUp: {globalFavoritesGrid.tryActivate(0,0);
-                        documentsGrid.focus = false
+                    onKeyNavUp: {
+                        globalFavoritesGrid.tryActivate(0, 0);
+                        documentsGrid.focus = false;
                     }
-                    Keys.onPressed:(event)=> {
-                                       if (event.key === Qt.Key_Tab) {
-                                           event.accepted = true;
-                                           searchField.focus = true
-                                           documentsGrid.focus = false
-                                       }
-                                   }
+                    Keys.onPressed: (event) => {
+                        if (event.key === Qt.Key_Tab) {
+                            event.accepted = true;
+                            searchField.focus = true;
+                            documentsGrid.focus = false;
+                        }
+                    }
                 }
             }
 
             //
             // PAGE 2
             //
-
-            Column{
+            Column {
                 width: rootItem.widthComputed
                 height: view.height
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.largeSpacing * 2
                 function tryActivate(row, col) {
                     allAppsGrid.tryActivate(row, col);
                 }
 
-                RowLayout{
-                    width: rootItem.widthComputed
+                RowLayout {
+                    width: parent.width
                     height: butttonActionAllApps.implicitHeight
 
                     Kirigami.Icon {
@@ -469,15 +593,18 @@ PlasmaCore.Dialog {
                         font.weight: Font.Bold
                     }
 
-                    Item{  Layout.fillWidth: true }
+                    Item {
+                        Layout.fillWidth: true
+                    }
 
                     AToolButton {
                         flat: false
-                        iconName:  'go-previous'
+                        iconName: 'go-previous'
                         text: i18n("Pinned")
+                        buttonHeight: 25
                         mirror: true
-                        onClicked:  {
-                            view.currentIndex = 0
+                        onClicked: {
+                            view.currentIndex = 0;
                         }
                     }
                 }
@@ -485,45 +612,44 @@ PlasmaCore.Dialog {
                 ItemGridView {
                     id: allAppsGrid
                     width: rootItem.widthComputed
-                    height: Math.floor((view.height-topRow.height-Kirigami.Units.largeSpacing)/cellHeight)* cellHeight
-                    itemColumns: 3
+                    height: Math.floor((view.height - topRow.height - Kirigami.Units.largeSpacing) / cellHeight) * cellHeight
+                    itemColumns: 2
                     dragEnabled: false
                     dropEnabled: false
-                    cellWidth:   rootItem.widthComputed - Kirigami.Units.gridUnit * 2
-                    cellHeight:  root.iconSize + Kirigami.Units.largeSpacing
-                    iconSize:    root.iconSize
+                    cellWidth: rootItem.widthComputed - Kirigami.Units.gridUnit * 2
+                    cellHeight: root.iconSize + Kirigami.Units.largeSpacing
+                    iconSize: root.iconSize
                     clip: true
                     onKeyNavUp: {
-                        searchField.focus = true
-                        allAppsGrid.focus = false
+                        searchField.focus = true;
+                        allAppsGrid.focus = false;
                     }
-                    Keys.onPressed:(event)=> {
+                    Keys.onPressed: (event) => {
                         if (event.key === Qt.Key_Tab) {
                             event.accepted = true;
-                            searchField.focus = true
-                            allAppsGrid.focus = false
+                            searchField.focus = true;
+                            allAppsGrid.focus = false;
                         }
                     }
                 }
-
             }
 
             //
             // PAGE 3
             //
-
             ItemMultiGridView {
                 id: runnerGrid
                 width: rootItem.widthComputed
                 height: view.height
                 itemColumns: 3
-                cellWidth:  rootItem.widthComputed - Kirigami.Units.gridUnit * 2
-                cellHeight:  root.iconSize + Kirigami.Units.smallSpacing
+                cellWidth: rootItem.widthComputed - Kirigami.Units.gridUnit * 2
+                cellHeight: root.iconSize + Kirigami.Units.smallSpacing * 4
                 model: runnerModel
-                grabFocus: false
+                grabFocus: true  // Change this to true
+                focus: view.currentIndex === 2  // Add this line
                 onKeyNavUp: {
-                    runnerGrid.focus = false
-                    searchField.focus = true
+                    runnerGrid.focus = false;
+                    searchField.focus = true;
                 }
             }
         }
@@ -535,56 +661,51 @@ PlasmaCore.Dialog {
             anchors.bottom: parent.bottom
             position: PC3.ToolBar.Footer
 
-            Footer{
+            Footer {
                 anchors.fill: parent
                 anchors.leftMargin: Kirigami.Units.gridUnit
                 anchors.rightMargin: Kirigami.Units.gridUnit
             }
         }
 
-        Keys.onPressed: (event)=> {
-                            if(event.modifiers & Qt.ControlModifier ||event.modifiers & Qt.ShiftModifier){
-                                searchField.focus = true;
-                                return
-                            }
-                            if (event.key === Qt.Key_Escape) {
-                                event.accepted = true;
-                                if (root.searching) {
-                                    reset();
-                                } else {
-                                    root.visible = false;
-                                }
-                                return;
-                            }
+        Keys.onPressed: (event) => {
+            if (event.modifiers & Qt.ControlModifier || event.modifiers & Qt.ShiftModifier) {
+                searchField.focus = true;
+                return;
+            }
+            if (event.key === Qt.Key_Escape) {
+                event.accepted = true;
+                if (root.searching) {
+                    reset();
+                } else {
+                    root.visible = false;
+                }
+                return;
+            }
 
-                            if (searchField.focus) {
-                                return;
-                            }
+            if (searchField.focus) {
+                return;
+            }
 
-                            if (event.key === Qt.Key_Backspace) {
-                                event.accepted = true;
-                                searchField.backspace();
-                            }  else if (event.text !== "") {
-                                event.accepted = true;
-                                searchField.appendText(event.text);
-                            }
-
-                            searchField.focus = true
-                        }
-
+            if (event.key === Qt.Key_Backspace) {
+                event.accepted = true;
+                searchField.backspace();
+            } else if (event.text !== "") {
+                event.accepted = true;
+                searchField.appendText(event.text);
+            }
+        }
     }
 
-    function setModels(){
-        globalFavoritesGrid.model = globalFavorites
+    function setModels() {
+        globalFavoritesGrid.model = globalFavorites;
         allAppsGrid.model = rootModel.modelForRow(2);
-        documentsGrid.model = rootModel.modelForRow(1)
+        documentsGrid.model = rootModel.modelForRow(1);
     }
 
     Component.onCompleted: {
-        rootModel.refreshed.connect(setModels)
+        rootModel.refreshed.connect(setModels);
         reset();
         rootModel.refresh();
     }
 }
-
-

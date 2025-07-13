@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2024-09-24 13:00+0500\n"
+"POT-Creation-Date: 2025-07-13 14:15+0500\n"
 "PO-Revision-Date: 2022-01-01 20:09+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -154,6 +154,10 @@ msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Recent documents"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Show more"
 msgstr ""
 
 #~ msgid "Ditto Menu"

@@ -1,21 +1,23 @@
-import QtQuick 2.4
+import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts 1.1
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick.Layouts
+import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 
 Rectangle{
 
     id:item
 
-    implicitHeight: Math.floor( Kirigami.Units.gridUnit * 1.8)
-    width: Math.floor(lb.implicitWidth + Kirigami.Units.smallSpacing * 5 + icon.width)
-
+    property int buttonHeight: Math.floor(Kirigami.Units.gridUnit * 2)
+    implicitHeight: buttonHeight
+    implicitWidth: row.implicitWidth + (Kirigami.Units.mediumSpacing * 2)
 
     border.width: mouseItem.containsMouse || focus || activeFocus  ? 2 : 1
-    border.color: mouseItem.containsMouse || focus || activeFocus ? Kirigami.Theme.highlightColor  : colorWithAlpha(Kirigami.Theme.textColor,0.2)
-    radius: 3
-    color: Kirigami.Theme.backgroundColor
+    border.color: Qt.rgba(0.5, 0.5, 0.5, 0.6) // Gray border always
+
+    radius: 5
+    color: mouseItem.containsMouse ? Qt.rgba(0.7, 0.7, 0.7, 0.3) : Kirigami.Theme.backgroundColor
+
     smooth: true // Plasmoid.configuration.iconSmooth
     focus: true
 
@@ -29,23 +31,26 @@ Rectangle{
     //Keys.onEnterPressed: item.clicked()
     Keys.onSpacePressed: item.clicked()
 
-    RowLayout{
+    RowLayout {
         id: row
         anchors.fill: parent
-        anchors.leftMargin: Kirigami.Units.smallSpacing * 2
-        anchors.rightMargin: Kirigami.Units.smallSpacing * 2
+        anchors.margins: Kirigami.Units.smallSpacing
+        anchors.topMargin: Kirigami.Units.smallSpacing / 2
+        anchors.bottomMargin: Kirigami.Units.smallSpacing / 2
         spacing: Kirigami.Units.smallSpacing
         LayoutMirroring.enabled: mirror
 
-        Label{
+        Label {
             id: lb
             color: Kirigami.Theme.textColor
+            Layout.leftMargin: Kirigami.Units.smallSpacing
         }
+
         Kirigami.Icon {
             id: icon
             implicitHeight: Kirigami.Units.gridUnit
             implicitWidth: implicitHeight
-            smooth: true // Plasmoid.configuration.iconSmooth
+            smooth: true
         }
     }
 
