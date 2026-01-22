@@ -16,7 +16,6 @@ import org.kde.kquickcontrolsaddons
 
 import org.kde.plasma.components as PlasmaComponents3
 
-
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.sessions
 
