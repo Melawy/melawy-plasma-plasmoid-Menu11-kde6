@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
-"Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2025-07-13 14:15+0500\n"
+"Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
+"POT-Creation-Date: 2026-01-22 14:15+0500\n"
 "PO-Revision-Date: 2022-01-01 20:09+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -78,6 +78,18 @@ msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Docs icon size:"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Show recent documents:"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Enable"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Show descriptions:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml

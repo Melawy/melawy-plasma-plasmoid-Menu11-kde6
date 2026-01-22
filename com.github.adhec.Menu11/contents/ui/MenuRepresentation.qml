@@ -27,13 +27,13 @@ import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.kquickcontrolsaddons
-import org.kde.plasma.private.quicklaunch
+
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as Plasma5Support
 
 PlasmaCore.Dialog {
     id: root
-
+    backgroundHints: PlasmaCore.Types.SolidBackground | PlasmaCore.Types.ConfigurableBackground
     objectName: "popupWindow"
     flags: Qt.WindowStaysOnTopHint
 
@@ -147,7 +147,7 @@ PlasmaCore.Dialog {
         var vertMidPoint = screen.y + (screen.height / 2);
         var appletTopLeft = parent.mapToGlobal(0, 0);
 
-        var offset = Kirigami.Units.smallSpacing * 2;
+        var offset = Kirigami.Units.smallSpacing;
 
         if (Plasmoid.configuration.displayPosition === 1) {
             horizMidPoint = screen.x + (screen.width / 2);
@@ -161,8 +161,8 @@ PlasmaCore.Dialog {
             vertMidPoint = screen.y + (screen.height / 2);
             x = horizMidPoint - width / 2;
             // y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.gridUnit;
-            // y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.gridUnit / 2;
-            y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.largeSpacing * 1.5;
+            y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.gridUnit / 2;
+            //y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.largeSpacing * 1.5;
         }
 
         else {
@@ -209,8 +209,8 @@ PlasmaCore.Dialog {
 
         Layout.minimumWidth: width
         Layout.maximumWidth: width
-        Layout.minimumHeight: view.height + searchField.height + footer.height + Kirigami.Units.gridUnit * 3
-        Layout.maximumHeight: view.height + searchField.height + footer.height + Kirigami.Units.gridUnit * 3
+        Layout.minimumHeight: height
+        Layout.maximumHeight: height
 
         focus: true
         onFocusChanged: searchField.focus = true
@@ -427,10 +427,9 @@ PlasmaCore.Dialog {
             // PAGE 1
             //
             Column {
-                width: rootItem.widthComputed
+            width: view.width // Ensure Column fills SwipeView
                 height: view.height
-                spacing: Kirigami.Units.largeSpacing * 2
-
+                spacing: Kirigami.Units.largeSpacing
                 function tryActivate(row, col) {
                     globalFavoritesGrid.tryActivate(row, col);
                 }
@@ -441,7 +440,7 @@ PlasmaCore.Dialog {
                     height: butttonActionAllApps.implicitHeight
 
                     Kirigami.Icon {
-                        source: 'favorite'
+                        source: 'bookmarks'
                         implicitHeight: Kirigami.Units.iconSizes.smallMedium
                         implicitWidth: Kirigami.Units.iconSizes.smallMedium
                     }
@@ -458,14 +457,14 @@ PlasmaCore.Dialog {
                         Layout.fillWidth: true
                     }
 
-                    AToolButton {
+                    PC3.ToolButton {
                         id: butttonActionAllApps
-                        flat: false
-                        iconName: "go-next"
+                        icon.name: "go-next"
                         text: i18n("All apps")
-                        buttonHeight: 25
-                        onClicked: {
-                            view.currentIndex = 1;
+                        MouseArea {
+                            cursorShape: Qt.PointingHandCursor
+                            anchors.fill: parent
+                            onClicked: view.currentIndex = 1;
                         }
                     }
                 }
@@ -473,7 +472,13 @@ PlasmaCore.Dialog {
                 ItemGridView {
                     id: globalFavoritesGrid
                     width: parent.width
-                    height: root.cellSizeHeight * Plasmoid.configuration.numberRows
+                    height: {
+                        if (Plasmoid.configuration.showRecentDocuments) {
+                            return root.cellSizeHeight * Plasmoid.configuration.numberRows;
+                        } else {
+                            return view.height - topRow.height - Kirigami.Units.largeSpacing - Kirigami.Units.gridUnit;
+                        }
+                    }
                     itemColumns: 1
                     dragEnabled: true
                     dropEnabled: true
@@ -486,7 +491,9 @@ PlasmaCore.Dialog {
                     }
                     onKeyNavDown: {
                         globalFavoritesGrid.focus = false;
-                        documentsGrid.tryActivate(0, 0);
+                        if (Plasmoid.configuration.showRecentDocuments) {
+                            documentsGrid.tryActivate(0, 0);
+                        }
                     }
                     Keys.onPressed: event => {
                         if (event.key === Qt.Key_Tab) {
@@ -498,6 +505,7 @@ PlasmaCore.Dialog {
                 }
 
                 RowLayout {
+                    visible: Plasmoid.configuration.showRecentDocuments
                     width: parent.width
                     height: butttonActionAllApps.implicitHeight
 
@@ -519,37 +527,47 @@ PlasmaCore.Dialog {
                         Layout.fillWidth: true
                     }
 
-                    AToolButton {
+                    PC3.ToolButton {
                         id: butttonActionRecentMore
-                        flat: false
-                        iconName: "go-next"
+                        icon.name: "go-next"
                         text: i18n("Show more")
-                        buttonHeight: 25
-                        onClicked: {
-                            executable.checkDolphin();
-                            if (executable.dolphinRunning) {
-                                console.log("dolphin is running");
-                                executable.exec("dolphin 'recentlyused:/files/'");
-                            } else {
-                                console.log("dolphin is not running");
-                                executable.exec("dolphin --new-window 'recentlyused:/files/'");
+                        MouseArea {
+                            cursorShape: Qt.PointingHandCursor
+                            anchors.fill: parent
+                            onClicked: {
+                                executable.checkDolphin();
+                                if (executable.dolphinRunning) {
+                                    console.log("dolphin is running");
+                                    executable.exec("dolphin 'recentlyused:/files/'");
+                                } else {
+                                    console.log("dolphin is not running");
+                                    executable.exec("dolphin --new-window 'recentlyused:/files/'");
+                                }
+                                root.toggle();
                             }
-                            root.toggle();
                         }
                     }
                 }
 
                 ItemGridView {
+                    visible: Plasmoid.configuration.showRecentDocuments
                     id: documentsGrid
-                    width: rootItem.widthComputed
+                    width: parent.width
                     height: cellHeight * 3
                     itemColumns: 2
                     dragEnabled: true
                     dropEnabled: true
-                    cellWidth: rootItem.widthComputed * 0.48
+                    cellWidth: (width - Kirigami.Units.gridUnit) / 2
                     cellHeight: docsIconSize + Kirigami.Units.largeSpacing * 2
                     iconSize: docsIconSize
                     clip: true
+                    handleTriggerManually: true
+                    onItemActivated: (index, actionId, argument) => {
+                         var url = documentsGrid.currentItem.url.toString();
+                         console.log("Opening URL:", url);
+                         executable.exec("xdg-open '" + url.replace(/'/g, "'\\''") + "'");
+                         root.toggle();
+                    }
                     onKeyNavUp: {
                         globalFavoritesGrid.tryActivate(0, 0);
                         documentsGrid.focus = false;
@@ -568,19 +586,20 @@ PlasmaCore.Dialog {
             // PAGE 2
             //
             Column {
-                width: rootItem.widthComputed
+                width: view.width // Ensure Column fills SwipeView
                 height: view.height
-                spacing: Kirigami.Units.largeSpacing * 2
+                spacing: Kirigami.Units.largeSpacing
                 function tryActivate(row, col) {
                     allAppsGrid.tryActivate(row, col);
                 }
 
                 RowLayout {
+                    id: allAppsTopRow
                     width: parent.width
                     height: butttonActionAllApps.implicitHeight
 
                     Kirigami.Icon {
-                        source: 'application-menu'
+                        source: 'view-grid'
                         implicitHeight: Kirigami.Units.iconSizes.smallMedium
                         implicitWidth: Kirigami.Units.iconSizes.smallMedium
                     }
@@ -597,29 +616,29 @@ PlasmaCore.Dialog {
                         Layout.fillWidth: true
                     }
 
-                    AToolButton {
-                        flat: false
-                        iconName: 'go-previous'
+                    PC3.ToolButton {
+                        icon.name: 'go-previous'
                         text: i18n("Pinned")
-                        buttonHeight: 25
-                        mirror: true
-                        onClicked: {
-                            view.currentIndex = 0;
+                        MouseArea {
+                            cursorShape: Qt.PointingHandCursor
+                            anchors.fill: parent
+                            onClicked: view.currentIndex = 0;
                         }
                     }
                 }
 
                 ItemGridView {
                     id: allAppsGrid
-                    width: rootItem.widthComputed
-                    height: Math.floor((view.height - topRow.height - Kirigami.Units.largeSpacing) / cellHeight) * cellHeight
-                    itemColumns: 2
+                    width: parent.width
+                    height: view.height - allAppsTopRow.height - Kirigami.Units.largeSpacing - Kirigami.Units.gridUnit
+                    itemColumns: 1
+                    forceListDelegate: true
+                    showDescriptions: Plasmoid.configuration.showDescriptions
                     dragEnabled: false
                     dropEnabled: false
-                    cellWidth: rootItem.widthComputed - Kirigami.Units.gridUnit * 2
+                    cellWidth: width
                     cellHeight: root.iconSize + Kirigami.Units.largeSpacing
                     iconSize: root.iconSize
-                    clip: true
                     onKeyNavUp: {
                         searchField.focus = true;
                         allAppsGrid.focus = false;

@@ -35,7 +35,10 @@ Item {
     Accessible.name: model.display
 
     function openActionMenu(x, y) {
-        var actionList = hasActionList ? model.actionList : [];
+        var actionList = [];
+        if (hasActionList && model.actionList !== undefined) {
+            actionList = model.actionList;
+        }
         Tools.fillActionMenu(i18n, actionMenu, actionList, GridView.view.model.favoritesModel, model.favoriteId);
         actionMenu.visualParent = item;
         actionMenu.open(x, y);

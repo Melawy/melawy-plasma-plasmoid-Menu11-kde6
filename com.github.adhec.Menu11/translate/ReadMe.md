@@ -8,7 +8,7 @@ Go to `~/.local/share/plasma/plasmoids/com.github.adhec.Menu11/translate/` and r
 
 ## New Translations
 
-1. Fill out [`template.pot`](template.pot) with your translations then open a [new issue](https://github.com/prateekmedia/Menu11/issues/new), name the file `spanish.txt`, attach the txt file to the issue (drag and drop).
+1. Fill out [`template.pot`](template.pot) with your translations then open a [new issue](https://github.com/kurojs/Menu-11-Enhanced/issues/new), name the file `spanish.txt`, attach the txt file to the issue (drag and drop).
 
 Or if you know how to make a pull request
 
@@ -35,11 +35,11 @@ Or if you know how to make a pull request
 ## Status
 |  Locale  |  Lines  | % Done|
 |----------|---------|-------|
-| Template |      35 |       |
-| fr       |   20/35 |   57% |
-| ko       |   17/35 |   48% |
-| nl       |   13/35 |   37% |
-| pl       |   15/35 |   42% |
-| pt_BR    |   20/35 |   57% |
-| ru       |   34/35 |   97% |
-| tr       |   15/35 |   42% |
+| Template |      38 |       |
+| fr       |   20/38 |   52% |
+| ko       |   17/38 |   44% |
+| nl       |   13/38 |   34% |
+| pl       |   15/38 |   39% |
+| pt_BR    |   20/38 |   52% |
+| ru       |   38/38 |  100% |
+| tr       |   15/38 |   39% |

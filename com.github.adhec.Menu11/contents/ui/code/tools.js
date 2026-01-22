@@ -9,9 +9,6 @@
 .pragma library
 
 function fillActionMenu(i18n, actionMenu, actionList, favoriteModel, favoriteId) {
-    // Accessing actionList can be a costly operation, so we don't
-    // access it until we need the menu.
-
     var actions = createFavoriteActions(i18n, favoriteModel, favoriteId);
 
     if (actions) {
@@ -19,12 +16,15 @@ function fillActionMenu(i18n, actionMenu, actionList, favoriteModel, favoriteId)
             var actionListCopy = Array.from(actionList);
             var separator = { "type": "separator" };
             actionListCopy.push(separator);
-            // actionList = actions.concat(actionList); // this crashes Qt O.o
             actionListCopy.push.apply(actionListCopy, actions);
             actionList = actionListCopy;
         } else {
             actionList = actions;
         }
+    }
+    
+    if (!actionList || actionList.length === 0) {
+        actionList = [];
     }
 
     actionMenu.actionList = actionList;
@@ -37,6 +37,8 @@ function createFavoriteActions(i18n, favoriteModel, favoriteId) {
 
 
     if (favoriteModel.activities === undefined ||
+        !favoriteModel.activities ||
+        !favoriteModel.activities.runningActivities ||
         favoriteModel.activities.runningActivities.length <= 1) {
         var action = {};
 

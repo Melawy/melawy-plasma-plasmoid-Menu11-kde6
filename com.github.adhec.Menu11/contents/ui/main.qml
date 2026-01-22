@@ -24,6 +24,7 @@ import org.kde.plasma.plasmoid
 
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PC3
+import org.kde.plasma.plasma5support as Plasma5Support
 
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.kirigami as Kirigami
@@ -45,6 +46,10 @@ PlasmoidItem {
 
     function action_menuedit() {
         processRunner.runMenuEditor();
+    }
+    
+    function openKMenuEdit() {
+        executable.exec("kmenuedit");
     }
 
     Component {
@@ -166,6 +171,18 @@ PlasmoidItem {
     Kicker.ProcessRunner {
         id: processRunner;
     }
+    
+    Plasma5Support.DataSource {
+        id: executable
+        engine: "executable"
+        connectedSources: []
+        onNewData: function(source, data) {
+            disconnectSource(source);
+        }
+        function exec(cmd) {
+            connectSource(cmd);
+        }
+    }
 
     Kicker.WindowSystem {
         id: windowSystem
@@ -229,7 +246,13 @@ PlasmoidItem {
             text: i18n("Edit Applications…")
             icon.name: "kmenuedit"
             visible: Plasmoid.immutability !== PlasmaCore.Types.SystemImmutable
-            onTriggered: processRunner.runMenuEditor()
+            onTriggered: {
+                if (processRunner && processRunner.runMenuEditor) {
+                    processRunner.runMenuEditor();
+                } else {
+                    openKMenuEdit();
+                }
+            }
         }
     ]
 

@@ -37,9 +37,14 @@ FocusScope {
     property alias cellHeight: gridView.cellHeight
     property int iconSize
 
+    property bool forceListDelegate: false
+    property bool showDescriptions: true
+
     property var horizontalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
     property var verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
     property bool bypassArrowNav: false
+    property bool handleTriggerManually: false
+
     onDropEnabledChanged: {
         if (!dropEnabled && "dropPlaceHolderIndex" in model) {
             model.dropPlaceHolderIndex = -1;
@@ -119,7 +124,7 @@ FocusScope {
                                if (item) {
                                    if (kicker.dragSource.parent === gridView.contentItem) {
                                        if (item !== kicker.dragSource) {
-                                           item.GridView.view.model.moveRow(dragSource.itemIndex, item.itemIndex);
+                                           item.GridView.view.model.moveRow(kicker.dragSource.itemIndex, item.itemIndex);
                                        }
                                    } else if (kicker.dragSource.GridView.view.model.favoritesModel === itemGrid.model
                                               && !itemGrid.model.isFavorite(kicker.dragSource.favoriteId)) {
@@ -178,6 +183,8 @@ FocusScope {
                 showLabel: showLabels
                 itemColumns: itemGrid.itemColumns
                 iconSize: itemGrid.iconSize
+                showDescriptions: itemGrid.showDescriptions
+                handleTriggerManually: itemGrid.handleTriggerManually
             }
         }
         Component{
@@ -186,6 +193,7 @@ FocusScope {
                 showLabel: itemGrid.showLabels
                 itemColumns: itemGrid.itemColumns
                 iconSize: itemGrid.iconSize
+                handleTriggerManually: itemGrid.handleTriggerManually
             }
         }
 
@@ -254,7 +262,7 @@ FocusScope {
                 keyNavigationWraps: false
                 boundsBehavior: Flickable.StopAtBounds
 
-                delegate: itemColumns == 1 ? aItemGridDelegate :  aItemGridDelegate2
+                delegate: (itemColumns == 1 && !forceListDelegate) ? aItemGridDelegate :  aItemGridDelegate2
                 highlight:  Rectangle { color: Qt.rgba(0.9, 0.9, 0.9, 0.1); radius: 6 }
 
                 highlightFollowsCurrentItem: true
@@ -422,7 +430,7 @@ FocusScope {
 
                             if (!dragHelper.dragging) {
                                 if (pressedItem) {
-                                    if ("trigger" in gridView.model) {
+                                    if (!itemGrid.handleTriggerManually && "trigger" in gridView.model) {
                                         gridView.model.trigger(pressedItem.itemIndex, "", null);
                                         root.toggle();
                                     }

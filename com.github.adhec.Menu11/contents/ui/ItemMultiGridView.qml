@@ -195,7 +195,7 @@ PlasmaComponents.ScrollView {
 
                         width: parent.width
                         height: count * itemMultiGrid.cellHeight
-                        itemColumns: 3 //itemMultiGrid.itemColumns
+                        itemColumns: 2 //itemMultiGrid.itemColumns
 
                         cellWidth: itemMultiGrid.cellWidth
                         cellHeight: itemMultiGrid.cellHeight

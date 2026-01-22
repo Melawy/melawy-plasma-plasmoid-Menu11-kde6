@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
-"Report-Msgid-Bugs-To: https://github.com/prateekmedia/Menu11\n"
-"POT-Creation-Date: 2025-07-13 14:15+0500\n"
+"Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
+"POT-Creation-Date: 2026-01-22 14:15+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Edward Karate <edward.karate@ya.ru>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,6 +78,18 @@ msgstr "Огромный"
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Docs icon size:"
 msgstr "Размер знаков документов"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Show recent documents:"
+msgstr "Показать последние документы"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Enable"
+msgstr "Разрешить"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Show descriptions:"
+msgstr "Показать описание"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Menu position"
@@ -158,77 +170,3 @@ msgstr "Последние документы"
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Show more"
 msgstr "Показать больше"
-
-#~ msgid "Ditto Menu"
-#~ msgstr "Ditto Menu"
-
-#~ msgid "A configurable launcher menu"
-#~ msgstr "Настраиваемое меню приложений"
-
-#~ msgid "On The Current Activity"
-#~ msgstr "О текущей деятельности"
-
-#~ msgid "Show In Favorites"
-#~ msgstr "Показать в Избранных"
-
-#~ msgctxt "@item:inmenu Open icon chooser dialog"
-#~ msgid "Choose..."
-#~ msgstr "Выбрать..."
-
-#~ msgid "Show favorites first"
-#~ msgstr "Сначала показать избранные"
-
-#~ msgid "Edit Applications..."
-#~ msgstr "Редактировать меню..."
-
-#~ msgid "Leave ..."
-#~ msgstr "Выход ..."
-
-#~ msgid "Hi, "
-#~ msgstr "Привет, "
-
-#~ msgid "Favorites"
-#~ msgstr "Избранные"
-
-#~ msgctxt "@action"
-#~ msgid "Lock Screen"
-#~ msgstr "Заблокировать"
-
-#~ msgid "Behavior"
-#~ msgstr "Поведение"
-
-#~ msgid "Show applications as:"
-#~ msgstr "Показывать приложения в виде:"
-
-#~ msgid "Name only"
-#~ msgstr "Только имя"
-
-#~ msgid "Description only"
-#~ msgstr "Только описание"
-
-#~ msgid "Name (Description)"
-#~ msgstr "Имя (Описание)"
-
-#~ msgid "Description (Name)"
-#~ msgstr "Описание (Имя)"
-
-#~ msgid "Menu position:"
-#~ msgstr "Позиция меню"
-
-#~ msgid "Search"
-#~ msgstr "Поиск"
-
-#~ msgid "Expand search to bookmarks, files and emails"
-#~ msgstr "Расширить поиск по закладкам, файлам и почте"
-
-#~ msgid "Show user icon"
-#~ msgstr "Показать иконку пользователя"
-
-#~ msgid "Grid"
-#~ msgstr "Сетка"
-
-#~ msgid "Number of columns in grid"
-#~ msgstr "Количество колонок в сетке"
-
-#~ msgid "Number of rows in grid"
-#~ msgstr "Количество строк в сетке"
