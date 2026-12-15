@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
-"POT-Creation-Date: 2026-12-16 02:21+0500\n"
+"POT-Creation-Date: 2026-12-16 04:44+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: omano\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,6 +72,10 @@ msgid "Show descriptions:"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Sync settings between panels"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Menu position"
 msgstr "Position du menu"
 
@@ -119,7 +123,7 @@ msgstr "Préférences Système"
 msgid "Lock Screen"
 msgstr "Verrouiller l'écran"
 
-#: ../contents/ui/Footer.qml
+#: ../contents/ui/Footer.qml ../contents/ui/MenuRepresentation.qml
 msgid "Switch User"
 msgstr ""
 
@@ -139,7 +143,7 @@ msgstr ""
 msgid "Sleep"
 msgstr ""
 
-#: ../contents/ui/Footer.qml
+#: ../contents/ui/Footer.qml ../contents/ui/MenuRepresentation.qml
 msgid "Hibernate"
 msgstr ""
 
@@ -149,6 +153,42 @@ msgstr ""
 
 #: ../contents/ui/Footer.qml
 msgid "Shut Down"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Lock the screen"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Log out"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Suspend to RAM"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Restart the computer"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Shut down the computer"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Take a screenshot"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Open System Settings"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Open file manager"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "Open a terminal"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
@@ -169,6 +209,10 @@ msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Show more"
+msgstr ""
+
+#: ../contents/ui/MenuRepresentation.qml
+msgid "No matching commands"
 msgstr ""
 
 #: ../contents/ui/code/tools.js

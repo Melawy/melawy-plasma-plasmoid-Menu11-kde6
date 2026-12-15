@@ -30,6 +30,7 @@ import org.kde.kquickcontrolsaddons
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as Plasma5Support
+import org.kde.plasma.private.sessions
 
 PlasmaCore.Dialog {
     id: root
@@ -99,6 +100,66 @@ PlasmaCore.Dialog {
         } else {
             view.currentIndex = 0;
         }
+    }
+
+    // ── Палитра команд «/…» (по мотивам Eisteed/menu-11-next) ──────────────
+    // В строке поиска префикс '/' переключает на список команд вместо
+    // результатов раннера; Enter/клик выполняет первую совпавшую.
+    property bool paletteActive: searchField.text.startsWith("/")
+    property var paletteMatches: []
+
+    Logic { id: dashLogic }
+
+    SessionManagement { id: sessionManager }
+
+    readonly property var paletteCommands: [
+        { name: "lock", icon: "system-lock-screen", desc: i18n("Lock the screen"),
+          enabled: function () { return sessionManager.canLock; },
+          run: function () { sessionManager.lock(); } },
+        { name: "switch", icon: "system-switch-user", desc: i18n("Switch User"),
+          enabled: function () { return sessionManager.canStartNewSession; },
+          run: function () { sessionManager.switchUser(); } },
+        { name: "logout", icon: "system-log-out", desc: i18n("Log out"),
+          enabled: function () { return sessionManager.canLogout; },
+          run: function () { sessionManager.requestLogout(SessionManagement.ConfirmationMode.ForcePrompt); } },
+        { name: "sleep", icon: "system-suspend", desc: i18n("Suspend to RAM"),
+          enabled: function () { return sessionManager.canSuspend; },
+          run: function () { sessionManager.suspend(); } },
+        { name: "hibernate", icon: "system-hibernate", desc: i18n("Hibernate"),
+          enabled: function () { return sessionManager.canHibernate; },
+          run: function () { sessionManager.hibernate(); } },
+        { name: "reboot", icon: "system-reboot", desc: i18n("Restart the computer"),
+          enabled: function () { return sessionManager.canReboot; },
+          run: function () { sessionManager.requestReboot(SessionManagement.ConfirmationMode.ForcePrompt); } },
+        { name: "shutdown", icon: "system-shutdown", desc: i18n("Shut down the computer"),
+          enabled: function () { return sessionManager.canShutdown; },
+          run: function () { sessionManager.requestShutdown(SessionManagement.ConfirmationMode.ForcePrompt); } },
+        { name: "screenshot", icon: "spectacle", desc: i18n("Take a screenshot"),
+          cmd: "spectacle" },
+        { name: "settings", icon: "preferences-system", desc: i18n("Open System Settings"),
+          cmd: "systemsettings" },
+        { name: "files", icon: "system-file-manager", desc: i18n("Open file manager"),
+          cmd: "xdg-open ~" },
+        { name: "terminal", icon: "utilities-terminal", desc: i18n("Open a terminal"),
+          cmd: "konsole" }
+    ]
+
+    function paletteRun(cmd) {
+        if (cmd.run)
+            cmd.run();
+        else
+            dashLogic.runCommand(cmd.cmd);
+    }
+
+    function paletteFilter() {
+        var q = searchField.text.slice(1).toLowerCase().trim();
+        return paletteCommands.filter(function (c) {
+            if (c.enabled && !c.enabled())
+                return false;
+            return q === ""
+                || c.name.startsWith(q)
+                || c.desc.toLowerCase().indexOf(q) !== -1;
+        });
     }
 
     onVisibleChanged: {
@@ -301,7 +362,15 @@ PlasmaCore.Dialog {
                 border.color: colorWithAlpha(Kirigami.Theme.textColor, 0.05)
             }
 
-            onTextChanged: runnerModel.query = text;
+            onTextChanged: {
+                if (text.startsWith("/")) {
+                    runnerModel.query = "";
+                } else {
+                    runnerModel.query = text;
+                }
+                paletteMatches = paletteFilter();
+                paletteList.currentIndex = 0;
+            }
             Keys.onPressed: (event) => {
                 if (event.key === Qt.Key_Escape) {
                     event.accepted = true;
@@ -309,6 +378,22 @@ PlasmaCore.Dialog {
                         searchField.clear();
                     } else {
                         root.toggle();
+                    }
+                }
+
+                // Палитра «/…»: стрелки листают список команд, а не сетку
+                if (root.paletteActive) {
+                    if (event.key === Qt.Key_Down || event.key === Qt.Key_Tab) {
+                        event.accepted = true;
+                        if (paletteMatches.length > 0)
+                            paletteList.currentIndex = Math.min(paletteList.currentIndex + 1,
+                                                                paletteMatches.length - 1);
+                        return;
+                    }
+                    if (event.key === Qt.Key_Up || event.key === Qt.Key_Backtab) {
+                        event.accepted = true;
+                        paletteList.currentIndex = Math.max(paletteList.currentIndex - 1, 0);
+                        return;
                     }
                 }
 
@@ -364,6 +449,15 @@ PlasmaCore.Dialog {
             }
 
             Keys.onReturnPressed: {
+                if (root.paletteActive) {
+                    var pidx = paletteList.currentIndex >= 0 ? paletteList.currentIndex : 0;
+                    var cmd = paletteMatches[pidx];
+                    if (cmd) {
+                        paletteRun(cmd);
+                        root.toggle();
+                    }
+                    return;
+                }
                 if (view.currentIndex === 2) {
                     // On search results page, activate the first available item
                     runnerGrid.focus = true;
@@ -699,6 +793,76 @@ PlasmaCore.Dialog {
                 onKeyNavUp: {
                     runnerGrid.focus = false;
                     searchField.focus = true;
+                }
+            }
+        }
+
+        // ── Список палитры команд: перекрывает результаты при '/' ──
+        Rectangle {
+            id: paletteOverlay
+            anchors.fill: view
+            visible: root.paletteActive
+            z: 10
+            radius: 12
+            color: Kirigami.Theme.viewBackgroundColor
+            border.width: 1
+            border.color: colorWithAlpha(Kirigami.Theme.textColor, 0.1)
+
+            ListView {
+                id: paletteList
+                anchors.fill: parent
+                anchors.margins: Kirigami.Units.smallSpacing
+                model: root.paletteMatches
+                currentIndex: 0
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: PC3.ScrollBar { policy: PC3.ScrollBar.AsNeeded }
+
+                Label {
+                    anchors.centerIn: parent
+                    visible: paletteList.count === 0
+                    text: i18n("No matching commands")
+                    color: Kirigami.Theme.disabledTextColor
+                }
+
+                delegate: PC3.ItemDelegate {
+                    width: paletteList.width
+                    height: contentItem.implicitHeight + topPadding + bottomPadding
+                    highlighted: paletteList.currentIndex === index
+                    onClicked: {
+                        root.paletteRun(modelData);
+                        root.toggle();
+                    }
+
+                    contentItem: RowLayout {
+                        spacing: Kirigami.Units.largeSpacing
+
+                        Kirigami.Icon {
+                            source: modelData.icon
+                            Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                            Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                            Layout.alignment: Qt.AlignVCenter
+                        }
+
+                        ColumnLayout {
+                            spacing: 0
+                            Layout.fillWidth: true
+
+                            PC3.Label {
+                                text: "/" + modelData.name
+                                font.bold: true
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+
+                            PC3.Label {
+                                text: modelData.desc
+                                opacity: 0.65
+                                font.pointSize: Kirigami.Theme.defaultFont.pointSize - 1
+                                Layout.fillWidth: true
+                                elide: Text.ElideRight
+                            }
+                        }
+                    }
                 }
             }
         }

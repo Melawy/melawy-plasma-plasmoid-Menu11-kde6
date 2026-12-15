@@ -141,6 +141,12 @@ PlasmoidItem {
         }
     }
 
+    // Settings are stored per applet instance; mirror the curated key set
+    // through ~/.config/menu11-shared.conf so panels/screens stay in sync.
+    SharedConfig {
+        syncEnabled: Plasmoid.configuration.sharedConfigSync
+    }
+
     Kicker.RunnerModel {
          id: runnerModel
 

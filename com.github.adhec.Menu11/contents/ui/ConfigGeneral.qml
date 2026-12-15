@@ -58,6 +58,7 @@ KCM.SimpleKCM {
     property alias cfg_displayPosition: displayPosition.currentIndex
     property alias cfg_showRecentDocuments: showRecentDocuments.checked
     property alias cfg_showDescriptions: showDescriptions.checked
+    property alias cfg_sharedConfigSync: sharedConfigSync.checked
 
     Kirigami.FormLayout {
         anchors.left: parent.left
@@ -189,6 +190,11 @@ KCM.SimpleKCM {
             id: showDescriptions
             Kirigami.FormData.label: i18n("Show descriptions:")
             text: i18n("Enable")
+        }
+
+        CheckBox {
+            id: sharedConfigSync
+            text: i18n("Sync settings between panels")
         }
 
 

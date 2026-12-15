@@ -99,5 +99,9 @@
         <label>Show application descriptions</label>
         <default>true</default>
       </entry>
+      <entry name="sharedConfigSync" type="Bool">
+        <label>Sync these settings between Menu11 instances on all panels</label>
+        <default>true</default>
+      </entry>
   </group>
 </kcfg>
