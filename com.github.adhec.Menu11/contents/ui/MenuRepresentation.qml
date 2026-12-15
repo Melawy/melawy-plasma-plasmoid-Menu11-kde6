@@ -37,14 +37,17 @@ PlasmaCore.Dialog {
     objectName: "popupWindow"
     flags: Qt.WindowStaysOnTopHint
 
-    location: {
-        if (Plasmoid.configuration.displayPosition === 1)
-            return PlasmaCore.Types.Floating;
-        else if (Plasmoid.configuration.displayPosition === 2)
-            return PlasmaCore.Types.BottomEdge;
-        else
-            return Plasmoid.location;
-    }
+    // Плавающая рамка: окно ставится вручную (popupPosition) по фактическим
+    // глобальным координатам кнопки на панели — они корректны и для панели,
+    // прижатой к краю, и для плавающей (KDE 6.5+), в т.ч. когда панель
+    // «прилипает» к краю при максимизированных окнах.
+    // location=Floating не припечатывает окно к краю экрана и сохраняет
+    // скруглёнными все углы фона.
+    location: PlasmaCore.Types.Floating
+
+    // CompactRepresentation задаёт этот якорь сам: у Dialog (QQuickWindow)
+    // нет свойства parent, полагаться на него нельзя.
+    property Item anchorItem: null
 
     hideOnWindowDeactivate: true
 
@@ -136,63 +139,86 @@ PlasmaCore.Dialog {
         globalFavoritesGrid.currentIndex = -1;
         documentsGrid.currentIndex = -1;
         allAppsGrid.currentIndex = -1;
+        footerItem.closePopups();
     }
 
-    function popupPosition(width, height) {
-        var screenAvail = kicker.availableScreenRect;
-        var screen = kicker.screenGeometry;
-        var panelH = kicker.height
-        var panelW = kicker.width
-        var horizMidPoint = screen.x + (screen.width / 2);
-        var vertMidPoint = screen.y + (screen.height / 2);
-        var appletTopLeft = parent.mapToGlobal(0, 0);
+    function clampCoord(v, lo, hi) {
+        return Math.max(lo, Math.min(v, hi));
+    }
 
-        var offset = Kirigami.Units.smallSpacing;
+    // Позиция окна меню. Точка отсчёта — фактические глобальные координаты
+    // кнопки на панели (parent.mapToGlobal): они корректны и для панели,
+    // прижатой к краю, и для плавающей (KDE 6.5+), и меняются динамически,
+    // когда панель «прилипает» к краю при максимизированных окнах.
+    function popupPosition(width, height) {
+        var screen = kicker.screenGeometry;
+        var spacing = Kirigami.Units.largeSpacing;
+        if (!anchorItem) {
+            return Qt.point(screen.x + (screen.width - width) / 2,
+                            screen.y + (screen.height - height) / 2);
+        }
+        var appletTopLeft = anchorItem.mapToGlobal(0, 0);
+        // размеры ячейки плазкоида (якорь — CompactRepresentation)
+        var buttonW = anchorItem.width;
+        var buttonH = anchorItem.height;
+        // выступ рамки панели за пределы ячейки плазкоида
+        var frameLeft = panelSvg.margins.left;
+        var frameRight = panelSvg.margins.right;
+        var frameTop = panelSvg.margins.top;
+        var frameBottom = panelSvg.margins.bottom;
+
+        // x кнопки на панели относительно центра экрана — куда «раскрывается» меню
+        var horizMidPoint = screen.x + screen.width / 2;
 
         if (Plasmoid.configuration.displayPosition === 1) {
-            horizMidPoint = screen.x + (screen.width / 2);
-            vertMidPoint = screen.y + (screen.height / 2);
-            x = horizMidPoint - width / 2;
-            y = vertMidPoint - height / 2;
+            // центр экрана
+            return Qt.point(screen.x + (screen.width - width) / 2,
+                            screen.y + (screen.height - height) / 2);
         }
 
-        else if (Plasmoid.configuration.displayPosition === 2) {
-            horizMidPoint = screen.x + (screen.width / 2);
-            vertMidPoint = screen.y + (screen.height / 2);
-            x = horizMidPoint - width / 2;
-            // y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.gridUnit;
-            y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.gridUnit / 2;
-            //y = screen.y + screen.height - height - offset - panelH - Kirigami.Units.largeSpacing * 1.5;
+        if (Plasmoid.configuration.displayPosition === 2) {
+            // по центру экрана, над панелью (учитывая её реальное положение)
+            var cx = clampCoord(screen.x + (screen.width - width) / 2,
+                                screen.x, screen.x + screen.width - width);
+            var cy = clampCoord(appletTopLeft.y - frameTop - height - spacing,
+                                screen.y, screen.y + screen.height - height);
+            return Qt.point(cx, cy);
         }
 
-        else {
-            switch (plasmoid.location) {
-                case PlasmaCore.Types.BottomEdge:
-                    var y = appletTopLeft.y - height - offset
-                    var x = appletTopLeft.x
-                    break;
-
-                case PlasmaCore.Types.TopEdge:
-                    x = appletTopLeft.x < screen.width - width ? appletTopLeft.x + panelW - Kirigami.Units.gridUnit / 3 : screen.width - width;
-                    y = appletTopLeft.y + kicker.height + Kirigami.Units.gridUnit
-                    break;
-
-                case PlasmaCore.Types.LeftEdge:
-                    x = appletTopLeft.x + panelW + Kirigami.Units.gridUnit / 2;
-                    y = appletTopLeft.y < screen.height - height ? appletTopLeft.y : appletTopLeft.y - height + iconUser.height / 2;
-                    break;
-
-                case PlasmaCore.Types.RightEdge:
-                    x = appletTopLeft.x - width - Kirigami.Units.gridUnit / 2;
-                    y = appletTopLeft.y < screen.height - height ? appletTopLeft.y : screen.height - height - Kirigami.Units.gridUnit / 5;
-                    break;
-
-                default:
-                    return;
+        // displayPosition === 0: примагничено к кнопке
+        switch (plasmoid.location) {
+            case PlasmaCore.Types.BottomEdge:
+            case PlasmaCore.Types.TopEdge: {
+                // левая половина экрана — выровнять левый край меню по левому
+                // краю панели; правая — правый край меню по правому краю панели
+                var x = (appletTopLeft.x < horizMidPoint)
+                    ? appletTopLeft.x - frameLeft
+                    : appletTopLeft.x + buttonW + frameRight - width;
+                var y = (plasmoid.location === PlasmaCore.Types.BottomEdge)
+                    ? appletTopLeft.y - frameBottom - height - spacing
+                    : appletTopLeft.y + buttonH + frameTop + spacing;
+                return Qt.point(clampCoord(x, screen.x, screen.x + screen.width - width),
+                                clampCoord(y, screen.y, screen.y + screen.height - height));
             }
-        }
 
-        return Qt.point(x, y);
+            case PlasmaCore.Types.LeftEdge: {
+                var lx = appletTopLeft.x + buttonW + frameRight + spacing;
+                var ly = clampCoord(appletTopLeft.y - frameTop,
+                                    screen.y, screen.y + screen.height - height);
+                return Qt.point(lx, ly);
+            }
+
+            case PlasmaCore.Types.RightEdge: {
+                var rx = appletTopLeft.x - frameLeft - width - spacing;
+                var ry = clampCoord(appletTopLeft.y - frameTop,
+                                    screen.y, screen.y + screen.height - height);
+                return Qt.point(clampCoord(rx, screen.x, screen.x + screen.width - width), ry);
+            }
+
+            default:
+                return Qt.point(screen.x + (screen.width - width) / 2,
+                                screen.y + (screen.height - height) / 2);
+        }
     }
 
     function colorWithAlpha(color: color, alpha: real): color {
@@ -421,7 +447,11 @@ PlasmaCore.Dialog {
             }
 
             width: rootItem.widthComputed / 0.1
-            height: (root.cellSizeHeight * Plasmoid.configuration.numberRows) + (topRow.height * 2) + ((docsIconSize + Kirigami.Units.largeSpacing) * 5) + (3 * Kirigami.Units.largeSpacing)
+            height: (root.cellSizeHeight * Plasmoid.configuration.numberRows)
+                  + (topRow.height * 2)
+                  + (Plasmoid.configuration.showRecentDocuments
+                     ? ((docsIconSize + Kirigami.Units.largeSpacing) * 5) : 0)
+                  + (3 * Kirigami.Units.largeSpacing)
 
             //
             // PAGE 1
@@ -681,9 +711,11 @@ PlasmaCore.Dialog {
             position: PC3.ToolBar.Footer
 
             Footer {
+                id: footerItem
                 anchors.fill: parent
                 anchors.leftMargin: Kirigami.Units.gridUnit
                 anchors.rightMargin: Kirigami.Units.gridUnit
+                onPowerActionRequested: root.visible = false
             }
         }
 

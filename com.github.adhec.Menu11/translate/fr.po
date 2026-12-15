@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
-"POT-Creation-Date: 2026-01-22 14:15+0500\n"
+"POT-Creation-Date: 2026-12-16 02:21+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: omano\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,26 +20,6 @@ msgstr ""
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "Général"
-
-#: ../contents/ui/code/tools.js
-msgid "Remove from Favorites"
-msgstr "Enlever des Favoris"
-
-#: ../contents/ui/code/tools.js
-msgid "Add to Favorites"
-msgstr "Ajouter aux Favoris"
-
-#: ../contents/ui/code/tools.js
-msgid "On All Activities"
-msgstr "Sur toutes les Activités"
-
-#: ../contents/ui/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/ui/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
@@ -144,11 +124,31 @@ msgid "Switch User"
 msgstr ""
 
 #: ../contents/ui/Footer.qml
-msgid "Shutdown"
+msgid "Power"
 msgstr ""
 
-#: ../contents/ui/main.qml
-msgid "Edit Applications…"
+#: ../contents/ui/Footer.qml
+msgid "Lock"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
+msgid "Log Out"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
+msgid "Sleep"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
+msgid "Hibernate"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
+msgid "Restart"
+msgstr ""
+
+#: ../contents/ui/Footer.qml
+msgid "Shut Down"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
@@ -169,6 +169,30 @@ msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Show more"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Enlever des Favoris"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Ajouter aux Favoris"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "Sur toutes les Activités"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
 msgstr ""
 
 #~ msgid "Ditto Menu"

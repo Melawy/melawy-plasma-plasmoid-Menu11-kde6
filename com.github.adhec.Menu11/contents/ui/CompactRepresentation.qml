@@ -64,6 +64,9 @@ Item {
 
     Component.onCompleted: {
         dashWindow = Qt.createQmlObject("MenuRepresentation {}", root);
+        if (dashWindow) {
+            dashWindow.anchorItem = root;
+        }
         plasmoid.activated.connect(function() {
             if (dashWindow) {
                 dashWindow.visible = !dashWindow.visible;
