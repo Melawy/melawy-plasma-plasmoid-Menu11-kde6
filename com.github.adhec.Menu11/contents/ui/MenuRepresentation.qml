@@ -284,6 +284,15 @@ PlasmaCore.Dialog {
     }
 
     // Таймеры и Connections — не-Item, хранятся свойствами (см. sessionManager).
+    // Клик мимо flyout: активация могла уйти на рабочий стол/чужое окно (тогда
+    // меню закрываем вместе с flyout) или вернуться в само меню (клик внутри —
+    // тогда остаётся только закрытый flyout). Кто реально стал активным,
+    // видно чуть позже закрытия flyout — проверяет этот таймер.
+    property Timer powerFlyoutCheck: Timer {
+        interval: 100
+        onTriggered: if (!root.active) { root.visible = false; }
+    }
+
     property Timer newAppsRefresh: Timer {
         interval: 300
         onTriggered: rootItem.scanNewApps()
@@ -1072,8 +1081,10 @@ PlasmaCore.Dialog {
                 anchors.leftMargin: Kirigami.Units.gridUnit
                 anchors.rightMargin: Kirigami.Units.gridUnit
                 onPowerActionRequested: root.visible = false
-                // Flyout закрылся потерей активации — закрываем и меню
-                onPowerFlyoutDismissed: root.visible = false
+                // Flyout закрылся потерей активации — через 100 мс смотрим,
+                // стало ли главным окном меню (клик внутри → меню живёт)
+                // или что-то чужое (клик мимо → закрываем и меню)
+                onPowerFlyoutDismissed: root.powerFlyoutCheck.start()
                 // Пока открыт power-flyout (он забирает активацию окна),
                 // главному меню нельзя закрываться по deactivate
                 onPowerFlyoutOpenChanged: root.hideOnWindowDeactivate = !open
