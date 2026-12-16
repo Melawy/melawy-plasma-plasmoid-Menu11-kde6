@@ -43,6 +43,9 @@ FocusScope {
 
     property var horizontalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
     property var verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
+    // Перетаскивание вертикальной полосы мышью (по умолчанию полоса только
+    // показывает позицию).
+    property bool verticalScrollBarInteractive: false
     property bool bypassArrowNav: false
     property bool handleTriggerManually: false
 
@@ -219,6 +222,7 @@ FocusScope {
 
             PlasmaComponents.ScrollBar.horizontal.policy: itemGrid.horizontalScrollBarPolicy
             PlasmaComponents.ScrollBar.vertical.policy: itemGrid.verticalScrollBarPolicy
+            PlasmaComponents.ScrollBar.vertical.interactive: itemGrid.verticalScrollBarInteractive
 
             GridView {
                 id: gridView

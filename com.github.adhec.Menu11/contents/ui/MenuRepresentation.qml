@@ -970,16 +970,22 @@ PlasmaCore.Dialog {
 
                     ItemGridView {
                         id: allAppsGrid
-                        anchors.fill: parent
+                        // Освобождаем место справа под алфавитную шкалу.
+                        anchors {
+                            fill: parent
+                            rightMargin: allAppsAlphabet.implicitWidth + Kirigami.Units.smallSpacing
+                        }
                         itemColumns: 1
                         forceListDelegate: true
                         // Описание второй строкой — всегда (как в menu.11.next_1_3).
                         showDescriptions: true
-                        // Видимая полоса прокрутки.
+                        // Видимая полоса прокрутки, перетаскиваемая мышью.
                         verticalScrollBarPolicy: PC3.ScrollBar.AlwaysOn
+                        verticalScrollBarInteractive: true
                         dragEnabled: false
                         dropEnabled: false
-                        cellWidth: width
+                        // Отступ справа, чтобы элементы не наезжали на полосу.
+                        cellWidth: width - Kirigami.Units.gridUnit
                         // Двухстрочный элемент + зазор между строками списка.
                         cellHeight: root.iconSize + 3 * Kirigami.Units.largeSpacing
                         iconSize: root.iconSize
@@ -1003,7 +1009,7 @@ PlasmaCore.Dialog {
                         id: allAppsAlphabet
                         anchors.top: allAppsGrid.top
                         anchors.bottom: allAppsGrid.bottom
-                        anchors.right: allAppsGrid.right
+                        anchors.right: parent.right
                         visible: view.currentIndex === 1
                         onLetterPicked: letter => root.scrollToLetter(letter)
                     }

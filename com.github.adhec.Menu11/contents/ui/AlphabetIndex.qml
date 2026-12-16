@@ -47,6 +47,11 @@ Item {
 
         Column {
             id: column
+            // Явные размеры: если ширину брать из implicitWidth, а делегаты —
+            // width: column.width, Column вырождается в 0×0 (ленивый Repeater
+            // в Qt 6 не обновляет implicit-размеры), и буквы не рисуются.
+            width: widthProbe.implicitWidth
+            height: widthProbe.implicitHeight * root.letters.length
             anchors.right: parent.right
             anchors.rightMargin: Kirigami.Units.smallSpacing
             anchors.verticalCenter: parent.verticalCenter
