@@ -367,16 +367,45 @@ FocusScope {
     }
     // Колесо мыши прокручивает сетку свободно (вверх/вниз, без постраничного
     // перелистывания): GridView остаётся interactive:false (drag-перетасывание
-    // тайлов не конкурирует с flick), прокрутку делает WheelHandler; страница
-    // viewport'а обновляется в onContentYChanged.
+    // тайлов не конкурирует с flick). Перехватчика два — MouseArea поверх
+    // всего блока и WheelHandler на родителе: whichever delivers first in a
+    // Plasma window wins, второй просто не вызывается. Скролл идемпотентен.
+    // Диагностика: первые несколько событий пишутся в journal (console.warn
+    // => qWarning), чтобы при проблемах видеть, доходит ли колесо до плазмоида.
+    property int dbgWheelEvents: 0
+    function scrollByWheel(dy, src) {
+        if (dbgWheelEvents < 8) {
+            console.warn("menu11-wheel", src, "dy", dy, "maxY",
+                         Math.max(0, grid.contentHeight - grid.height));
+            dbgWheelEvents++;
+        }
+        var maxY = Math.max(0, grid.contentHeight - grid.height);
+        if (dy === 0 || maxY <= 0) {
+            return;
+        }
+        grid.contentY = Math.max(0, Math.min(maxY, grid.contentY - dy));
+    }
+    MouseArea {
+        objectName: "pinnedWheelCatcher"
+        z: 100
+        anchors.fill: parent
+        acceptedButtons: Qt.NoButton
+        onWheel: wheel => {
+            var dy = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
+            if (dy === 0) {
+                return;
+            }
+            pinned.scrollByWheel(dy, "mousearea");
+            wheel.accepted = true;
+        }
+    }
     WheelHandler {
         onWheel: wheel => {
             var dy = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
-            var maxY = Math.max(0, grid.contentHeight - grid.height);
-            if (dy === 0 || maxY <= 0) {
+            if (dy === 0) {
                 return;
             }
-            grid.contentY = Math.max(0, Math.min(maxY, grid.contentY - dy));
+            pinned.scrollByWheel(dy, "handler");
             wheel.accepted = true;
         }
     }
