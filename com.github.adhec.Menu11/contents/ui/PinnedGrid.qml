@@ -39,10 +39,9 @@ FocusScope {
     signal manualOrderRequested()
     signal appActivated(string favoriteId)
     signal tabRequested()
-    signal pageRequested(int requestedPage)
-    // Колесо мыши: viewport переехал на другую страницу — родителю надо
-    // обновить счётчик страницы (для tryActivate/клавиатуры), но НЕ прыгать
-    // positionAtIndex: прокрутка свободная, а не постраничная
+    // viewport переехал на другую страницу — родителю надо обновить
+    // счётчик страницы (для tryActivate); прокрутка свободная, родитель
+    // ничего не должен «допрыгивать»
     signal viewportPageChanged(int page)
     signal keyNavUp()
     signal keyNavDown()
@@ -223,6 +222,7 @@ FocusScope {
 
     GridView {
         id: grid
+        objectName: "pinnedGridView"
         anchors.fill: parent
         clip: true
         interactive: false
@@ -233,6 +233,18 @@ FocusScope {
         cellHeight: pinned.cellHeight
         model: pinned.entries
         currentIndex: -1
+        // страница viewport'а — производная от позиции прокрутки; источник
+        // любой (колесо, клавиатура, программная прокрутка) обновляет её так,
+        // чтобы родитель знал текущую «страницу» для tryActivate
+        onContentYChanged: {
+            var p = Math.max(0, Math.floor(contentY / (cellHeight * pinned.rows)));
+            if (p !== pinned.page) {
+                pinned.viewportPageChanged(p);
+            }
+        }
+        // фокус-курсор не должен уезжать за край окна: при переходе стрелками
+        // сетка подкручивается к нему (плавно, через Behavior на contentY)
+        onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtCurrentIndex()
         delegate: Item {
             id: tile
             required property var modelData
@@ -355,9 +367,8 @@ FocusScope {
     }
     // Колесо мыши прокручивает сетку свободно (вверх/вниз, без постраничного
     // перелистывания): GridView остаётся interactive:false (drag-перетасывание
-    // тайлов не конкурирует с flick), прокрутку делает WheelHandler; при
-    // пересечении границы страницы родитель узнаёт о новой странице через
-    // viewportPageChanged — без рывка positionAtIndex.
+    // тайлов не конкурирует с flick), прокрутку делает WheelHandler; страница
+    // viewport'а обновляется в onContentYChanged.
     WheelHandler {
         onWheel: wheel => {
             var dy = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
@@ -598,28 +609,32 @@ FocusScope {
         MenuItem { text: i18n("Move out of folder"); onTriggered: pinned.moveOut(childMenu.appId) }
     }
     Keys.onPressed: event => {
-        var offset = currentIndex % (columns * rows);
+        var col = columns > 0 ? currentIndex % columns : 0;
         if (event.key === Qt.Key_Tab) {
             tabRequested(); event.accepted = true;
-        } else if (event.key === Qt.Key_PageDown || event.key === Qt.Key_PageUp
-                   || event.key === Qt.Key_Home || event.key === Qt.Key_End) {
-            var total = Math.max(1, Math.ceil(count / (columns * rows)));
-            var next = event.key === Qt.Key_Home ? 0 : event.key === Qt.Key_End ? total - 1
-                     : Math.max(0, Math.min(total - 1, page + (event.key === Qt.Key_PageDown ? 1 : -1)));
-            pageRequested(next); event.accepted = true;
+        } else if (event.key === Qt.Key_PageDown || event.key === Qt.Key_PageUp) {
+            // прыжок на окно «страницы» вниз/вверх с прокруткой-следованием
+            var step = columns * rows;
+            var n = currentIndex < 0 ? (event.key === Qt.Key_PageDown ? 0 : count - 1)
+                    : Math.max(0, Math.min(count - 1, currentIndex + (event.key === Qt.Key_PageDown ? step : -step)));
+            currentIndex = n; event.accepted = true;
+        } else if (event.key === Qt.Key_Home) {
+            if (count > 0) currentIndex = 0; event.accepted = true;
+        } else if (event.key === Qt.Key_End) {
+            if (count > 0) currentIndex = count - 1; event.accepted = true;
         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
             activate(currentIndex); event.accepted = true;
         } else if (event.key === Qt.Key_Left) {
-            if (offset % columns > 0) currentIndex--; else keyNavLeft();
+            if (col > 0) currentIndex--; else keyNavLeft();
             event.accepted = true;
         } else if (event.key === Qt.Key_Right) {
-            if (offset % columns < columns - 1 && currentIndex < count - 1) currentIndex++; else keyNavRight();
+            if (col < columns - 1 && currentIndex < count - 1) currentIndex++; else keyNavRight();
             event.accepted = true;
         } else if (event.key === Qt.Key_Up) {
-            if (offset >= columns) currentIndex -= columns; else keyNavUp();
+            if (currentIndex >= columns) currentIndex -= columns; else keyNavUp();
             event.accepted = true;
         } else if (event.key === Qt.Key_Down) {
-            if (offset < columns * (rows - 1) && currentIndex + columns < count) currentIndex += columns; else keyNavDown();
+            if (currentIndex + columns < count) currentIndex += columns; else keyNavDown();
             event.accepted = true;
         }
     }

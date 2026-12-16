@@ -213,26 +213,10 @@ PlasmaCore.Dialog {
         catch (e) { return []; }
     }
 
+    // «Избранное» прокручивается свободно (колесо/клавиатура в PinnedGrid);
+    // здесь только зеркалим текущую страницу viewport'а — она нужна для
+    // tryActivate(row, col) из поиска и клавиатурной навигации
     property int pinnedCurrentPage: 0
-    property int pinnedItemsPerPage: Plasmoid.configuration.numberColumns * effectiveRows
-    readonly property int pinnedTotalPages: globalFavoritesGrid.count > 0
-        ? Math.max(1, Math.ceil(globalFavoritesGrid.count / pinnedItemsPerPage)) : 1
-    // страница прилетела от свободной прокрутки колесом — snapping не нужен
-    property bool pinnedScrollSync: false
-
-    onPinnedCurrentPageChanged: {
-        if (pinnedCurrentPage >= pinnedTotalPages)
-            pinnedCurrentPage = Math.max(0, pinnedTotalPages - 1);
-        if (pinnedScrollSync) {
-            pinnedScrollSync = false;
-            return;
-        }
-        globalFavoritesGrid.positionAtIndex(pinnedCurrentPage * pinnedItemsPerPage);
-    }
-    onPinnedTotalPagesChanged: {
-        if (pinnedCurrentPage >= pinnedTotalPages)
-            pinnedCurrentPage = Math.max(0, pinnedTotalPages - 1);
-    }
 
     property var newAppState: NewApps.parse(Plasmoid.configuration.newAppsState)
 
@@ -799,13 +783,8 @@ PlasmaCore.Dialog {
                         root.recordLaunch(favoriteId);
                         root.visible = false;
                     }
-                    // PageUp/PageDown с клавиатуры — постраничный прыжок (snap)
-                    onPageRequested: requestedPage => root.pinnedCurrentPage = requestedPage
-                    // колесо мыши — свободная прокрутка, страницу только запоминаем
-                    onViewportPageChanged: page => {
-                        root.pinnedScrollSync = true;
-                        root.pinnedCurrentPage = page;
-                    }
+                    // свободная прокрутка: зеркалим страницу viewport'а
+                    onViewportPageChanged: page => root.pinnedCurrentPage = page
                     onKeyNavUp: {
                         globalFavoritesGrid.focus = false;
                         searchField.focus = true;
