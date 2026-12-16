@@ -129,11 +129,18 @@ PlasmoidItem {
         target: Plasmoid.configuration
 
         function onFavoriteAppsChanged () {
-            globalFavorites.favorites = Plasmoid.configuration.favoriteApps;
+            // На раннем старте модели ещё нет (сигнал конфига опережает
+            // инициализацию rootModel) — без проверки получаем
+            // «Value is null and could not be converted to an object».
+            if (globalFavorites) {
+                globalFavorites.favorites = Plasmoid.configuration.favoriteApps;
+            }
         }
 
         function onFavoriteSystemActionsChanged () {
-            systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
+            if (systemFavorites) {
+                systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
+            }
         }
 
         function onHiddenApplicationsChanged(){

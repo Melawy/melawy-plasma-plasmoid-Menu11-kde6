@@ -11,8 +11,10 @@ import org.kde.kirigami as Kirigami
 // Вертикальный алфавитный указатель «# A … Z» для списка «Все приложения»:
 // клик или перетаскивание по букве прокручивает список к первой программе
 // на эту букву («#» — цифры и символы). Механика перенесена из
-// menu.11.next_1_3 (алфавитная шкала справа от колонки), без сторонних режимов
-// сортировки — порядок в модели строго по возрастанию имени.
+// menu.11.next_1_3, но со шкалой у левого края колонки (как в конкурентных
+// меню), без сторонних режимов сортировки — порядок в модели строго по
+// возрастанию имени. Скроллбар списка остаётся у правого края и с зоной
+// букв не пересекается.
 Item {
     id: root
 
@@ -39,9 +41,11 @@ Item {
     Item {
         id: track
 
-        // Ширина колонки букв + увеличенная зона попадания курсора слева.
-        x: -Kirigami.Units.gridUnit
+        // Ширина колонки букв + увеличенная зона попадания справа, со
+        // стороны отступа до списка; на сами элементы списка не заходит.
+        x: 0
         width: root.implicitWidth + Kirigami.Units.gridUnit
+               - Kirigami.Units.smallSpacing
         anchors.top: parent.top
         anchors.bottom: parent.bottom
 
@@ -52,8 +56,8 @@ Item {
             // в Qt 6 не обновляет implicit-размеры), и буквы не рисуются.
             width: widthProbe.implicitWidth
             height: widthProbe.implicitHeight * root.letters.length
-            anchors.right: parent.right
-            anchors.rightMargin: Kirigami.Units.smallSpacing
+            anchors.left: parent.left
+            anchors.leftMargin: Kirigami.Units.smallSpacing
             anchors.verticalCenter: parent.verticalCenter
 
             Repeater {

@@ -27,8 +27,13 @@ Item {
     property url url: model.url !== undefined ? model.url : ""
     property variant icon: model.decoration !== undefined ? model.decoration : ""
     property var m: model
-    property bool newlyInstalled: favoriteId !== "" && typeof rootItem !== "undefined"
-                                  && rootItem.isNewApp(favoriteId)
+    // Функции новых приложений объявлены на корневом Dialog меню (id root);
+    // rootItem — внутренний FocusScope, у их нет. Если делегат живёт вне
+    // меню, root указывает на чужой корень и isNewApp там не объявлен —
+    // проверяем тип, чтобы не валить binder-ошибками весь журнал.
+    property bool newlyInstalled: favoriteId !== "" && typeof root !== "undefined"
+                                  && typeof root.isNewApp === "function"
+                                  && root.isNewApp(favoriteId)
     property bool hasActionList: ((model.favoriteId !== null)
                                   || (("hasActionList" in model) && (model.hasActionList === true)))
 

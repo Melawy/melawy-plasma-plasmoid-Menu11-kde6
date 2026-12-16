@@ -94,43 +94,62 @@ PlasmaCore.Dialog {
                                                  highlightItemSvg.margins.left + highlightItemSvg.margins.right))
     property int cellSizeWidth: cellSizeHeight + Kirigami.Units.gridUnit
 
+    // Чтение моделей. У C++-моделей kicker roleNames() в QML недоступен, а
+    // get() отсутствует — читаем числовыми ролями (actionlist.h kicker'а:
+    // имя=Qt.DisplayRole, favoriteId=Qt.UserRole+3; на этих же константах
+    // много лет работает предок menu.11.next_1_3). JS-модели (ListModel)
+    // через такие data() не отдают данные — для них резервный путь get().
+    readonly property int displayRole: Qt.DisplayRole
+    readonly property int favoriteIdRole: Qt.UserRole + 3
+
+    function modelRowText(m, index, role) {
+        // JS-модели (ListModel и т.п.) выдают данные только через get(); у
+        // них data(DisplayRole) возвращает мусор, поэтому get() — первый путь.
+        if (typeof m.get === "function") {
+            var row = m.get(index);
+            if (row) {
+                var v = row.name ?? row.display;
+                if (typeof v === "string" && v.length > 0)
+                    return v;
+            }
+        }
+        try {
+            var d = m.data(m.index(index, 0), role);
+            if (typeof d === "string" && d.length > 0)
+                return d;
+        } catch (e) {
+        }
+        return "";
+    }
+
     // Прокрутка «Всех приложений» к первой программе на букву («#» — цифры
     // и символы). Порядок в модели строгий по возрастанию имени, других
     // сортировок нет — алфавитная шкала работает прямо по нему.
     function scrollToLetter(letter) {
         var m = allAppsGrid.model;
         if (!m || typeof m.count === "undefined" || m.count === 0) {
-            return;
-        }
-        var rid = -1;
-        var rn = m.roleNames;
-        for (var key in rn) {
-            if (rn[key] === "name") { rid = key; break; }
-        }
-        if (rid < 0) {
-            for (var key2 in rn) {
-                if (rn[key2] === "display") { rid = key2; break; }
-            }
-        }
-        if (rid < 0) {
+            console.warn("menu11-letter-nomodel", letter);
             return;
         }
         for (var i = 0; i < m.count; ++i) {
-            var name = String(m.data(m.index(i, 0), rid) ?? "");
+            var name = modelRowText(m, i, displayRole);
             if (name.length === 0) {
                 continue;
             }
             var c = name.charAt(0).toUpperCase();
             if (letter === "#") {
                 if (c < "A" || c > "Z") {
+                    console.warn("menu11-letter-index", letter, i);
                     allAppsGrid.scrollToIndex(i);
                     return;
                 }
             } else if (c >= letter) {
+                console.warn("menu11-letter-index", letter, i);
                 allAppsGrid.scrollToIndex(i);
                 return;
             }
         }
+        console.warn("menu11-letter-none", letter, m.count);
     }
 
     // Эффективное число строк «Избранного»: на экранах с высотой 1080 и больше
@@ -270,20 +289,11 @@ PlasmaCore.Dialog {
         var m = allAppsGrid.model;
         if (!m || typeof m.count === "undefined")
             return;
-        // Роль favoriteId ищем по имени: у моделей Kicker номера ролей зафиксированы,
-        // но читать их напрямую надёжнее, чем хардкодить константу.
-        var rid = -1;
-        var rn = m.roleNames;
-        for (var key in rn) {
-            if (rn[key] === "favoriteId") { rid = key; break; }
-        }
-        if (rid < 0)
-            rid = Qt.UserRole + 3;
         var ids = [];
         for (var i = 0; i < m.count; ++i) {
-            var id = m.data(m.index(i, 0), rid);
+            var id = root.modelFavoriteId(m, i);
             if (id)
-                ids.push(String(id));
+                ids.push(id);
         }
         saveNewAppState(NewApps.scan(newAppState, ids, Date.now()));
     }
@@ -301,15 +311,21 @@ PlasmaCore.Dialog {
     function modelFavoriteId(m, index) {
         if (!m || typeof m.count === "undefined")
             return "";
-        var rid = -1;
-        var rn = m.roleNames;
-        for (var k in rn) {
-            if (rn[k] === "favoriteId") { rid = k; break; }
+        // делегатный wrapper отдаёт favoriteId свойством своей строки
+        if (typeof m.favoriteId === "string" && m.favoriteId)
+            return m.favoriteId;
+        if (typeof m.get === "function") {
+            var row = m.get(index);
+            if (row && row.favoriteId)
+                return String(row.favoriteId);
         }
-        if (rid < 0)
-            rid = Qt.UserRole + 3;
-        var id = m.data(m.index(index, 0), rid);
-        return id ? String(id) : "";
+        try {
+            var id = m.data(m.index(index, 0), favoriteIdRole);
+            if (typeof id === "string" && id.length > 0)
+                return id;
+        } catch (e) {
+        }
+        return "";
     }
 
     // Таймеры и Connections — не-Item, хранятся свойствами (см. sessionManager).
@@ -324,14 +340,14 @@ PlasmaCore.Dialog {
 
     property Timer newAppsRefresh: Timer {
         interval: 300
-        onTriggered: rootItem.scanNewApps()
+        onTriggered: root.scanNewApps()
     }
 
     property Timer newAppsTicker: Timer {
         interval: 60000
         repeat: true
         running: root.visible
-        onTriggered: rootItem.scanNewApps()
+        onTriggered: root.scanNewApps()
     }
 
     property Connections newAppsModelWatch: Connections {
@@ -970,10 +986,12 @@ PlasmaCore.Dialog {
 
                     ItemGridView {
                         id: allAppsGrid
-                        // Освобождаем место справа под алфавитную шкалу.
+                        // Освобождаем место слева под алфавитную шкалу;
+                        // скроллбар остаётся у правого края сетки и с
+                        // буквенным треком не пересекается.
                         anchors {
                             fill: parent
-                            rightMargin: allAppsAlphabet.implicitWidth + Kirigami.Units.smallSpacing
+                            leftMargin: allAppsAlphabet.implicitWidth + Kirigami.Units.smallSpacing
                         }
                         itemColumns: 1
                         forceListDelegate: true
@@ -1009,9 +1027,12 @@ PlasmaCore.Dialog {
                         id: allAppsAlphabet
                         anchors.top: allAppsGrid.top
                         anchors.bottom: allAppsGrid.bottom
-                        anchors.right: parent.right
+                        anchors.left: parent.left
                         visible: view.currentIndex === 1
-                        onLetterPicked: letter => root.scrollToLetter(letter)
+                        onLetterPicked: letter => {
+                            console.warn("menu11-letter-pick", letter);
+                            root.scrollToLetter(letter);
+                        }
                     }
                 }
             }

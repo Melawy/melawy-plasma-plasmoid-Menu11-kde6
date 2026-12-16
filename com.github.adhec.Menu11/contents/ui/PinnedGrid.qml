@@ -244,7 +244,7 @@ FocusScope {
         }
         // фокус-курсор не должен уезжать за край окна: при переходе стрелками
         // сетка подкручивается к нему (плавно, через Behavior на contentY)
-        onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtCurrentIndex()
+        onCurrentIndexChanged: if (currentIndex >= 0) grid.positionViewAtCurrentIndex()
         delegate: Item {
             id: tile
             required property var modelData

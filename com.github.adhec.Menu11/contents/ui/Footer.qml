@@ -244,7 +244,9 @@ RowLayout {
     component PowerActionRow: ColumnLayout {
         required property var modelData
         spacing: 0
-        visible: modelData.check()
+        // Чек-функция есть не у всех действий списка; без проверки binding
+        // падает («Unable to assign [undefined] to bool») на всех остальных.
+        visible: modelData.check ? modelData.check() : true
 
         PlasmaComponents3.ItemDelegate {
             Layout.fillWidth: true
