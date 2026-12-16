@@ -200,7 +200,7 @@ msgid "Open a terminal"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
-msgid "Type here to search ..."
+msgid "Type here to search ... or / for a quick command"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml

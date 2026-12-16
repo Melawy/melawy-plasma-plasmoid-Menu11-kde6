@@ -93,7 +93,6 @@ RowLayout {
         icon.width: 24
         icon.height: 24
         icon.name:  "user-home"
-        
         Layout.leftMargin: 10
         PlasmaComponents3.ToolTip.delay: 1000
         PlasmaComponents3.ToolTip.timeout: 1000

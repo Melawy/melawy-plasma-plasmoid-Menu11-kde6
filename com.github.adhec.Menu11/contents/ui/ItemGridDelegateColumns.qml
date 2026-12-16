@@ -77,38 +77,41 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            // List View Layout (itemColumns == 1)
-            RowLayout {
+            // List View Layout (itemColumns == 1): имя первой строкой,
+            // описание второй (как в menu.11.next_1_3) — так читается
+            // удобнее и между элементами остаётся воздух.
+            ColumnLayout {
                 anchors.fill: parent
+                anchors.topMargin: Kirigami.Units.smallSpacing
+                anchors.bottomMargin: Kirigami.Units.smallSpacing
                 visible: itemColumns == 1
-                spacing: Kirigami.Units.smallSpacing
+                spacing: Kirigami.Units.smallSpacing / 2
 
                 PlasmaComponents3.Label {
                     id: labelList
                     text: ("name" in model ? model.name : model.display)
-                    // Name takes 65% of space ideally
                     Layout.fillWidth: true
-                    Layout.preferredWidth: parent.width * 0.65
                     elide: Text.ElideRight
                     maximumLineCount: 1
                     color: Kirigami.Theme.textColor
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize
+                    font.bold: true
                     horizontalAlignment: Text.AlignLeft
+                    Layout.alignment: Qt.AlignVCenter
                 }
 
                 PlasmaComponents3.Label {
                     id: descList
                     text: ("description" in model ? model.description : "")
                     visible: item.showDescriptions && text.length > 0 && text !== model.display
-                    // Description takes 35% of space ideally
                     Layout.fillWidth: true
-                    Layout.preferredWidth: parent.width * 0.35
-                    Layout.minimumWidth: 0
+                    Layout.maximumWidth: parent.width - Kirigami.Units.largeSpacing
                     elide: Text.ElideRight
                     maximumLineCount: 1
                     color: colorWithAlpha(Kirigami.Theme.textColor, 0.6)
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize - 1
-                    horizontalAlignment: Text.AlignRight
+                    horizontalAlignment: Text.AlignLeft
+                    Layout.alignment: Qt.AlignVCenter
                 }
             }
 

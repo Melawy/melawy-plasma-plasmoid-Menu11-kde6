@@ -200,8 +200,8 @@ msgid "Open a terminal"
 msgstr "Открыть терминал"
 
 #: ../contents/ui/MenuRepresentation.qml
-msgid "Type here to search ..."
-msgstr "Введите текст для поиска ..."
+msgid "Type here to search ... or / for a quick command"
+msgstr "Введите текст для поиска ... или / для быстрой команды"
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Pinned"

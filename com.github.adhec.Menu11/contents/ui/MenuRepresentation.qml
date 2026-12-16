@@ -94,6 +94,45 @@ PlasmaCore.Dialog {
                                                  highlightItemSvg.margins.left + highlightItemSvg.margins.right))
     property int cellSizeWidth: cellSizeHeight + Kirigami.Units.gridUnit
 
+    // Прокрутка «Всех приложений» к первой программе на букву («#» — цифры
+    // и символы). Порядок в модели строгий по возрастанию имени, других
+    // сортировок нет — алфавитная шкала работает прямо по нему.
+    function scrollToLetter(letter) {
+        var m = allAppsGrid.model;
+        if (!m || typeof m.count === "undefined" || m.count === 0) {
+            return;
+        }
+        var rid = -1;
+        var rn = m.roleNames;
+        for (var key in rn) {
+            if (rn[key] === "name") { rid = key; break; }
+        }
+        if (rid < 0) {
+            for (var key2 in rn) {
+                if (rn[key2] === "display") { rid = key2; break; }
+            }
+        }
+        if (rid < 0) {
+            return;
+        }
+        for (var i = 0; i < m.count; ++i) {
+            var name = String(m.data(m.index(i, 0), rid) ?? "");
+            if (name.length === 0) {
+                continue;
+            }
+            var c = name.charAt(0).toUpperCase();
+            if (letter === "#") {
+                if (c < "A" || c > "Z") {
+                    allAppsGrid.scrollToIndex(i);
+                    return;
+                }
+            } else if (c >= letter) {
+                allAppsGrid.scrollToIndex(i);
+                return;
+            }
+        }
+    }
+
     // Эффективное число строк «Избранного»: на экранах с высотой 1080 и больше
     // берётся значение из конфига; на меньших разрешениях (ноутбуки 1366x768
     // и т.п.) строки урезаются пропорционально свободной высоте, чтобы окно
@@ -497,7 +536,7 @@ PlasmaCore.Dialog {
                 rightMargin: Kirigami.Units.gridUnit
             }
             focus: true
-            placeholderText: i18n("Type here to search ...")
+            placeholderText: i18n("Type here to search ... or / for a quick command")
             topPadding: 10
             bottomPadding: 10
             leftPadding: Kirigami.Units.gridUnit + Kirigami.Units.iconSizes.small
@@ -924,31 +963,49 @@ PlasmaCore.Dialog {
                     }
                 }
 
-                ItemGridView {
-                    id: allAppsGrid
+                Item {
                     width: parent.width
-                    height: view.height - allAppsTopRow.height - Kirigami.Units.largeSpacing - Kirigami.Units.gridUnit
-                    itemColumns: 1
-                    forceListDelegate: true
-                    showDescriptions: Plasmoid.configuration.showDescriptions
-                    dragEnabled: false
-                    dropEnabled: false
-                    cellWidth: width
-                    cellHeight: root.iconSize + Kirigami.Units.largeSpacing
-                    iconSize: root.iconSize
-                    onItemActivated: (index, actionId, argument) => {
-                        root.recordLaunch(modelFavoriteId(model, index));
-                    }
-                    onKeyNavUp: {
-                        searchField.focus = true;
-                        allAppsGrid.focus = false;
-                    }
-                    Keys.onPressed: (event) => {
-                        if (event.key === Qt.Key_Tab) {
-                            event.accepted = true;
+                    height: view.height - allAppsTopRow.height
+                            - Kirigami.Units.largeSpacing - Kirigami.Units.gridUnit
+
+                    ItemGridView {
+                        id: allAppsGrid
+                        anchors.fill: parent
+                        itemColumns: 1
+                        forceListDelegate: true
+                        // Описание второй строкой — всегда (как в menu.11.next_1_3).
+                        showDescriptions: true
+                        // Видимая полоса прокрутки.
+                        verticalScrollBarPolicy: PC3.ScrollBar.AlwaysOn
+                        dragEnabled: false
+                        dropEnabled: false
+                        cellWidth: width
+                        // Двухстрочный элемент + зазор между строками списка.
+                        cellHeight: root.iconSize + 3 * Kirigami.Units.largeSpacing
+                        iconSize: root.iconSize
+                        onItemActivated: (index, actionId, argument) => {
+                            root.recordLaunch(modelFavoriteId(model, index));
+                        }
+                        onKeyNavUp: {
                             searchField.focus = true;
                             allAppsGrid.focus = false;
                         }
+                        Keys.onPressed: (event) => {
+                            if (event.key === Qt.Key_Tab) {
+                                event.accepted = true;
+                                searchField.focus = true;
+                                allAppsGrid.focus = false;
+                            }
+                        }
+                    }
+
+                    AlphabetIndex {
+                        id: allAppsAlphabet
+                        anchors.top: allAppsGrid.top
+                        anchors.bottom: allAppsGrid.bottom
+                        anchors.right: allAppsGrid.right
+                        visible: view.currentIndex === 1
+                        onLetterPicked: letter => root.scrollToLetter(letter)
                     }
                 }
             }

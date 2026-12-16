@@ -1,0 +1,87 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Menu11 contributors
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+import QtQuick
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PC3
+import org.kde.kirigami as Kirigami
+
+// Вертикальный алфавитный указатель «# A … Z» для списка «Все приложения»:
+// клик или перетаскивание по букве прокручивает список к первой программе
+// на эту букву («#» — цифры и символы). Механика перенесена из
+// menu.11.next_1_3 (алфавитная шкала справа от колонки), без сторонних режимов
+// сортировки — порядок в модели строго по возрастанию имени.
+Item {
+    id: root
+
+    readonly property var letters: ["#", "A", "B", "C", "D", "E", "F", "G", "H", "I",
+                                    "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
+                                    "T", "U", "V", "W", "X", "Y", "Z"]
+
+    property string activeLetter: ""
+
+    signal letterPicked(string letter)
+
+    onVisibleChanged: if (!visible) activeLetter = ""
+
+    function pickLetter(y) {
+        var idx = Math.floor(y / track.height * letters.length);
+        idx = Math.max(0, Math.min(letters.length - 1, idx));
+        var letter = letters[idx];
+        if (letter !== activeLetter) {
+            activeLetter = letter;
+            letterPicked(letter);
+        }
+    }
+
+    Item {
+        id: track
+
+        // Ширина колонки букв + увеличенная зона попадания курсора слева.
+        x: -Kirigami.Units.gridUnit
+        width: root.implicitWidth + Kirigami.Units.gridUnit
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+
+        Column {
+            id: column
+            anchors.right: parent.right
+            anchors.rightMargin: Kirigami.Units.smallSpacing
+            anchors.verticalCenter: parent.verticalCenter
+
+            Repeater {
+                model: root.letters
+                delegate: PC3.Label {
+                    required property string modelData
+                    text: modelData
+                    width: column.width
+                    horizontalAlignment: Text.AlignHCenter
+                    font.pointSize: Kirigami.Theme.defaultFont.pointSize - 2
+                    font.bold: root.activeLetter === modelData
+                    color: root.activeLetter === modelData
+                           ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                    opacity: root.activeLetter === modelData ? 1.0 : 0.55
+                }
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onPressed: mouse => root.pickLetter(mouse.y)
+            onPositionChanged: mouse => pressed ? root.pickLetter(mouse.y) : undefined
+            onReleased: root.activeLetter = ""
+        }
+    }
+
+    // Опорная строка для ширины: самая широкая буква набора.
+    PC3.Label {
+        id: widthProbe
+        text: "M"
+        font.pointSize: Kirigami.Theme.defaultFont.pointSize - 2
+        visible: false
+    }
+    implicitWidth: widthProbe.implicitWidth + Kirigami.Units.smallSpacing * 2
+}

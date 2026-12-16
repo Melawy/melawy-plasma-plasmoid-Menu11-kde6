@@ -98,6 +98,14 @@ FocusScope {
         gridView.forceLayout();
     }
 
+    // Прокрутка к элементу без смены фокуса (алфавитный указатель).
+    function scrollToIndex(index) {
+        if (index < 0 || index >= count) {
+            return;
+        }
+        gridView.positionViewAtIndex(index, GridView.Beginning);
+    }
+
     ActionMenu {
         id: actionMenu
 
