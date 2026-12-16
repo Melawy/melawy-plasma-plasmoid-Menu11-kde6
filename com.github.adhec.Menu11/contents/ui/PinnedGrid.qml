@@ -40,6 +40,10 @@ FocusScope {
     signal appActivated(string favoriteId)
     signal tabRequested()
     signal pageRequested(int requestedPage)
+    // Колесо мыши: viewport переехал на другую страницу — родителю надо
+    // обновить счётчик страницы (для tryActivate/клавиатуры), но НЕ прыгать
+    // positionAtIndex: прокрутка свободная, а не постраничная
+    signal viewportPageChanged(int page)
     signal keyNavUp()
     signal keyNavDown()
     signal keyNavLeft()
@@ -349,10 +353,11 @@ FocusScope {
             }
         }
     }
-    // Колесо мыши прокручивает сетку: GridView остаётся interactive:false
-    // (drag-перетасывание тайлов не конкурирует с flick), прокрутку делает
-    // WheelHandler; при пересечении границы страницы счётчик «n / N»
-    // синхронизируется через pageRequested.
+    // Колесо мыши прокручивает сетку свободно (вверх/вниз, без постраничного
+    // перелистывания): GridView остаётся interactive:false (drag-перетасывание
+    // тайлов не конкурирует с flick), прокрутку делает WheelHandler; при
+    // пересечении границы страницы родитель узнаёт о новой странице через
+    // viewportPageChanged — без рывка positionAtIndex.
     WheelHandler {
         onWheel: wheel => {
             var dy = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
@@ -364,7 +369,7 @@ FocusScope {
             grid.contentY = ny;
             var pageNow = Math.floor(ny / (grid.cellHeight * pinned.rows));
             if (pageNow !== pinned.page) {
-                pinned.pageRequested(pageNow);
+                pinned.viewportPageChanged(pageNow);
             }
             wheel.accepted = true;
         }

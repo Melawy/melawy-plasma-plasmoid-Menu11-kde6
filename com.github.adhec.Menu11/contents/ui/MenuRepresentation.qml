@@ -217,10 +217,16 @@ PlasmaCore.Dialog {
     property int pinnedItemsPerPage: Plasmoid.configuration.numberColumns * effectiveRows
     readonly property int pinnedTotalPages: globalFavoritesGrid.count > 0
         ? Math.max(1, Math.ceil(globalFavoritesGrid.count / pinnedItemsPerPage)) : 1
+    // страница прилетела от свободной прокрутки колесом — snapping не нужен
+    property bool pinnedScrollSync: false
 
     onPinnedCurrentPageChanged: {
         if (pinnedCurrentPage >= pinnedTotalPages)
             pinnedCurrentPage = Math.max(0, pinnedTotalPages - 1);
+        if (pinnedScrollSync) {
+            pinnedScrollSync = false;
+            return;
+        }
         globalFavoritesGrid.positionAtIndex(pinnedCurrentPage * pinnedItemsPerPage);
     }
     onPinnedTotalPagesChanged: {
@@ -353,6 +359,9 @@ PlasmaCore.Dialog {
         searchField.focus = true;
         view.currentIndex = 0;
         pinnedCurrentPage = 0;
+        // свободная прокрутка может стоять посреди страницы при page == 0 —
+        // при каждом открытии прокручиваем «Избранное» наверх явно
+        globalFavoritesGrid.positionAtIndex(0);
         globalFavoritesGrid.currentIndex = -1;
         documentsGrid.currentIndex = -1;
         allAppsGrid.currentIndex = -1;
@@ -747,25 +756,6 @@ PlasmaCore.Dialog {
                     }
 
                     PC3.ToolButton {
-                        icon.name: "go-previous"
-                        visible: root.pinnedTotalPages > 1
-                        enabled: root.pinnedCurrentPage > 0
-                        onClicked: root.pinnedCurrentPage = root.pinnedCurrentPage - 1
-                    }
-
-                    PC3.Label {
-                        visible: root.pinnedTotalPages > 1
-                        text: (root.pinnedCurrentPage + 1) + " / " + root.pinnedTotalPages
-                    }
-
-                    PC3.ToolButton {
-                        icon.name: "go-next"
-                        visible: root.pinnedTotalPages > 1
-                        enabled: root.pinnedCurrentPage < root.pinnedTotalPages - 1
-                        onClicked: root.pinnedCurrentPage = root.pinnedCurrentPage + 1
-                    }
-
-                    PC3.ToolButton {
                         id: butttonActionAllApps
                         icon.name: "go-next"
                         text: i18n("All apps")
@@ -809,7 +799,13 @@ PlasmaCore.Dialog {
                         root.recordLaunch(favoriteId);
                         root.visible = false;
                     }
+                    // PageUp/PageDown с клавиатуры — постраничный прыжок (snap)
                     onPageRequested: requestedPage => root.pinnedCurrentPage = requestedPage
+                    // колесо мыши — свободная прокрутка, страницу только запоминаем
+                    onViewportPageChanged: page => {
+                        root.pinnedScrollSync = true;
+                        root.pinnedCurrentPage = page;
+                    }
                     onKeyNavUp: {
                         globalFavoritesGrid.focus = false;
                         searchField.focus = true;
