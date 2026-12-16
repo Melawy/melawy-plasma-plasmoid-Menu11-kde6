@@ -974,15 +974,13 @@ PlasmaCore.Dialog {
         }
 
         // ── Список палитры команд: перекрывает результаты при '/' ──
-        Rectangle {
+        // Прозрачный контейнер (как в menu.11.next_1_3): список рисуется на
+        // обычном фоне меню, никакой белой подложки.
+        Item {
             id: paletteOverlay
             anchors.fill: view
             visible: root.paletteActive
             z: 10
-            radius: 12
-            color: Kirigami.Theme.viewBackgroundColor
-            border.width: 1
-            border.color: colorWithAlpha(Kirigami.Theme.textColor, 0.1)
 
             ListView {
                 id: paletteList
