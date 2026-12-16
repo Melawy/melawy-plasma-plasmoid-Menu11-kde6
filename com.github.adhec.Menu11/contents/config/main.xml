@@ -103,5 +103,31 @@
         <label>Sync these settings between Menu11 instances on all panels</label>
         <default>true</default>
       </entry>
+      <entry name="pinnedFolders" type="String">
+        <label>Pinned folders</label>
+        <default>
+          <string></string>
+        </default>
+      </entry>
+      <entry name="pinnedOrder" type="String">
+        <label>Pinned items order</label>
+        <default>
+          <string></string>
+        </default>
+      </entry>
+      <entry name="pinnedSortMode" type="Int">
+        <label>Pinned sort mode</label>
+        <default>0</default>
+      </entry>
+      <entry name="highlightNewApps" type="Bool">
+        <label>Highlight newly installed apps</label>
+        <default>true</default>
+      </entry>
+      <entry name="newAppsState" type="String">
+        <label>New apps state</label>
+        <default>
+          <string></string>
+        </default>
+      </entry>
   </group>
 </kcfg>

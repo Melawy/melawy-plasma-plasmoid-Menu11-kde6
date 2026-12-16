@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
-"POT-Creation-Date: 2026-12-16 04:44+0500\n"
+"POT-Creation-Date: 2026-12-16 05:57+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Edward Karate <edward.karate@ya.ru>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,6 +74,10 @@ msgstr "Показать описание"
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Sync settings between panels"
 msgstr "Синхронизировать настройки между панелями"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Highlight newly installed apps"
+msgstr "Подсвечивать недавно установленные приложения"
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Menu position"
@@ -155,6 +159,10 @@ msgstr "Перезагрузка"
 msgid "Shut Down"
 msgstr "Завершение работы"
 
+#: ../contents/ui/ItemGridDelegateColumns.qml
+msgid "Newly installed"
+msgstr "Недавно установлено"
+
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Lock the screen"
 msgstr "Заблокировать экран"
@@ -199,6 +207,10 @@ msgstr "Введите текст для поиска ..."
 msgid "Pinned"
 msgstr "Избранные"
 
+#: ../contents/ui/MenuRepresentation.qml ../contents/ui/PinnedGrid.qml
+msgid "New folder"
+msgstr "Создать папку"
+
 #: ../contents/ui/MenuRepresentation.qml
 msgid "All apps"
 msgstr "Все приложения"
@@ -214,6 +226,38 @@ msgstr "Показать больше"
 #: ../contents/ui/MenuRepresentation.qml
 msgid "No matching commands"
 msgstr "Нет подходящих команд"
+
+#: ../contents/ui/NewAppBadge.qml
+msgid "New"
+msgstr "Новое"
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Rename folder"
+msgstr "Переименовать папку"
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Dissolve folder"
+msgstr "Упразднить папку"
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Unpin application"
+msgstr "Открепить приложение"
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Close folder"
+msgstr "Закрыть папку"
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Drop pinned apps onto this folder to add them."
+msgstr "Перетащите в эту папку закреплённые приложения, чтобы добавить их."
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Folder name"
+msgstr "Имя папки"
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Move out of folder"
+msgstr "Переместить из папки"
 
 #: ../contents/ui/code/tools.js
 msgid "Remove from Favorites"

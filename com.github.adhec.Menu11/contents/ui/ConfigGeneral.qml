@@ -59,6 +59,7 @@ KCM.SimpleKCM {
     property alias cfg_showRecentDocuments: showRecentDocuments.checked
     property alias cfg_showDescriptions: showDescriptions.checked
     property alias cfg_sharedConfigSync: sharedConfigSync.checked
+    property alias cfg_highlightNewApps: highlightNewApps.checked
 
     Kirigami.FormLayout {
         anchors.left: parent.left
@@ -195,6 +196,11 @@ KCM.SimpleKCM {
         CheckBox {
             id: sharedConfigSync
             text: i18n("Sync settings between panels")
+        }
+
+        CheckBox {
+            id: highlightNewApps
+            text: i18n("Highlight newly installed apps")
         }
 
 

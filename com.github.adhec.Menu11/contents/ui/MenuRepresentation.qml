@@ -32,6 +32,8 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.plasma.private.sessions
 
+import "code/NewApps.js" as NewApps
+
 PlasmaCore.Dialog {
     id: root
     backgroundHints: PlasmaCore.Types.SolidBackground | PlasmaCore.Types.ConfigurableBackground
@@ -162,6 +164,119 @@ PlasmaCore.Dialog {
         });
     }
 
+    // ── Закреплённые папки + подсветка новых приложений ─────────────────────
+    // (перенесено из dane-berryman/menu-11-next-level; папки — только
+    // представление, канонический список избранного в Kicker не трогаем)
+    property var pinnedFoldersData: []
+
+    function loadFolders() {
+        var raw = Plasmoid.configuration.pinnedFolders;
+        if (!raw || raw.length === 0) { pinnedFoldersData = []; return; }
+        try { pinnedFoldersData = JSON.parse(raw); } catch (e) { pinnedFoldersData = []; }
+    }
+
+    function saveFolders() {
+        Plasmoid.configuration.pinnedFolders = JSON.stringify(pinnedFoldersData);
+    }
+
+    function parseOrder(raw) {
+        try { var parsed = JSON.parse(raw); return Array.isArray(parsed) ? parsed : []; }
+        catch (e) { return []; }
+    }
+
+    property int pinnedCurrentPage: 0
+    property int pinnedItemsPerPage: Plasmoid.configuration.numberColumns * Plasmoid.configuration.numberRows
+    readonly property int pinnedTotalPages: globalFavoritesGrid.count > 0
+        ? Math.max(1, Math.ceil(globalFavoritesGrid.count / pinnedItemsPerPage)) : 1
+
+    onPinnedCurrentPageChanged: {
+        if (pinnedCurrentPage >= pinnedTotalPages)
+            pinnedCurrentPage = Math.max(0, pinnedTotalPages - 1);
+        globalFavoritesGrid.positionAtIndex(pinnedCurrentPage * pinnedItemsPerPage);
+    }
+    onPinnedTotalPagesChanged: {
+        if (pinnedCurrentPage >= pinnedTotalPages)
+            pinnedCurrentPage = Math.max(0, pinnedTotalPages - 1);
+    }
+
+    property var newAppState: NewApps.parse(Plasmoid.configuration.newAppsState)
+
+    function saveNewAppState(state) {
+        newAppState = state;
+        var raw = JSON.stringify(state);
+        if (Plasmoid.configuration.newAppsState !== raw)
+            Plasmoid.configuration.newAppsState = raw;
+    }
+
+    function scanNewApps() {
+        var m = allAppsGrid.model;
+        if (!m || typeof m.count === "undefined")
+            return;
+        // Роль favoriteId ищем по имени: у моделей Kicker номера ролей зафиксированы,
+        // но читать их напрямую надёжнее, чем хардкодить константу.
+        var rid = -1;
+        var rn = m.roleNames;
+        for (var key in rn) {
+            if (rn[key] === "favoriteId") { rid = key; break; }
+        }
+        if (rid < 0)
+            rid = Qt.UserRole + 3;
+        var ids = [];
+        for (var i = 0; i < m.count; ++i) {
+            var id = m.data(m.index(i, 0), rid);
+            if (id)
+                ids.push(String(id));
+        }
+        saveNewAppState(NewApps.scan(newAppState, ids, Date.now()));
+    }
+
+    function isNewApp(id) {
+        return view.currentIndex === 1 && Plasmoid.configuration.highlightNewApps
+            && id !== "" && NewApps.isNew(newAppState, id, Date.now());
+    }
+
+    function recordLaunch(appId) {
+        if (appId !== "")
+            saveNewAppState(NewApps.launched(newAppState, appId));
+    }
+
+    function modelFavoriteId(m, index) {
+        if (!m || typeof m.count === "undefined")
+            return "";
+        var rid = -1;
+        var rn = m.roleNames;
+        for (var k in rn) {
+            if (rn[k] === "favoriteId") { rid = k; break; }
+        }
+        if (rid < 0)
+            rid = Qt.UserRole + 3;
+        var id = m.data(m.index(index, 0), rid);
+        return id ? String(id) : "";
+    }
+
+    Timer {
+        id: newAppsRefresh
+        interval: 300
+        onTriggered: rootItem.scanNewApps()
+    }
+
+    Timer {
+        interval: 60000
+        repeat: true
+        running: root.visible
+        onTriggered: rootItem.scanNewApps()
+    }
+
+    Connections {
+        target: allAppsGrid.model
+        ignoreUnknownSignals: true
+        function onModelReset() { newAppsRefresh.restart(); }
+        function onRowsInserted() { newAppsRefresh.restart(); }
+        function onRowsRemoved() { newAppsRefresh.restart(); }
+        function onRowsMoved() { newAppsRefresh.restart(); }
+        function onDataChanged() { newAppsRefresh.restart(); }
+    }
+
     onVisibleChanged: {
         if (visible) {
             var pos = popupPosition(width, height);
@@ -197,6 +312,7 @@ PlasmaCore.Dialog {
         searchField.text = "";
         searchField.focus = true;
         view.currentIndex = 0;
+        pinnedCurrentPage = 0;
         globalFavoritesGrid.currentIndex = -1;
         documentsGrid.currentIndex = -1;
         allAppsGrid.currentIndex = -1;
@@ -582,6 +698,34 @@ PlasmaCore.Dialog {
                     }
 
                     PC3.ToolButton {
+                        icon.name: "folder-new"
+                        Accessible.name: i18n("New folder")
+                        PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        PC3.ToolTip.text: i18n("New folder")
+                        PC3.ToolTip.visible: hovered
+                        onClicked: globalFavoritesGrid.createEmptyFolder()
+                    }
+
+                    PC3.ToolButton {
+                        icon.name: "go-previous"
+                        visible: root.pinnedTotalPages > 1
+                        enabled: root.pinnedCurrentPage > 0
+                        onClicked: root.pinnedCurrentPage = root.pinnedCurrentPage - 1
+                    }
+
+                    PC3.Label {
+                        visible: root.pinnedTotalPages > 1
+                        text: (root.pinnedCurrentPage + 1) + " / " + root.pinnedTotalPages
+                    }
+
+                    PC3.ToolButton {
+                        icon.name: "go-next"
+                        visible: root.pinnedTotalPages > 1
+                        enabled: root.pinnedCurrentPage < root.pinnedTotalPages - 1
+                        onClicked: root.pinnedCurrentPage = root.pinnedCurrentPage + 1
+                    }
+
+                    PC3.ToolButton {
                         id: butttonActionAllApps
                         icon.name: "go-next"
                         text: i18n("All apps")
@@ -593,7 +737,7 @@ PlasmaCore.Dialog {
                     }
                 }
 
-                ItemGridView {
+                PinnedGrid {
                     id: globalFavoritesGrid
                     width: parent.width
                     height: {
@@ -603,12 +747,28 @@ PlasmaCore.Dialog {
                             return view.height - topRow.height - Kirigami.Units.largeSpacing - Kirigami.Units.gridUnit;
                         }
                     }
-                    itemColumns: 1
-                    dragEnabled: true
-                    dropEnabled: true
-                    cellWidth: parent.width / Plasmoid.configuration.numberColumns
-                    cellHeight: root.cellSizeHeight
+                    columns: Plasmoid.configuration.numberColumns
+                    rows: Plasmoid.configuration.numberRows
+                    page: root.pinnedCurrentPage
                     iconSize: root.iconSize
+                    cellWidth: width / Plasmoid.configuration.numberColumns
+                    cellHeight: root.cellSizeHeight
+                    model: globalFavorites
+                    folders: root.pinnedFoldersData
+                    order: root.parseOrder(Plasmoid.configuration.pinnedOrder)
+                    sortMode: Plasmoid.configuration.pinnedSortMode
+                    externalDragSource: kicker.dragSource
+                    onFoldersEdited: value => {
+                        root.pinnedFoldersData = value;
+                        root.saveFolders();
+                    }
+                    onOrderEdited: value => Plasmoid.configuration.pinnedOrder = JSON.stringify(value)
+                    onManualOrderRequested: Plasmoid.configuration.pinnedSortMode = 0
+                    onAppActivated: favoriteId => {
+                        root.recordLaunch(favoriteId);
+                        root.visible = false;
+                    }
+                    onPageRequested: requestedPage => root.pinnedCurrentPage = requestedPage
                     onKeyNavUp: {
                         globalFavoritesGrid.focus = false;
                         searchField.focus = true;
@@ -619,12 +779,9 @@ PlasmaCore.Dialog {
                             documentsGrid.tryActivate(0, 0);
                         }
                     }
-                    Keys.onPressed: event => {
-                        if (event.key === Qt.Key_Tab) {
-                            event.accepted = true;
-                            searchField.focus = true;
-                            globalFavoritesGrid.focus = false;
-                        }
+                    onTabRequested: {
+                        globalFavoritesGrid.focus = false;
+                        searchField.focus = true;
                     }
                 }
 
@@ -763,6 +920,9 @@ PlasmaCore.Dialog {
                     cellWidth: width
                     cellHeight: root.iconSize + Kirigami.Units.largeSpacing
                     iconSize: root.iconSize
+                    onItemActivated: (index, actionId, argument) => {
+                        root.recordLaunch(modelFavoriteId(model, index));
+                    }
                     onKeyNavUp: {
                         searchField.focus = true;
                         allAppsGrid.focus = false;
@@ -916,11 +1076,8 @@ PlasmaCore.Dialog {
         globalFavoritesGrid.model = globalFavorites;
         allAppsGrid.model = rootModel.modelForRow(2);
         documentsGrid.model = rootModel.modelForRow(1);
+        newAppsRefresh.restart();
     }
 
-    Component.onCompleted: {
-        rootModel.refreshed.connect(setModels);
-        reset();
-        rootModel.refresh();
-    }
+    Component.onCompleted: { rootModel.refreshed.connect(setModels); loadFolders(); reset(); rootModel.refresh(); }
 }

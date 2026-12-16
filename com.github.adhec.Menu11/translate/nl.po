@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
-"POT-Creation-Date: 2026-12-16 04:44+0500\n"
+"POT-Creation-Date: 2026-12-16 05:57+0500\n"
 "PO-Revision-Date: 2022-01-01 20:09+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -74,6 +74,10 @@ msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Sync settings between panels"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Highlight newly installed apps"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
@@ -156,6 +160,10 @@ msgstr ""
 msgid "Shut Down"
 msgstr ""
 
+#: ../contents/ui/ItemGridDelegateColumns.qml
+msgid "Newly installed"
+msgstr ""
+
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Lock the screen"
 msgstr ""
@@ -200,6 +208,10 @@ msgstr ""
 msgid "Pinned"
 msgstr ""
 
+#: ../contents/ui/MenuRepresentation.qml ../contents/ui/PinnedGrid.qml
+msgid "New folder"
+msgstr ""
+
 #: ../contents/ui/MenuRepresentation.qml
 msgid "All apps"
 msgstr ""
@@ -214,6 +226,38 @@ msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "No matching commands"
+msgstr ""
+
+#: ../contents/ui/NewAppBadge.qml
+msgid "New"
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Rename folder"
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Dissolve folder"
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Unpin application"
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Close folder"
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Drop pinned apps onto this folder to add them."
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Folder name"
+msgstr ""
+
+#: ../contents/ui/PinnedGrid.qml
+msgid "Move out of folder"
 msgstr ""
 
 #: ../contents/ui/code/tools.js
