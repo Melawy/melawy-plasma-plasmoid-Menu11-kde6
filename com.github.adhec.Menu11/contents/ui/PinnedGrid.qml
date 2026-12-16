@@ -376,12 +376,7 @@ FocusScope {
             if (dy === 0 || maxY <= 0) {
                 return;
             }
-            var ny = Math.max(0, Math.min(maxY, grid.contentY - dy));
-            grid.contentY = ny;
-            var pageNow = Math.floor(ny / (grid.cellHeight * pinned.rows));
-            if (pageNow !== pinned.page) {
-                pinned.viewportPageChanged(pageNow);
-            }
+            grid.contentY = Math.max(0, Math.min(maxY, grid.contentY - dy));
             wheel.accepted = true;
         }
     }
