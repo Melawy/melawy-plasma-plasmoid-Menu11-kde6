@@ -776,6 +776,7 @@ PlasmaCore.Dialog {
                     }
                     columns: Plasmoid.configuration.numberColumns
                     rows: root.effectiveRows
+                    labels2lines: Plasmoid.configuration.labels2lines
                     page: root.pinnedCurrentPage
                     iconSize: root.iconSize
                     cellWidth: width / Plasmoid.configuration.numberColumns

@@ -39,6 +39,7 @@ FocusScope {
 
     property bool forceListDelegate: false
     property bool showDescriptions: true
+    property bool labels2lines: false
 
     property var horizontalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
     property var verticalScrollBarPolicy: PlasmaComponents.ScrollBar.AlwaysOff
@@ -184,6 +185,7 @@ FocusScope {
                 itemColumns: itemGrid.itemColumns
                 iconSize: itemGrid.iconSize
                 showDescriptions: itemGrid.showDescriptions
+                labels2lines: itemGrid.labels2lines
                 handleTriggerManually: itemGrid.handleTriggerManually
             }
         }

@@ -17,6 +17,7 @@ FocusScope {
     property int rows: 4
     property int page: 0
     property int iconSize: 48
+    property bool labels2lines: true
     property real cellWidth: width / columns
     property real cellHeight: 90
     readonly property bool folderOpen: folderPopup.opened
@@ -302,8 +303,8 @@ FocusScope {
                 anchors.margins: 4
                 text: tile.label
                 horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
-                maximumLineCount: 2
+                elide: labels2lines ? Text.ElideNone : Text.ElideRight
+                maximumLineCount: labels2lines ? 2 : 1
                 wrapMode: Text.Wrap
             }
             MouseArea {

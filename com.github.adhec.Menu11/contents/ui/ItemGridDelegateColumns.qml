@@ -56,6 +56,7 @@ Item {
     }
 
     property bool showDescriptions: true
+    property bool labels2lines: false
 
     RowLayout {
         anchors.fill: parent
@@ -121,8 +122,8 @@ Item {
                     id: labelGrid
                     text: ("name" in model ? model.name : model.display)
                     Layout.fillWidth: true
-                    elide: Text.ElideRight
-                    maximumLineCount: 1
+                    elide: item.labels2lines ? Text.ElideNone : Text.ElideRight
+                    maximumLineCount: item.labels2lines ? 2 : 1
                     color: Kirigami.Theme.textColor
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize
                     horizontalAlignment: Text.AlignLeft
@@ -131,7 +132,7 @@ Item {
                 PlasmaComponents3.Label {
                     id: descGrid
                     text: ("description" in model ? model.description : "")
-                    visible: text.length > 0 && text !== model.display
+                    visible: item.showDescriptions && text.length > 0 && text !== model.display
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     maximumLineCount: 1

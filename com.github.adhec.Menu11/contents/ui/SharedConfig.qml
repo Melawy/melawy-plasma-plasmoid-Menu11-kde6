@@ -32,7 +32,9 @@ Item {
         "useExtraRunners", "labels2lines", "extraRunners",
         "alignResultsToBottom", "switchCategoriesOnHover",
         "removeApplicationCommand", "showAtCenter", "viewUser",
-        "showRecentDocuments", "showDescriptions"
+        "showRecentDocuments", "showDescriptions",
+        "pinnedFolders", "pinnedOrder", "pinnedSortMode",
+        "highlightNewApps", "newAppsState"
     ]
 
     property string _lastShared: ""
