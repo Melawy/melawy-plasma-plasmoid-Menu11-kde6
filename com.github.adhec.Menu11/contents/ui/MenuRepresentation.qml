@@ -94,6 +94,33 @@ PlasmaCore.Dialog {
                                                  highlightItemSvg.margins.left + highlightItemSvg.margins.right))
     property int cellSizeWidth: cellSizeHeight + Kirigami.Units.gridUnit
 
+    // Эффективное число строк «Избранного»: на экранах с высотой 1080 и больше
+    // берётся значение из конфига; на меньших разрешениях (ноутбуки 1366x768
+    // и т.п.) строки урезаются пропорционально свободной высоте, чтобы окно
+    // меню всегда влазило между краем экрана и панелью. Экран берётся тот,
+    // на котором стоит панель (kicker.screenGeometry).
+    readonly property int effectiveRows: {
+        var configured = Plasmoid.configuration.numberRows;
+        var screenH = kicker.screenGeometry.height;
+        if (screenH >= 1080)
+            return configured;
+
+        // Сколько забирает панель: высота ячейки плазкоида плюс выступы рамки;
+        // при позиционировании «по центру экрана» панель не учитываем.
+        var reserve = (Plasmoid.configuration.displayPosition === 1 || !anchorItem)
+            ? 0 : Math.min(anchorItem.height + panelSvg.margins.top + panelSvg.margins.bottom,
+                           Math.floor(screenH / 4));
+        var fixedHeight = searchField.height + footer.height
+                        + topRow.height * 2
+                        + (Plasmoid.configuration.showRecentDocuments
+                           ? ((docsIconSize + Kirigami.Units.largeSpacing) * 5) : 0)
+                        + (3 * Kirigami.Units.largeSpacing)
+                        + Kirigami.Units.gridUnit * 3;
+        var free = screenH - reserve - 2 * Kirigami.Units.largeSpacing - fixedHeight;
+        var rows = Math.floor(free / cellSizeHeight);
+        return Math.max(1, Math.min(configured, rows));
+    }
+
     property bool searching: (searchField.text != "")
 
     onSearchingChanged: {
@@ -185,7 +212,7 @@ PlasmaCore.Dialog {
     }
 
     property int pinnedCurrentPage: 0
-    property int pinnedItemsPerPage: Plasmoid.configuration.numberColumns * Plasmoid.configuration.numberRows
+    property int pinnedItemsPerPage: Plasmoid.configuration.numberColumns * effectiveRows
     readonly property int pinnedTotalPages: globalFavoritesGrid.count > 0
         ? Math.max(1, Math.ceil(globalFavoritesGrid.count / pinnedItemsPerPage)) : 1
 
@@ -657,7 +684,7 @@ PlasmaCore.Dialog {
             }
 
             width: rootItem.widthComputed / 0.1
-            height: (root.cellSizeHeight * Plasmoid.configuration.numberRows)
+            height: (root.cellSizeHeight * root.effectiveRows)
                   + (topRow.height * 2)
                   + (Plasmoid.configuration.showRecentDocuments
                      ? ((docsIconSize + Kirigami.Units.largeSpacing) * 5) : 0)
@@ -742,13 +769,13 @@ PlasmaCore.Dialog {
                     width: parent.width
                     height: {
                         if (Plasmoid.configuration.showRecentDocuments) {
-                            return root.cellSizeHeight * Plasmoid.configuration.numberRows;
+                            return root.cellSizeHeight * root.effectiveRows;
                         } else {
                             return view.height - topRow.height - Kirigami.Units.largeSpacing - Kirigami.Units.gridUnit;
                         }
                     }
                     columns: Plasmoid.configuration.numberColumns
-                    rows: Plasmoid.configuration.numberRows
+                    rows: root.effectiveRows
                     page: root.pinnedCurrentPage
                     iconSize: root.iconSize
                     cellWidth: width / Plasmoid.configuration.numberColumns
