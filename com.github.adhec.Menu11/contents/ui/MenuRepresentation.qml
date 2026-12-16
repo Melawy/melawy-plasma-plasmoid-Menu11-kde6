@@ -139,7 +139,9 @@ PlasmaCore.Dialog {
 
     Logic { id: dashLogic }
 
-    SessionManagement { id: sessionManager }
+    // PlasmaCore.Dialog допускает только Item-потомков (contentData типизирован
+    // QQuickItem), поэтому SessionManagement — как свойство, а не дочерний объект.
+    property SessionManagement sessionManager: SessionManagement { }
 
     readonly property var paletteCommands: [
         { name: "lock", icon: "system-lock-screen", desc: i18n("Lock the screen"),
@@ -281,20 +283,20 @@ PlasmaCore.Dialog {
         return id ? String(id) : "";
     }
 
-    Timer {
-        id: newAppsRefresh
+    // Таймеры и Connections — не-Item, хранятся свойствами (см. sessionManager).
+    property Timer newAppsRefresh: Timer {
         interval: 300
         onTriggered: rootItem.scanNewApps()
     }
 
-    Timer {
+    property Timer newAppsTicker: Timer {
         interval: 60000
         repeat: true
         running: root.visible
         onTriggered: rootItem.scanNewApps()
     }
 
-    Connections {
+    property Connections newAppsModelWatch: Connections {
         target: allAppsGrid.model
         ignoreUnknownSignals: true
         function onModelReset() { newAppsRefresh.restart(); }
