@@ -113,7 +113,7 @@ PlasmaCore.Dialog {
         var fixedHeight = searchField.height + footer.height
                         + topRow.height * 2
                         + (Plasmoid.configuration.showRecentDocuments
-                           ? ((docsIconSize + Kirigami.Units.largeSpacing) * 5) : 0)
+                           ? (documentsGrid.height + Kirigami.Units.largeSpacing) : 0)
                         + (3 * Kirigami.Units.largeSpacing)
                         + Kirigami.Units.gridUnit * 3;
         var free = screenH - reserve - 2 * Kirigami.Units.largeSpacing - fixedHeight;
@@ -693,7 +693,7 @@ PlasmaCore.Dialog {
             height: (root.cellSizeHeight * root.effectiveRows)
                   + (topRow.height * 2)
                   + (Plasmoid.configuration.showRecentDocuments
-                     ? ((docsIconSize + Kirigami.Units.largeSpacing) * 5) : 0)
+                     ? (documentsGrid.height + Kirigami.Units.largeSpacing) : 0)
                   + (3 * Kirigami.Units.largeSpacing)
 
             //
