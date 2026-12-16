@@ -29,8 +29,17 @@ RowLayout {
     // Flyout открыт/закрыт — родитель на время гасит hideOnWindowDeactivate,
     // иначе главное меню закроется, когда flyout заберёт активацию окна
     signal powerFlyoutOpenChanged(bool open)
+    // Flyout закрылся сам (потерял активацию — клик по рабочему столу/другому
+    // окну): родитель должен закрыть и главное меню
+    signal powerFlyoutDismissed
+    // Внутренний флаг: закрытие по нашей команде (кнопка/пункт/closePopups),
+    // не по потере активации
+    property bool flyoutCloseByProgram: false
 
     function closePopups() {
+        if (powerDialog.visible) {
+            flyoutCloseByProgram = true;
+        }
         powerDialog.visible = false;
     }
 
@@ -132,12 +141,13 @@ RowLayout {
             anchors.fill: parent
             onClicked: {
                 if (powerDialog.visible) {
+                    flyoutCloseByProgram = true;
                     powerDialog.visible = false;
                 } else {
-                    // flyout над кнопкой, выровнен по её правому краю (как power-flyout Windows 11)
-                    var g = powerButton.mapToGlobal(0, 0);
-                    powerDialog.x = g.x + powerButton.width - powerDialog.width;
-                    powerDialog.y = g.y - powerDialog.height - Kirigami.Units.smallSpacing;
+                    // flyout над кнопкой, выровнен по её правому краю (как power-flyout Windows 11);
+                    // reposition() вызывается и при смене размера — финальный размер
+                    // окна с полями фона plasma применяет только к концу первого show
+                    powerDialog.reposition();
                     powerDialog.visible = true;
                 }
             }
@@ -162,7 +172,28 @@ RowLayout {
         width: Math.max(powerColumn.implicitWidth, 200)
         height: powerColumn.implicitHeight
         visible: false
-        onVisibleChanged: footer.powerFlyoutOpenChanged(visible)
+
+        function reposition() {
+            var g = powerButton.mapToGlobal(0, 0);
+            x = g.x + powerButton.width - width;
+            y = g.y - height - Kirigami.Units.smallSpacing;
+        }
+        // при первом show plasma доворачивает реальный размер окна (поля
+        // настраиваемого фона) — перевыравниваем flyout по кнопке следом
+        onWidthChanged: if (visible) { reposition(); }
+        onHeightChanged: if (visible) { reposition(); }
+        onVisibleChanged: {
+            if (visible) {
+                reposition();
+            } else if (!footer.flyoutCloseByProgram) {
+                // закрытие потерей активации (клик по рабочему столу/чужому
+                // окну) — главное меню в этот момент «оглушено» и само не
+                // закроется, просим родителя
+                footer.powerFlyoutDismissed();
+            }
+            footer.flyoutCloseByProgram = false;
+            footer.powerFlyoutOpenChanged(visible);
+        }
 
         // mainItem (default property Dialog) позиционирует сам DialogPrivate —
         // якоря (anchors.fill) на нём запрещены: конфликт с внутренним
@@ -223,6 +254,7 @@ RowLayout {
             icon.name: modelData.separator === true ? "" : modelData.icon
             highlighted: hovered
             onClicked: {
+                footer.flyoutCloseByProgram = true;
                 powerDialog.visible = false;
                 footer.powerActionRequested();
                 modelData.run();

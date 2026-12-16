@@ -1072,6 +1072,8 @@ PlasmaCore.Dialog {
                 anchors.leftMargin: Kirigami.Units.gridUnit
                 anchors.rightMargin: Kirigami.Units.gridUnit
                 onPowerActionRequested: root.visible = false
+                // Flyout закрылся потерей активации — закрываем и меню
+                onPowerFlyoutDismissed: root.visible = false
                 // Пока открыт power-flyout (он забирает активацию окна),
                 // главному меню нельзя закрываться по deactivate
                 onPowerFlyoutOpenChanged: root.hideOnWindowDeactivate = !open
