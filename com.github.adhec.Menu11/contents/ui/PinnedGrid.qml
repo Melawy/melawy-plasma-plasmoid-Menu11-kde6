@@ -222,6 +222,9 @@ FocusScope {
         anchors.fill: parent
         clip: true
         interactive: false
+        Behavior on contentY {
+            NumberAnimation { duration: 150 }
+        }
         cellWidth: pinned.cellWidth
         cellHeight: pinned.cellHeight
         model: pinned.entries
@@ -346,6 +349,27 @@ FocusScope {
             }
         }
     }
+    // Колесо мыши прокручивает сетку: GridView остаётся interactive:false
+    // (drag-перетасывание тайлов не конкурирует с flick), прокрутку делает
+    // WheelHandler; при пересечении границы страницы счётчик «n / N»
+    // синхронизируется через pageRequested.
+    WheelHandler {
+        onWheel: wheel => {
+            var dy = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
+            var maxY = Math.max(0, grid.contentHeight - grid.height);
+            if (dy === 0 || maxY <= 0) {
+                return;
+            }
+            var ny = Math.max(0, Math.min(maxY, grid.contentY - dy));
+            grid.contentY = ny;
+            var pageNow = Math.floor(ny / (grid.cellHeight * pinned.rows));
+            if (pageNow !== pinned.page) {
+                pinned.pageRequested(pageNow);
+            }
+            wheel.accepted = true;
+        }
+    }
+
     DropArea {
         id: dropArea
         objectName: "dropArea"

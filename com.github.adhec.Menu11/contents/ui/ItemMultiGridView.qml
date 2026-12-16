@@ -10,7 +10,6 @@ import org.kde.ksvg as KSvg
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.plasmoid
 
 PlasmaComponents.ScrollView {
@@ -247,13 +246,6 @@ PlasmaComponents.ScrollView {
                 }
             }
 
-            // HACK: Steal wheel events from the nested grid view and forward them to
-            // the ScrollView's internal WheelArea.
-            Kicker.WheelInterceptor {
-                anchors.fill: gridView
-                z: 1
-                destination: findWheelArea(itemMultiGrid)
-            }
         }
     }
 }
