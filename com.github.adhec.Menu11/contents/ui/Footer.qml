@@ -159,15 +159,19 @@ RowLayout {
         backgroundHints: PlasmaCore.Types.SolidBackground | PlasmaCore.Types.ConfigurableBackground
         hideOnWindowDeactivate: true
         flags: Qt.WindowStaysOnTopHint
-        width: powerColumn.implicitWidth
+        width: Math.max(powerColumn.implicitWidth, 200)
         height: powerColumn.implicitHeight
         visible: false
         onVisibleChanged: footer.powerFlyoutOpenChanged(visible)
 
-        ColumnLayout {
+        // mainItem (default property Dialog) позиционирует сам DialogPrivate —
+        // якоря (anchors.fill) на нём запрещены: конфликт с внутренним
+        // позиционированием даёт рост окна при каждом show.
+        mainItem: ColumnLayout {
             id: powerColumn
-            anchors.fill: parent
             spacing: 0
+            width: implicitWidth
+            height: implicitHeight
 
             Repeater {
                 model: footer.powerActions
