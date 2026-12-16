@@ -314,6 +314,8 @@ PlasmaCore.Dialog {
             reset();
         } else {
             view.currentIndex = 0;
+            // flyout живёт в отдельном окне — при закрытии меню гасим и его
+            footerItem.closePopups();
         }
     }
 
@@ -1070,6 +1072,9 @@ PlasmaCore.Dialog {
                 anchors.leftMargin: Kirigami.Units.gridUnit
                 anchors.rightMargin: Kirigami.Units.gridUnit
                 onPowerActionRequested: root.visible = false
+                // Пока открыт power-flyout (он забирает активацию окна),
+                // главному меню нельзя закрываться по deactivate
+                onPowerFlyoutOpenChanged: root.hideOnWindowDeactivate = !open
             }
         }
 

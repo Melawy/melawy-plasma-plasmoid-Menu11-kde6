@@ -26,9 +26,12 @@ RowLayout {
 
     // Power-flyout выбрал действие — родительское окно закрывает меню
     signal powerActionRequested
+    // Flyout открыт/закрыт — родитель на время гасит hideOnWindowDeactivate,
+    // иначе главное меню закроется, когда flyout заберёт активацию окна
+    signal powerFlyoutOpenChanged(bool open)
 
     function closePopups() {
-        powerMenu.close();
+        powerDialog.visible = false;
     }
 
     KCoreAddons.KUser {   id: kuser  }
@@ -115,59 +118,27 @@ RowLayout {
     }
 
     PlasmaComponents3.ToolButton {
-        icon.width: 24
-        icon.height: 24
-        icon.name: "system-lock-screen"
-        Layout.rightMargin: 10
-        PlasmaComponents3.ToolTip.delay: 1000
-        PlasmaComponents3.ToolTip.timeout: 1000
-        PlasmaComponents3.ToolTip.visible: hovered
-        PlasmaComponents3.ToolTip.text: i18n("Lock Screen")
-        visible: sessionManager.canLock
-        MouseArea {
-            cursorShape: Qt.PointingHandCursor
-            anchors.fill: parent
-            onClicked: sessionManager.lock()
-        }
-    }
-
-    PlasmaComponents3.ToolButton {
-        icon.width: 24
-        icon.height: 24
-        icon.name:  "system-switch-user"
-        Layout.rightMargin: 10
-        PlasmaComponents3.ToolTip.delay: 1000
-        PlasmaComponents3.ToolTip.timeout: 1000
-        PlasmaComponents3.ToolTip.visible: hovered
-        PlasmaComponents3.ToolTip.text: i18n("Switch User")
-        MouseArea {
-                cursorShape: Qt.PointingHandCursor
-                anchors.fill: parent
-                onClicked: sessionManager.switchUser()
-        }
-    }
-
-    PlasmaComponents3.ToolButton {
         id: powerButton
         icon.width: 24
         icon.height: 24
-        icon.name:  "system-shutdown"
+        icon.name:  "system-shutdown-symbolic"
         Layout.rightMargin: 10
         PlasmaComponents3.ToolTip.delay: 1000
         PlasmaComponents3.ToolTip.timeout: 1000
-        PlasmaComponents3.ToolTip.visible: hovered && !powerMenu.visible
+        PlasmaComponents3.ToolTip.visible: hovered && !powerDialog.visible
         PlasmaComponents3.ToolTip.text: i18n("Power")
         MouseArea {
             cursorShape: Qt.PointingHandCursor
             anchors.fill: parent
             onClicked: {
-                if (powerMenu.visible) {
-                    powerMenu.close();
+                if (powerDialog.visible) {
+                    powerDialog.visible = false;
                 } else {
-                    // flyout над кнопкой, выровнен по её правому краю (как power-меню Windows 11)
-                    powerMenu.popup(powerButton,
-                                    Math.max(powerButton.width - powerMenu.implicitWidth, 0),
-                                    -powerMenu.implicitHeight - Kirigami.Units.smallSpacing);
+                    // flyout над кнопкой, выровнен по её правому краю (как power-flyout Windows 11)
+                    var g = powerButton.mapToGlobal(0, 0);
+                    powerDialog.x = g.x + powerButton.width - powerDialog.width;
+                    powerDialog.y = g.y - powerDialog.height - Kirigami.Units.smallSpacing;
+                    powerDialog.visible = true;
                 }
             }
         }
@@ -178,74 +149,85 @@ RowLayout {
     // полноэкранное подтверждение с обратным отсчётом — если пользователь не
     // нажал кнопку, действие происходит само. suspend/hibernate/lock/switch —
     // немедленные действия (подтверждения для них в API нет).
-    Menu {
-        id: powerMenu
+    //
+    // Это второй PlasmaCore.Dialog, а не QQC2 Menu: тот же тип окна, что у
+    // главного меню, — фон наследует общие настройки «настраиваемого фона»
+    // (полупрозрачность и размытие), а не матовую подложку всплывающего окна.
+    PlasmaCore.Dialog {
+        id: powerDialog
+        location: PlasmaCore.Types.Floating
+        backgroundHints: PlasmaCore.Types.SolidBackground | PlasmaCore.Types.ConfigurableBackground
+        hideOnWindowDeactivate: true
+        flags: Qt.WindowStaysOnTopHint
+        width: powerColumn.implicitWidth
+        height: powerColumn.implicitHeight
+        visible: false
+        onVisibleChanged: footer.powerFlyoutOpenChanged(visible)
 
-        MenuItem {
-            text: i18n("Switch User")
-            icon.name: "system-switch-user"
-            visible: sessionManager.canStartNewSession
-            onTriggered: {
-                footer.powerActionRequested();
-                sessionManager.switchUser();
+        ColumnLayout {
+            id: powerColumn
+            anchors.fill: parent
+            spacing: 0
+
+            Repeater {
+                model: footer.powerActions
+                delegate: PowerActionRow {}
             }
         }
-        MenuItem {
-            text: i18n("Lock")
-            icon.name: "system-lock-screen"
-            visible: sessionManager.canLock
-            onTriggered: {
+    }
+
+    // Порядок как в Windows 11 + suspend/hibernate; check() — ленивые
+    // видимость-биндинги (sessionManager заполняется асинхронно).
+    readonly property var powerActions: [
+        { text: i18n("Switch User"), icon: "system-switch-user-symbolic",
+          check: function() { return sessionManager.canStartNewSession; },
+          run: function() { sessionManager.switchUser(); } },
+        { text: i18n("Lock"), icon: "system-lock-screen-symbolic",
+          check: function() { return sessionManager.canLock; },
+          run: function() { sessionManager.lock(); } },
+        { text: i18n("Log Out"), icon: "system-log-out-symbolic",
+          check: function() { return sessionManager.canLogout; },
+          run: function() { sessionManager.requestLogout(SessionManagement.ConfirmationMode.ForcePrompt); } },
+        { separator: true,
+          check: function() { return true; },
+          run: function() {} },
+        { text: i18n("Sleep"), icon: "system-suspend-symbolic",
+          check: function() { return sessionManager.canSuspend; },
+          run: function() { sessionManager.suspend(); } },
+        { text: i18n("Hibernate"), icon: "system-hibernate-symbolic",
+          check: function() { return sessionManager.canHibernate; },
+          run: function() { sessionManager.hibernate(); } },
+        { text: i18n("Restart"), icon: "system-reboot-symbolic",
+          check: function() { return sessionManager.canReboot; },
+          run: function() { sessionManager.requestReboot(SessionManagement.ConfirmationMode.ForcePrompt); } },
+        { text: i18n("Shut Down"), icon: "system-shutdown-symbolic",
+          check: function() { return sessionManager.canShutdown; },
+          run: function() { sessionManager.requestShutdown(SessionManagement.ConfirmationMode.ForcePrompt); } },
+    ]
+
+    // Инлайн-компонент: делегат Repeater, загружаемый компонент (Loader)
+    // required-свойства не пробрасывает — проверено offscreen-харнесом.
+    component PowerActionRow: ColumnLayout {
+        required property var modelData
+        spacing: 0
+        visible: modelData.check()
+
+        PlasmaComponents3.ItemDelegate {
+            Layout.fillWidth: true
+            visible: modelData.separator !== true
+            text: modelData.separator === true ? "" : modelData.text
+            icon.name: modelData.separator === true ? "" : modelData.icon
+            highlighted: hovered
+            onClicked: {
+                powerDialog.visible = false;
                 footer.powerActionRequested();
-                sessionManager.lock();
-            }
-        }
-        MenuItem {
-            text: i18n("Log Out")
-            icon.name: "system-log-out"
-            visible: sessionManager.canLogout
-            onTriggered: {
-                footer.powerActionRequested();
-                sessionManager.requestLogout(SessionManagement.ConfirmationMode.ForcePrompt);
+                modelData.run();
             }
         }
 
-        MenuSeparator {}
-
-        MenuItem {
-            text: i18n("Sleep")
-            icon.name: "system-suspend"
-            visible: sessionManager.canSuspend
-            onTriggered: {
-                footer.powerActionRequested();
-                sessionManager.suspend();
-            }
-        }
-        MenuItem {
-            text: i18n("Hibernate")
-            icon.name: "system-suspend-hibernate"
-            visible: sessionManager.canHibernate
-            onTriggered: {
-                footer.powerActionRequested();
-                sessionManager.hibernate();
-            }
-        }
-        MenuItem {
-            text: i18n("Restart")
-            icon.name: "system-reboot"
-            visible: sessionManager.canReboot
-            onTriggered: {
-                footer.powerActionRequested();
-                sessionManager.requestReboot(SessionManagement.ConfirmationMode.ForcePrompt);
-            }
-        }
-        MenuItem {
-            text: i18n("Shut Down")
-            icon.name: "system-shutdown"
-            visible: sessionManager.canShutdown
-            onTriggered: {
-                footer.powerActionRequested();
-                sessionManager.requestShutdown(SessionManagement.ConfirmationMode.ForcePrompt);
-            }
+        PlasmaComponents3.MenuSeparator {
+            Layout.fillWidth: true
+            visible: modelData.separator === true
         }
     }
 }
