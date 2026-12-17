@@ -3,22 +3,36 @@
   "KPlugin": {
     "Authors": [
       {
-        "Email": "hello@eisteed.com",
-        "Name": "Eisteed"
+        "Email": "valeria.fadeeva.me+melawy@gmail.com",
+        "Name": "Valeria Fadeeva"
       }
     ],
-    "BugReportUrl": "https://github.com/kurojs/Menu-11-Enhanced/issues",
+    "OtherAuthors": [
+      {
+        "Name": "kurojs (Menu 11 Enhanced)"
+      },
+      {
+        "Name": "Eisteed (Menu 11 Next)"
+      },
+      {
+        "Name": "adhec (Menu 11 / OnzeMenuKDE)"
+      },
+      {
+        "Name": "Eike Hein (Kicker/OnzeMenu, original code)"
+      }
+    ],
+    "BugReportUrl": "https://github.com/Melawy/melawy-plasma-plasmoid-Menu11-kde6/issues",
     "Category": "Application Launchers",
-    "Description": "Enhanced configurable grid application launcher for Plasma 6.5+",
-    "Description[x-test]": "xxCEnhanced configurable grid application launcher for Plasma 6.5+xx",
+    "Description": "Windows 11 style grid application launcher for KDE Plasma 6 with power menu, pinned folders and command palette",
+    "Description[x-test]": "xxCWindows 11 style grid application launcher for KDE Plasma 6 with power menu, pinned folders and command palettexx",
     "EnabledByDefault": true,
     "Icon": "start-here-kde",
     "Id": "com.github.adhec.Menu11",
-    "License": "GPL-2.0+",
-    "Name": "Menu 11 Enhanced",
-    "Name[x-test]": "xxMenu 11 Enhancedxx",
-    "Version": "1.1.2",
-    "Website": "https://github.com/kurojs/Menu-11-Enhanced"
+    "License": "AGPL-3.0-or-later",
+    "Name": "Menu 11",
+    "Name[x-test]": "xxMenu 11xx",
+    "Version": "1.3.1",
+    "Website": "https://github.com/Melawy/melawy-plasma-plasmoid-Menu11-kde6"
   },
   "X-Plasma-API-Minimum-Version": "6.0",
   "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]

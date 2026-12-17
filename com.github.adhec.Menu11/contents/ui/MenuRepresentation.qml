@@ -122,22 +122,19 @@ PlasmaCore.Dialog {
         return "";
     }
 
-    // Полка имени для алфавитной шкалы: латиница — своя буква, кириллица —
-    // буква по транслитерации (Калькулятор→K, Сеть→S, Ядро→Y), всё остальное
-    // — «#». Прямое сравнение первой буквы с A…Z не работало: коды кириллицы
-    // выше латинских, первая же русская программа подходила под любую букву
-    // и список всегда прыгал на нулевой строке.
+    // Полка имени для алфавитной шкалы: латинские буквы — как есть, всё
+    // остальное (кириллица, цифры, символы) — под «#». Модель списка
+    // отсортирован системной локалью, поэтому русские названия стоят в
+    // своей части списка, а шкала ведёт ровно к англоязычным записям.
+    // Прямое сравнение первой буквы с A…Z не работало: коды кириллицы
+    // выше латинских, первая же русская программа подходила под любую
+    // букву и список всегда прыгал на нулевую строку.
     function letterBucket(name) {
         if (name.length === 0)
             return "";
         var c = name.charAt(0).toUpperCase();
         if (c >= "A" && c <= "Z")
             return c;
-        var cyr = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-        var lat = "ABVGDEEZZIIKLMNOPRSTUFKCSSS#Y#EYY";
-        var i = cyr.indexOf(c);
-        if (i >= 0)
-            return lat.charAt(i);
         return "#";
     }
 
@@ -936,7 +933,7 @@ PlasmaCore.Dialog {
                     handleTriggerManually: true
                     onItemActivated: (index, actionId, argument) => {
                          var url = documentsGrid.currentItem.url.toString();
-                         executable.exec("xdg-open '" + url.replace(/'/g, "'\\''") + "'");
+                         executable.exec("xdg-open '" + url.split("'").join("'\\''") + "'");
                          root.toggle();
                     }
                     onKeyNavUp: {

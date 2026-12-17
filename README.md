@@ -1,7 +1,17 @@
-# melawy-plasma-plasmoid-Menu11
-Menu11 plasmoid
+# melawy-plasma-plasmoid-Menu11-kde6
 
-### Features (beyond upstream menu-11)
+> 🌐 **Language:** **English** | [Русский (`README.ru.md`)](./README.ru.md)
+>
+> **License:** `AGPL-3.0-or-later` · **Author:** Valeria Fadeeva <<valeria.fadeeva.me+melawy@gmail.com>>
+
+Menu 11 (Windows 11 style) grid application launcher for KDE Plasma 6.
+
+The upstream original is [adhec/OnzeMenuKDE](https://github.com/adhec/OnzeMenuKDE)
+("Menu 11", "onze" is eleven in Portuguese) — it only worked under KDE 5.
+This fork has been reworked and bug-fixed and runs under KDE 6, developed and
+tested on **KDE Plasma 6.8.4**. Code lineage and licenses: [SOURCES.md](SOURCES.md).
+
+### Features (beyond upstream Menu 11)
 - Power flyout in the footer (Switch User/Lock/Log Out, Sleep/Hibernate/Restart/Shut Down);
   Log Out/Restart/Shut Down go through the KDE session-management confirm screen.
 - Menu window positions itself next to the taskbar button (floating or docked panels,
@@ -14,16 +24,29 @@ Menu11 plasmoid
 - Pinned folders on the Pinned page: create a folder, drag apps onto each other to group,
   right-click to rename/dissolve/unpin; manual ordering; paging with PageUp/PageDown.
 - Newly installed apps are badged "New" in All apps for a week (toggleable).
+- Full-height A–Z letter scale on the All apps page: click a letter to jump to that group
+  (non-Latin names, digits and symbols live under `#`).
+- Free mouse-wheel scrolling on every page (Pinned, All apps, search results).
 - Configuration (incl. pinned folders layout) can be shared between Menu11 instances on
   different panels/screens via ~/.config/menu11-shared.conf.
+- Russian translation (`contents/translate/ru.po`).
+
+### Requirements
+- KDE Plasma 6 (developed and tested on 6.8.4)
 
 ### Install
-`sudo ./install.sh` from `com.github.adhec.Menu11/`, then restart plasmashell
-(or re-add the widget).
+Run `./install.sh` from the repository root:
+- as a regular user — installs into `~/.local/share/plasma/plasmoids` and restarts your
+  `plasmashell`;
+- with `sudo`/`su` — installs system-wide into `/usr/share/plasma/plasmoids`, removes the
+  shadowing user-level copy and restarts the session user's `plasmashell`.
+
+Or build the Arch package: `makepkg -p packaging/PKGBUILD` (see `packaging/` for the
+two build variants).
 
 ### Donate
-[Tinkoff](https://www.tinkoff.ru/rm/fadeeva.valeriya96/9bLRi79066)
+[TBank](https://www.tbank.ru/rm/fadeeva.valeriya96/9bLRi79066)
 
 [YooMoney](https://yoomoney.ru/to/4100115921160758)
 
-Etherium 0x981FBf878fe451BDB83BEaF68078394d4B13213f
+Ethereum 0x981FBf878fe451BDB83BEaF68078394d4B13213f

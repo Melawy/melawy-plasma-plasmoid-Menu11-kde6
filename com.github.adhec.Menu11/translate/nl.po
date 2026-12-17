@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
-"POT-Creation-Date: 2026-12-16 05:57+0500\n"
+"POT-Creation-Date: 2026-12-17 14:56+0500\n"
 "PO-Revision-Date: 2022-01-01 20:09+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -21,6 +21,26 @@ msgstr ""
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "Algemeen"
+
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Verwijderen uit favorieten"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Toevoegen aan favorieten"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "Op alle activiteiten"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
@@ -125,15 +145,11 @@ msgid "System Preferences"
 msgstr "Systeeminstellingen"
 
 #: ../contents/ui/Footer.qml
-msgid "Lock Screen"
+msgid "Power"
 msgstr ""
 
 #: ../contents/ui/Footer.qml ../contents/ui/MenuRepresentation.qml
 msgid "Switch User"
-msgstr ""
-
-#: ../contents/ui/Footer.qml
-msgid "Power"
 msgstr ""
 
 #: ../contents/ui/Footer.qml
@@ -162,6 +178,10 @@ msgstr ""
 
 #: ../contents/ui/ItemGridDelegateColumns.qml
 msgid "Newly installed"
+msgstr ""
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
@@ -201,7 +221,7 @@ msgid "Open a terminal"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
-msgid "Type here to search ..."
+msgid "Type here to search ... or / for a quick command"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
@@ -258,30 +278,6 @@ msgstr ""
 
 #: ../contents/ui/PinnedGrid.qml
 msgid "Move out of folder"
-msgstr ""
-
-#: ../contents/ui/code/tools.js
-msgid "Remove from Favorites"
-msgstr "Verwijderen uit favorieten"
-
-#: ../contents/ui/code/tools.js
-msgid "Add to Favorites"
-msgstr "Toevoegen aan favorieten"
-
-#: ../contents/ui/code/tools.js
-msgid "On All Activities"
-msgstr "Op alle activiteiten"
-
-#: ../contents/ui/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/ui/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
-
-#: ../contents/ui/main.qml
-msgid "Edit Applications…"
 msgstr ""
 
 #~ msgid "Ditto Menu"

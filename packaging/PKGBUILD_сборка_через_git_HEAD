@@ -1,0 +1,56 @@
+# Maintainer: Valeria Fadeeva <valeria.fadeeva.me+melawy@gmail.com>
+#
+# Сборка ПАКЕТА ПРЯМО ИЗ ЖИВОГО КАТАЛОГА: все функции работают в "$startdir/.."
+# (это корень репозитория плазмоида), git не нужен, в пакет попадает то, что
+# лежит в рабочей копии в момент запуска makepkg.
+
+pkgname='melawy-plasma-plasmoid-Menu11-kde6'
+pkgver=0.0  # затравка: pacman 7.x требует статический pkgver; реальную версию задаёт pkgver() ниже
+pkgrel=1
+pkgdesc="Windows 11 style grid application launcher (Menu11) for KDE Plasma 6 with power menu, pinned folders and command palette"
+arch=('any')
+url="https://github.com/Melawy/melawy-plasma-plasmoid-Menu11-kde6"
+license=('AGPL-3.0-or-later')
+depends=('plasma-desktop' 'kwin>=6.5.0' 'libplasma>=6.5.0')
+optdepends=()
+makedepends=('qt6-tools' 'python' 'git')
+backup=()
+provides=()
+conflicts=()
+source=()
+sha256sums=()
+
+PLASMOID_ID='com.github.adhec.Menu11'
+PLASMOID_PATH='usr/share/plasma/plasmoids'
+
+# Версия = 1.<число коммитов локального репозитория> — как в
+# MelawyOS/PKGBUILD/MELAWY/Menu/.../PKGBUILD (оттуда же формат «1.31»).
+# Формально makepkg принимает только print (или присваивание pkgver= внутри);
+# в отличие от pacman 6.x, print в файл PKGBUILD больше не вписывается.
+pkgver() {
+    cd "$startdir/.."
+    printf "1.%s" "$(git rev-list --count HEAD)"
+}
+
+build() {
+    cd "$startdir/.."
+    /usr/lib/qt6/bin/qmllint "${PLASMOID_ID}"/contents/ui/*.qml >/dev/null
+}
+
+check() {
+    cd "$startdir/.."
+    python3 -c "import json; json.load(open('${PLASMOID_ID}/metadata.json'))"
+}
+
+package() {
+    cd "$startdir/.."
+
+    install -d "$pkgdir/$PLASMOID_PATH"
+    cp -vrf --no-dereference --preserve=links "$PLASMOID_ID" \
+        "$pkgdir/$PLASMOID_PATH/"
+
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+    install -Dm644 README.ru.md "${pkgdir}/usr/share/doc/${pkgname}/README.ru.md"
+    install -Dm644 "SOURCES.md" "${pkgdir}/usr/share/doc/${pkgname}/SOURCES.md"
+}

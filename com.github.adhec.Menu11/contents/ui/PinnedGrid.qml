@@ -373,15 +373,7 @@ FocusScope {
     // тайлов не конкурирует с flick). Перехватчика два — MouseArea поверх
     // всего блока и WheelHandler на родителе: whichever delivers first in a
     // Plasma window wins, второй просто не вызывается. Скролл идемпотентен.
-    // Диагностика: первые несколько событий пишутся в journal (console.warn
-    // => qWarning), чтобы при проблемах видеть, доходит ли колесо до плазмоида.
-    property int dbgWheelEvents: 0
     function scrollByWheel(dy, src) {
-        if (dbgWheelEvents < 8) {
-            console.warn("menu11-wheel", src, "dy", dy, "maxY",
-                         Math.max(0, grid.contentHeight - grid.height));
-            dbgWheelEvents++;
-        }
         var maxY = Math.max(0, grid.contentHeight - grid.height);
         if (dy === 0 || maxY <= 0) {
             return;

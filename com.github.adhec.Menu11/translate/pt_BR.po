@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dittomenu\n"
 "Report-Msgid-Bugs-To: https://github.com/kurojs/Menu-11-Enhanced\n"
-"POT-Creation-Date: 2026-12-16 05:57+0500\n"
+"POT-Creation-Date: 2026-12-17 14:56+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,6 +20,26 @@ msgstr ""
 #: ../contents/config/config.qml
 msgid "General"
 msgstr "Geral"
+
+#: ../contents/ui/code/tools.js
+msgid "Remove from Favorites"
+msgstr "Remover dos favoritos"
+
+#: ../contents/ui/code/tools.js
+msgid "Add to Favorites"
+msgstr "Adicionar aos Favoritos"
+
+#: ../contents/ui/code/tools.js
+msgid "On All Activities"
+msgstr "Em todas as atividades"
+
+#: ../contents/ui/code/tools.js
+msgid "On the Current Activity"
+msgstr ""
+
+#: ../contents/ui/code/tools.js
+msgid "Show in Favorites"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Icon:"
@@ -124,15 +144,11 @@ msgid "System Preferences"
 msgstr "Configurações do Sistema"
 
 #: ../contents/ui/Footer.qml
-msgid "Lock Screen"
-msgstr "Tela de bloqueio"
+msgid "Power"
+msgstr ""
 
 #: ../contents/ui/Footer.qml ../contents/ui/MenuRepresentation.qml
 msgid "Switch User"
-msgstr ""
-
-#: ../contents/ui/Footer.qml
-msgid "Power"
 msgstr ""
 
 #: ../contents/ui/Footer.qml
@@ -161,6 +177,10 @@ msgstr ""
 
 #: ../contents/ui/ItemGridDelegateColumns.qml
 msgid "Newly installed"
+msgstr ""
+
+#: ../contents/ui/main.qml
+msgid "Edit Applications…"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
@@ -200,8 +220,8 @@ msgid "Open a terminal"
 msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
-msgid "Type here to search ..."
-msgstr "Digite aqui para pesquisar"
+msgid "Type here to search ... or / for a quick command"
+msgstr ""
 
 #: ../contents/ui/MenuRepresentation.qml
 msgid "Pinned"
@@ -259,29 +279,11 @@ msgstr ""
 msgid "Move out of folder"
 msgstr ""
 
-#: ../contents/ui/code/tools.js
-msgid "Remove from Favorites"
-msgstr "Remover dos favoritos"
+#~ msgid "Lock Screen"
+#~ msgstr "Tela de bloqueio"
 
-#: ../contents/ui/code/tools.js
-msgid "Add to Favorites"
-msgstr "Adicionar aos Favoritos"
-
-#: ../contents/ui/code/tools.js
-msgid "On All Activities"
-msgstr "Em todas as atividades"
-
-#: ../contents/ui/code/tools.js
-msgid "On the Current Activity"
-msgstr ""
-
-#: ../contents/ui/code/tools.js
-msgid "Show in Favorites"
-msgstr ""
-
-#: ../contents/ui/main.qml
-msgid "Edit Applications…"
-msgstr ""
+#~ msgid "Type here to search ..."
+#~ msgstr "Digite aqui para pesquisar"
 
 #~ msgid "Ditto Menu"
 #~ msgstr "Ditto Menu"
