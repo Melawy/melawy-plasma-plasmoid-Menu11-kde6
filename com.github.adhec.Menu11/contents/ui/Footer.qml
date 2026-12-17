@@ -214,7 +214,7 @@ RowLayout {
     // видимость-биндинги (sessionManager заполняется асинхронно).
     readonly property var powerActions: [
         { text: i18n("Switch User"), icon: "system-switch-user-symbolic",
-          check: function() { return sessionManager.canStartNewSession; },
+          check: function() { return sessionManager.canSwitchUser; },
           run: function() { sessionManager.switchUser(); } },
         { text: i18n("Lock"), icon: "system-lock-screen-symbolic",
           check: function() { return sessionManager.canLock; },

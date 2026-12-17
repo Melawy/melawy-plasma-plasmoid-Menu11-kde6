@@ -244,7 +244,10 @@ FocusScope {
         }
         // фокус-курсор не должен уезжать за край окна: при переходе стрелками
         // сетка подкручивается к нему (плавно, через Behavior на contentY)
-        onCurrentIndexChanged: if (currentIndex >= 0) grid.positionViewAtCurrentIndex()
+        // positionViewAtCurrentIndex в Qt6 не вызывается из QML
+        // (TypeError), а Contain оставляет выделенную плитку в видимой
+        // области без прыжка начала списка — так делают в самом KDE.
+        onCurrentIndexChanged: if (currentIndex >= 0) grid.positionViewAtIndex(currentIndex, GridView.Contain)
         delegate: Item {
             id: tile
             required property var modelData

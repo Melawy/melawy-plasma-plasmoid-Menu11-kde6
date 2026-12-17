@@ -122,34 +122,58 @@ PlasmaCore.Dialog {
         return "";
     }
 
-    // Прокрутка «Всех приложений» к первой программе на букву («#» — цифры
-    // и символы). Порядок в модели строгий по возрастанию имени, других
-    // сортировок нет — алфавитная шкала работает прямо по нему.
+    // Полка имени для алфавитной шкалы: латиница — своя буква, кириллица —
+    // буква по транслитерации (Калькулятор→K, Сеть→S, Ядро→Y), всё остальное
+    // — «#». Прямое сравнение первой буквы с A…Z не работало: коды кириллицы
+    // выше латинских, первая же русская программа подходила под любую букву
+    // и список всегда прыгал на нулевой строке.
+    function letterBucket(name) {
+        if (name.length === 0)
+            return "";
+        var c = name.charAt(0).toUpperCase();
+        if (c >= "A" && c <= "Z")
+            return c;
+        var cyr = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+        var lat = "ABVGDEEZZIIKLMNOPRSTUFKCSSS#Y#EYY";
+        var i = cyr.indexOf(c);
+        if (i >= 0)
+            return lat.charAt(i);
+        return "#";
+    }
+
+    // Прокрутка «Всех приложений» к первой программе на букву («#» — цифры,
+    // символы и всё, что не легло на A–Z). Если программ ровно на эту букву
+    // нет, прокручиваем к ближайшей строке ранее по алфавиту — пользователю
+    // видна окрестность нужного места.
     function scrollToLetter(letter) {
         var m = allAppsGrid.model;
         if (!m || typeof m.count === "undefined" || m.count === 0) {
             console.warn("menu11-letter-nomodel", letter);
             return;
         }
+        var hit = -1;
+        var before = -1;
         for (var i = 0; i < m.count; ++i) {
             var name = modelRowText(m, i, displayRole);
             if (name.length === 0) {
                 continue;
             }
-            var c = name.charAt(0).toUpperCase();
-            if (letter === "#") {
-                if (c < "A" || c > "Z") {
-                    console.warn("menu11-letter-index", letter, i);
-                    allAppsGrid.scrollToIndex(i);
-                    return;
-                }
-            } else if (c >= letter) {
-                console.warn("menu11-letter-index", letter, i);
-                allAppsGrid.scrollToIndex(i);
-                return;
+            var b = letterBucket(name);
+            if (b === letter) {
+                hit = i;
+                break;
+            }
+            if (letter !== "#" && b !== "" && b < letter) {
+                before = i;
             }
         }
-        console.warn("menu11-letter-none", letter, m.count);
+        var target = hit >= 0 ? hit : before;
+        if (target < 0) {
+            console.warn("menu11-letter-none", letter, m.count);
+            return;
+        }
+        console.warn("menu11-letter-index", letter, target);
+        allAppsGrid.scrollToIndex(target);
     }
 
     // Эффективное число строк «Избранного»: на экранах с высотой 1080 и больше
@@ -206,7 +230,7 @@ PlasmaCore.Dialog {
           enabled: function () { return sessionManager.canLock; },
           run: function () { sessionManager.lock(); } },
         { name: "switch", icon: "system-switch-user", desc: i18n("Switch User"),
-          enabled: function () { return sessionManager.canStartNewSession; },
+          enabled: function () { return sessionManager.canSwitchUser; },
           run: function () { sessionManager.switchUser(); } },
         { name: "logout", icon: "system-log-out", desc: i18n("Log out"),
           enabled: function () { return sessionManager.canLogout; },
@@ -610,7 +634,6 @@ PlasmaCore.Dialog {
 
                     // Forward the key event to runnerGrid
                     if (event.key === Qt.Key_Down) {
-                        console.log("Down key pressed");
                         // Simulate a down key press on the first item if nothing is selected
                         if (!runnerGrid.focus || runnerGrid.currentIndex === -1) {
                             runnerGrid.tryActivate(0, 0);
@@ -625,7 +648,6 @@ PlasmaCore.Dialog {
                         }
                     } else if (event.key === Qt.Key_Up) {
                         // For up key, go to the last item or handle appropriately
-                        console.log("Up key pressed");
                         var lastGridIndex = runnerGrid.count - 1;
                         if (lastGridIndex >= 0) {
                             var lastGrid = runnerGrid.subGridAt(lastGridIndex);
@@ -889,10 +911,8 @@ PlasmaCore.Dialog {
                             onClicked: {
                                 executable.checkDolphin();
                                 if (executable.dolphinRunning) {
-                                    console.log("dolphin is running");
                                     executable.exec("dolphin 'recentlyused:/files/'");
                                 } else {
-                                    console.log("dolphin is not running");
                                     executable.exec("dolphin --new-window 'recentlyused:/files/'");
                                 }
                                 root.toggle();
@@ -916,7 +936,6 @@ PlasmaCore.Dialog {
                     handleTriggerManually: true
                     onItemActivated: (index, actionId, argument) => {
                          var url = documentsGrid.currentItem.url.toString();
-                         console.log("Opening URL:", url);
                          executable.exec("xdg-open '" + url.replace(/'/g, "'\\''") + "'");
                          root.toggle();
                     }

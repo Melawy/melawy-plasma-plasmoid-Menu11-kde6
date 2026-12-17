@@ -140,9 +140,7 @@ PlasmaComponents.ScrollView {
                     Connections {
                         target: gridView
 
-                        onKeyNavDown: {
-                            console.log("ItemMultiGridView.qml: ↓")
-
+                        function onKeyNavDown() {
                             if (gridView.currentIndex < gridView.count - 1) {
                                 gridView.currentIndex += 1
                                 return
@@ -160,9 +158,7 @@ PlasmaComponents.ScrollView {
                             }
                         }
 
-                        onKeyNavUp: {
-                            console.log("ItemMultiGridView.qml: ↑")
-
+                        function onKeyNavUp() {
                             if (gridView.currentIndex > 0) {
                                 gridView.currentIndex -= 1
                                 return
@@ -245,7 +241,21 @@ PlasmaComponents.ScrollView {
                     }
                 }
             }
+        }
 
+        // Колёсико мыши по всей выдаче поиска: строки-сетки низкие, колесо
+        // не крутят, а проброс события внешнему скроллу в Qt срабатывает
+        // не всегда. Прокручиваем Flickable напрямую — один обработчик на
+        // весь список, клики строк не перехватывает (NoButton).
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.NoButton
+
+            onWheel: {
+                var maxY = Math.max(0, flickable.contentHeight - flickable.height);
+                var dy = wheel.pixelDelta.y !== 0 ? wheel.pixelDelta.y : wheel.angleDelta.y;
+                flickable.contentY = Math.max(0, Math.min(maxY, flickable.contentY - dy));
+            }
         }
     }
 }

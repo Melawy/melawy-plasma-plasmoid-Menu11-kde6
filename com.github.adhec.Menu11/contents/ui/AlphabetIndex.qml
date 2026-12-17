@@ -54,11 +54,13 @@ Item {
             // Явные размеры: если ширину брать из implicitWidth, а делегаты —
             // width: column.width, Column вырождается в 0×0 (ленивый Repeater
             // в Qt 6 не обновляет implicit-размеры), и буквы не рисуются.
+            // Высота — весь трек: ячейка буквы = track.height / 27, тогда
+            // зона нажатия (тот же делёж в pickLetter) совпадает с тем, где
+            // буква нарисована.
             width: widthProbe.implicitWidth
-            height: widthProbe.implicitHeight * root.letters.length
+            height: track.height
             anchors.left: parent.left
             anchors.leftMargin: Kirigami.Units.smallSpacing
-            anchors.verticalCenter: parent.verticalCenter
 
             Repeater {
                 model: root.letters
@@ -66,7 +68,9 @@ Item {
                     required property string modelData
                     text: modelData
                     width: column.width
+                    height: track.height / root.letters.length
                     horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize - 2
                     font.bold: root.activeLetter === modelData
                     color: root.activeLetter === modelData

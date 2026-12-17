@@ -299,7 +299,6 @@ FocusScope {
                 }
 
                 Keys.onLeftPressed: event => {
-                                        console.log("ItemGridView navLeft")   
                                         if (itemGrid.currentCol() !== 0) {
                                             event.accepted = true;
                                             moveCurrentIndexLeft();
@@ -310,7 +309,6 @@ FocusScope {
 
                 Keys.onRightPressed: event => {
                                         var columns = Math.floor(width / cellWidth);
-                                        console.log("ItemGridView navRight")   
                                         if (itemGrid.currentCol() !== columns - 1 && currentIndex !== count -1) {
                                             event.accepted = true;
                                             moveCurrentIndexRight();
@@ -322,11 +320,9 @@ FocusScope {
                 Keys.onUpPressed: event => {
                     
                     if (bypassArrowNav) {
-                        console.log("Bypass navup")
                         keyNavUp()
                         event.accepted = true
                     } else if (currentRow() !== 0) {
-                        console.log("navup")
                         moveCurrentIndexUp()    
                         event.accepted = true
                     } else {
@@ -338,11 +334,9 @@ FocusScope {
                 Keys.onDownPressed: event => {
 
                     if (bypassArrowNav) {
-                        console.log("Bypass navdown")
                         keyNavDown()
                         event.accepted = true
                     } else if (currentRow() < lastRow()) {
-                        console.log("navdown")
                         var columns = Math.floor(width / cellWidth)
                         var newIndex = currentIndex + columns
                         currentIndex = Math.min(newIndex, count - 1)
