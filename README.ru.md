@@ -42,6 +42,27 @@
 ### Требования
 - KDE Plasma 6 (разработка и проверка — 6.8.4)
 
+### Библиотеки поддержки Plasma 5 (`plasma5support`)
+Зависимость от модулей совместимости Plasma 5 сведена к минимуму, который
+Plasma 6 не умеет выразить нативно:
+
+- Переведено на нативный Plasma 6/Qt в этом форке: открытие файлов и ссылок
+  идёт через `Qt.openUrlExternally` (QDesktopServices — без шелла, не боится
+  пробелов и кавычек в путях), «Изменить приложения» — через
+  `Kicker.ProcessRunner.runMenuEditor()` из `org.kde.plasma.private.kicker`.
+  Гонка с `pgrep dolphin` (код возврата приходил уже после проверки) убрана:
+  dolphin сам переадресует адрес запущенному экземпляру.
+- Оставлено намеренно: два `Plasma5Support.DataSource { engine: "executable" }`.
+  В Plasma 6 в QML нет общего типа «запустить программу, прочитать код возврата»
+  (у kicker-овского `ProcessRunner` наружу только `runMenuEditor()`), поэтому
+  командные запуски — действия палитры `/`, `systemsettings`, `kioclient exec`
+  для `.desktop`, `dolphin 'recentlyused:/files/'` — идут через него. Модуль
+  входит в состав Plasma 6 и является поддерживаемым, а не «вчерашним днём».
+- Всё остальное уже нативное: `PlasmaCore.Dialog`/`Types`/`Action`/`ToolTipArea`
+  предоставляет `org.kde.plasma.core` (**libplasma**, библиотека Plasma 6 —
+  осталось лишь старое имя пространства имён), плюс Kirigami,
+  PlasmaComponents3, KSvg и приватные модели Kicker/сессий.
+
 ### Установка
 Выполните `./install.sh` из корня репозитория:
 - от обычного пользователя — установка в `~/.local/share/plasma/plasmoids` и

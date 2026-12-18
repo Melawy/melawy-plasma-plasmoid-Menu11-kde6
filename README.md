@@ -37,6 +37,27 @@ tested on **KDE Plasma 6.8.4**. Code lineage and licenses: [SOURCES.md](SOURCES.
 ### Requirements
 - KDE Plasma 6 (developed and tested on 6.8.4)
 
+### Plasma 5 support libraries (`plasma5support`)
+The dependency on Plasma 5 compatibility modules was reduced to the minimum that
+Plasma 6 cannot express natively:
+
+- Migrated to native Plasma 6/Qt in this fork: opening files and URLs now uses
+  `Qt.openUrlExternally` (QDesktopServices — no shell, immune to spaces and
+  quotes in paths), and "Edit Applications" uses
+  `Kicker.ProcessRunner.runMenuEditor()` from `org.kde.plasma.private.kicker`.
+  The racy `pgrep dolphin` check (its exit code arrived after it had already
+  been read) is gone: Dolphin reuses its running instance by itself.
+- Kept on purpose: two `Plasma5Support.DataSource { engine: "executable" }`
+  runners. Plasma 6 exposes no generic "run a program, read the exit code" type
+  in QML (Kicker's `ProcessRunner` only offers `runMenuEditor()`), so shell
+  commands — the `/`-palette actions, `systemsettings`, `kioclient exec` for
+  `.desktop` files, `dolphin 'recentlyused:/files/'` — still go through it.
+  This module is part of Plasma 6 proper, not an orphaned leftover.
+- Everything else was already native: `PlasmaCore.Dialog`/`Types`/`Action`/
+  `ToolTipArea` come from `org.kde.plasma.core` (**libplasma**, a Plasma 6
+  library — it just kept the old namespace), plus Kirigami, PlasmaComponents3,
+  KSvg and the Kicker/sessions private models.
+
 ### Install
 Run `./install.sh` from the repository root:
 - as a regular user — installs into `~/.local/share/plasma/plasmoids` and restarts your

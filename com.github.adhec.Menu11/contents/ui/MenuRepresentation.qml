@@ -532,21 +532,12 @@ PlasmaCore.Dialog {
             engine: "executable"
             connectedSources: []
 
-            property bool dolphinRunning: false
-
             onNewData: function (source, data) {
-                if (source.includes("pgrep")) {
-                    dolphinRunning = data["exit code"] === 0;
-                }
                 disconnectSource(source);
             }
 
             function exec(cmd) {
                 connectSource(cmd);
-            }
-
-            function checkDolphin() {
-                connectSource("pgrep dolphin");
             }
         }
 
@@ -906,12 +897,12 @@ PlasmaCore.Dialog {
                             cursorShape: Qt.PointingHandCursor
                             anchors.fill: parent
                             onClicked: {
-                                executable.checkDolphin();
-                                if (executable.dolphinRunning) {
-                                    executable.exec("dolphin 'recentlyused:/files/'");
-                                } else {
-                                    executable.exec("dolphin --new-window 'recentlyused:/files/'");
-                                }
+                                // dolphin сам редиректит url в уже запущенный
+                                // экземпляр (DBus single-instance), поэтому
+                                // «запущен/не запущен» проверять нечем и не за
+                                // чем: прежний pgrep давал exit code позже
+                                // проверки (гонка) и лишь угадывал с прошлого клика
+                                executable.exec("dolphin 'recentlyused:/files/'");
                                 root.toggle();
                             }
                         }
@@ -933,7 +924,9 @@ PlasmaCore.Dialog {
                     handleTriggerManually: true
                     onItemActivated: (index, actionId, argument) => {
                          var url = documentsGrid.currentItem.url.toString();
-                         executable.exec("xdg-open '" + url.split("'").join("'\\''") + "'");
+                         // нативный Qt/Plasma 6: QDesktopServices вместо шелл-
+                         // обёртки xdg-open (кириллица/пробелы/кавычки — без экранирования)
+                         Qt.openUrlExternally(url);
                          root.toggle();
                     }
                     onKeyNavUp: {
