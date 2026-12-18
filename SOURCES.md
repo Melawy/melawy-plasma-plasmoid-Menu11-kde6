@@ -40,6 +40,11 @@ whose code this fork actually builds on are listed.
    (columns/rows, icon sizes), the metadata format and the "Menu 11 Enhanced"
    name, which this fork kept.
 
+5. **Menu 11 Next Level — dane-berryman** (a branch of Menu 11 Next above).
+   <https://github.com/dane-berryman/menu-11-next-level> — source of one
+   specific piece of UI code: the round user avatar (`RoundAvatar.qml`,
+   a Canvas-clipped face photo over a tinted circle), adapted into our footer.
+
 ## Added in this fork (on top of the above)
 
 - Power flyout in the footer (Switch User / Lock / Log Out, Sleep / Hibernate /
@@ -54,6 +59,9 @@ whose code this fork actually builds on are listed.
 - a "New" badge for recently installed apps (one week, toggleable);
 - full-height A–Z letter scale with correct per-letter jumping (Cyrillic names,
   digits and symbols live under `#`), free mouse-wheel scrolling on every page;
+- round user avatar in the footer (face photo clipped to a circle over a tinted
+  background, `user-identity` silhouette when there is no readable face image),
+  adapted from `RoundAvatar.qml` of Menu 11 Next Level (dane-berryman);
 - shared configuration between Menu11 instances
   (`~/.config/menu11-shared.conf`).
 
@@ -70,6 +78,8 @@ copy of the Microsoft names.
 - The project as a whole is published under **AGPL-3.0-or-later**
   (the `LICENSE` file in the repository root).
 - Individual files keep their original KDE `GPL-2.0-or-later` headers; the AGPL
-  covers the changes and additions made in this fork.
+  covers the changes and additions made in this fork. The round-avatar block in
+  `Footer.qml` is derived from `RoundAvatar.qml` of Menu 11 Next Level
+  (dane-berryman), `GPL-2.0-or-later`.
 - KDE Plasma 6 modules (Plasma, PlasmaQuick, Kirigami, PlasmaComponents3,
   org.kde.plasma.* services) are used under KDE's own licenses.

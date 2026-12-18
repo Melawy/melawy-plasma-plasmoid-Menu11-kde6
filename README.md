@@ -27,6 +27,9 @@ tested on **KDE Plasma 6.8.4**. Code lineage and licenses: [SOURCES.md](SOURCES.
 - Full-height A–Z letter scale on the All apps page: click a letter to jump to that group
   (non-Latin names, digits and symbols live under `#`).
 - Free mouse-wheel scrolling on every page (Pinned, All apps, search results).
+- Round user avatar in the footer (face photo clipped to a circle over a tinted
+  background, silhouette fallback when there is no readable face image); click
+  opens the user settings.
 - Configuration (incl. pinned folders layout) can be shared between Menu11 instances on
   different panels/screens via ~/.config/menu11-shared.conf.
 - Russian translation (`contents/translate/ru.po`).

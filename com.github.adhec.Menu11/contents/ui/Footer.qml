@@ -51,23 +51,68 @@ RowLayout {
     }
 
     RowLayout{
-        Image {
+        Item {
             id: iconUser
-            source: {
-                var faceUrl = kuser.faceIconUrl.toString()
-                if (faceUrl !== "") {
-                    return faceUrl
+            property url source
+            implicitWidth: footer.height;
+            implicitHeight: footer.height;
+            Rectangle {
+                anchors.fill: parent
+                radius: width / 2
+                color: Qt.alpha(Kirigami.Theme.highlightColor, 0.15)
+                // Подложка-силуэт, пока фото не готово: KUser обычно сам
+                // разрешает «user-identity» в файл темы, но файл лица может
+                // быть битым/удалённым — тогда Image в Error и canvas пуст.
+                Kirigami.Icon {
+                    anchors.fill: parent;
+                    anchors.margins: width * 0.15;
+                    source: "user-identity"
+                    visible: photo.status !== Image.Ready
                 }
-                return "user-identity"
             }
-            cache: false
-            visible: source !== ""
-            sourceSize.height: 24
-            sourceSize.width: 24
-            fillMode: Image.PreserveAspectFit
-            Layout.alignment: Qt.AlignVCenter
-            layer.enabled: true
-            
+
+            // Canvas clipping also works with Qt's software renderer.
+            Image {
+                id: photo
+                objectName: "avatarPhoto"
+                visible: false
+                source: {
+                    var faceUrl = kuser.faceIconUrl.toString()
+                    if (faceUrl !== "") {
+                        return faceUrl
+                    }
+                    return "user-identity"
+                }
+                onStatusChanged: {
+                    if (status === Image.Ready) canvas.loadImage(source);
+                    canvas.requestPaint();
+                }
+            }
+
+            Canvas {
+                id: canvas
+                objectName: "iconUserCanvas"
+                anchors.fill: parent
+                // плотность экрана Canvas берёт сам из окна (Qt ≥6.6 —
+                // read-only preferredPixelRatio), вручную назначать нельзя
+                onImageLoaded: requestPaint()
+                onWidthChanged: requestPaint()
+                onHeightChanged: requestPaint()
+                onPaint: {
+                    var ctx = getContext("2d");
+                    ctx.reset();
+                    if (photo.status !== Image.Ready || !isImageLoaded(photo.source)) return;
+                    var scale = Math.max(width / photo.implicitWidth, height / photo.implicitHeight);
+                    var w = photo.implicitWidth * scale, h = photo.implicitHeight * scale;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(width / 2, height / 2, Math.min(width, height) / 2, 0, 2 * Math.PI);
+                    ctx.clip();
+                    ctx.drawImage(photo.source, (width - w) / 2, (height - h) / 2, w, h);
+                    ctx.restore();
+                }
+            }
+
             MouseArea {
                 cursorShape: Qt.PointingHandCursor
                 anchors.fill: parent
@@ -79,7 +124,7 @@ RowLayout {
             wrapMode: Text.NoWrap
             color: Kirigami.Theme.textColor
             level: 3
-            text: qsTr(kuser.fullName)
+            text: kuser.fullName
             
             MouseArea {
                 cursorShape: Qt.PointingHandCursor
